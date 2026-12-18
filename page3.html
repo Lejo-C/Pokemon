@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon Escape · Page 3 — Breaking the Rock</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — quarry blueprint schematic palette
+     ============================================================ */
+  :root {
+    --slate-950: #0d1217;
+    --slate-900: #131a20;
+    --slate-800: #1b242c;
+    --slate-700: #24313b;
+    --slate-600: #2f3f4b;
+    --granite: #5c6771;
+    --chalk: #eef2e9;
+    --chalk-dim: rgba(238, 242, 233, .68);
+    --chalk-line: rgba(238, 242, 233, .22);
+    --brass: #c9973f;
+    --brass-light: #f0cf7a;
+    --brass-dark: #6e4a17;
+    --water: #4fc3e8;
+    --water-deep: #1f86ad;
+    --danger: #ff6b4a;
+    --ink: #0a0f13;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--chalk);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--slate-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — steel plate with a brass trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 60; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 10px 24px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 2px, rgba(0, 0, 0, 0) 2px 44px),
+      linear-gradient(180deg, #2b3a45 0%, #1e2932 55%, #151d24 100%);
+    border-bottom: 4px solid var(--brass);
+    box-shadow: 0 3px 0 var(--slate-950), 0 12px 26px rgba(0, 0, 0, .55);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .ball {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: linear-gradient(180deg, #ff4b36 0 45%, #1b2228 45% 55%, #fff 55% 100%);
+    border: 3px solid var(--chalk);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .45), inset 0 -4px 6px rgba(0, 0, 0, .18);
+  }
+  .brand .ball::before {
+    content: ""; position: absolute; left: 4px; top: 4px; width: 10px; height: 6px;
+    border-radius: 50%; background: rgba(255, 255, 255, .65); transform: rotate(-25deg);
+  }
+  .brand .ball::after {
+    content: ""; position: absolute; inset: 0; margin: auto;
+    width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 3px solid #1b2228;
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 25px; line-height: 1;
+    letter-spacing: .8px; color: var(--chalk);
+    text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink);
+  }
+  .brand-name em { font-style: normal; color: var(--brass-light); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: #c9b88f; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--chalk);
+    background: rgba(10, 15, 19, .45); border: 2px solid var(--brass);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #2a1c00; letter-spacing: .5px;
+    background: linear-gradient(180deg, #f6dc94, #c9973f);
+    border: 2px solid var(--ink); border-radius: 8px; padding: 7px 10px;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  /* ============================================================
+     SCENES + BLUEPRINT QUARRY BACKGROUND
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .5s ease both; }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .quarry {
+    position: relative; flex: 1 1 0%; min-height: 0; overflow: hidden;
+    background:
+      radial-gradient(110% 80% at 50% 0%, rgba(86, 108, 122, .42) 0%, rgba(20, 27, 33, 0) 62%),
+      linear-gradient(rgba(238, 242, 233, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238, 242, 233, .045) 1px, transparent 1px),
+      linear-gradient(rgba(238, 242, 233, .085) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238, 242, 233, .085) 1px, transparent 1px),
+      linear-gradient(180deg, #212c35 0%, #151c22 100%);
+    background-size: auto, 16px 16px, 16px 16px, 80px 80px, 80px 80px, auto;
+  }
+  /* granite slabs and stone chips */
+  .quarry::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(46% 34% at 10% 16%, rgba(124, 143, 156, .2), transparent 72%),
+      radial-gradient(40% 30% at 90% 82%, rgba(124, 143, 156, .16), transparent 72%),
+      radial-gradient(34% 26% at 74% 10%, rgba(124, 143, 156, .12), transparent 72%),
+      radial-gradient(38% 28% at 22% 88%, rgba(124, 143, 156, .1), transparent 72%);
+  }
+  .quarry::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1.4px),
+      radial-gradient(rgba(0, 0, 0, .34) 1px, transparent 1.6px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+    mix-blend-mode: overlay;
+  }
+  .frame {
+    position: absolute; inset: 10px; z-index: 1; pointer-events: none;
+    border: 1px dashed rgba(238, 242, 233, .16); border-radius: 6px;
+  }
+  .corner {
+    position: absolute; width: 24px; height: 24px; z-index: 2; pointer-events: none;
+    border: 2px solid rgba(238, 242, 233, .45);
+  }
+  .corner.tl { left: 18px; top: 18px; border-right: 0; border-bottom: 0; }
+  .corner.tr { right: 18px; top: 18px; border-left: 0; border-bottom: 0; }
+  .corner.bl { left: 18px; bottom: 18px; border-right: 0; border-top: 0; }
+  .corner.br { right: 18px; bottom: 18px; border-left: 0; border-top: 0; }
+
+  /* ============================================================
+     BLUEPRINT CARDS, TAGS, BUTTONS
+     ============================================================ */
+  .bp-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(37, 51, 62, .95) 0%, rgba(23, 33, 41, .95) 100%);
+    border: 2px solid rgba(238, 242, 233, .75); border-radius: 10px;
+    box-shadow: 0 5px 0 var(--ink), 0 18px 36px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(238, 242, 233, .1);
+    color: var(--chalk);
+  }
+  .bp-card::before {
+    content: ""; position: absolute; inset: 5px; border: 1.5px dashed rgba(238, 242, 233, .2);
+    border-radius: 5px; pointer-events: none;
+  }
+  .bp-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background:
+      radial-gradient(circle at 11px 11px, var(--brass-light) 0 2.4px, var(--brass-dark) 2.4px 4px, transparent 4.2px),
+      radial-gradient(circle at calc(100% - 11px) 11px, var(--brass-light) 0 2.4px, var(--brass-dark) 2.4px 4px, transparent 4.2px),
+      radial-gradient(circle at 11px calc(100% - 11px), var(--brass-light) 0 2.4px, var(--brass-dark) 2.4px 4px, transparent 4.2px),
+      radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), var(--brass-light) 0 2.4px, var(--brass-dark) 2.4px 4px, transparent 4.2px);
+  }
+  .bp-label {
+    display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.5;
+    letter-spacing: .6px; color: var(--brass-light); text-transform: uppercase;
+  }
+  .who {
+    position: absolute; top: -17px; left: 22px; z-index: 2;
+    font-family: var(--font-display); font-size: 17px; letter-spacing: 1px; line-height: 1;
+    padding: 7px 16px 8px; border-radius: 8px; border: 2px solid var(--ink);
+    color: #fff; background: #c9581f; box-shadow: 0 4px 0 var(--ink);
+  }
+  .who.pika { background: linear-gradient(180deg, #ffe97a, #f2b90d); color: #2a2200; }
+  .who.brock { background: linear-gradient(180deg, #6f8798, #3f5566); color: #f2f6f4; }
+
+  .btn {
+    cursor: pointer; font-family: var(--font-display); font-size: 19px; letter-spacing: .7px;
+    border-radius: 10px; padding: 10px 22px 12px; border: 2px solid var(--chalk);
+    background: rgba(13, 18, 23, .55); color: var(--chalk); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; line-height: 1.1;
+    box-shadow: 0 5px 0 var(--ink);
+    transition: transform .1s ease, box-shadow .1s ease, filter .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); filter: brightness(1.06); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+  .btn.primary {
+    background: linear-gradient(180deg, #f6dc94 0%, #d9a94b 55%, #b9842c 100%);
+    color: #211504; border-color: var(--ink);
+  }
+  .btn.small { font-size: 14px; padding: 7px 12px 9px; border-radius: 8px; white-space: nowrap; flex: 0 0 auto; }
+
+  /* ============================================================
+     SCENE 1 — INTRO AT THE GYM
+     ============================================================ */
+  .gym-sign {
+    position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 10;
+    text-align: center; padding: 10px 34px 12px; border: 2px solid rgba(238, 242, 233, .82);
+    border-radius: 6px; white-space: nowrap;
+    background: linear-gradient(180deg, rgba(33, 46, 56, .94), rgba(19, 27, 34, .94));
+    box-shadow: 0 5px 0 var(--ink), 0 14px 28px rgba(0, 0, 0, .45), inset 0 0 0 4px rgba(238, 242, 233, .05), inset 0 0 0 5px rgba(201, 151, 63, .45);
+  }
+  .gym-sign::before, .gym-sign::after {
+    content: ""; position: absolute; width: 16px; height: 16px;
+  }
+  .gym-sign::before { left: -8px; top: -8px; border-left: 3px solid var(--brass-light); border-top: 3px solid var(--brass-light); }
+  .gym-sign::after { right: -8px; bottom: -8px; border-right: 3px solid var(--brass-light); border-bottom: 3px solid var(--brass-light); }
+  .sign-top {
+    display: block; font-family: var(--font-display); font-size: clamp(24px, 4.2vw, 44px); line-height: 1;
+    letter-spacing: 1.5px; color: var(--chalk); text-shadow: 0 3px 0 rgba(0, 0, 0, .5);
+  }
+  .sign-sub {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: clamp(7px, 1vw, 9px);
+    letter-spacing: 2px; color: var(--brass-light); text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
+  }
+
+  .intro-ash, .intro-brock {
+    position: absolute; bottom: 30%; z-index: 6; width: clamp(96px, 14vh, 150px);
+    image-rendering: pixelated; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .55));
+  }
+  .intro-ash { left: 19%; }
+  .intro-brock { right: 17%; }
+  .intro-pika {
+    position: absolute; left: 31%; bottom: 29%; z-index: 6; width: clamp(86px, 12vh, 132px);
+    image-rendering: pixelated; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .55));
+    animation: pikaBob 1.6s ease-in-out infinite;
+  }
+  .intro-onix {
+    position: absolute; right: 26%; bottom: 30%; z-index: 5; width: clamp(150px, 22vh, 240px);
+    image-rendering: pixelated; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .58));
+    animation: onixIdle 2.4s ease-in-out infinite;
+  }
+  @keyframes pikaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes onixIdle {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50% { transform: translateY(-8px) rotate(1.4deg); }
+  }
+
+  .intro-card {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    width: min(900px, calc(100% - 24px)); z-index: 12; padding: 24px 26px 18px;
+  }
+  .intro-card p {
+    margin: 8px 0 0; font-size: clamp(16px, 2.2vh, 20px); line-height: 1.5; font-weight: 800;
+    color: var(--chalk); min-height: 3em;
+  }
+  .intro-card .btn { margin-top: 12px; }
+
+  /* ============================================================
+     SCENE 2 — FLOOD THE GYM (pipe-rotation circuit)
+     ============================================================ */
+  .game-layout {
+    position: absolute; inset: 0; z-index: 3;
+    display: grid; grid-template-columns: minmax(190px, 1fr) auto minmax(200px, 1fr);
+    grid-template-areas: "boss board gauges";
+    align-items: center; justify-items: center;
+    gap: clamp(10px, 2vw, 28px);
+    padding: clamp(10px, 2vh, 22px) clamp(12px, 2.4vw, 30px);
+  }
+
+  /* ---- Boss panel ---- */
+  .boss-card {
+    grid-area: boss; justify-self: end; width: 100%; max-width: 290px;
+    padding: 14px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .boss-stage {
+    position: relative; width: 100%; height: min(28vh, 212px);
+    display: flex; align-items: flex-end; justify-content: center; gap: 0;
+  }
+  .boss-stage::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: min(74%, 180px); aspect-ratio: 1;
+    transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+    border: 1.5px dashed rgba(238, 242, 233, .28);
+    box-shadow: 0 0 0 10px rgba(238, 242, 233, .045), inset 0 0 0 16px rgba(238, 242, 233, .04);
+  }
+  .boss-onix {
+    position: relative; z-index: 2; width: clamp(120px, 19vh, 180px);
+    image-rendering: pixelated; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55));
+  }
+  .boss-brock {
+    position: relative; z-index: 3; width: clamp(66px, 10vh, 96px); margin-left: -14px; margin-bottom: 4px;
+    image-rendering: pixelated; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55));
+  }
+  .boss-quote {
+    margin: 2px 0 0; padding-top: 10px; width: 100%; border-top: 1.5px dashed rgba(238, 242, 233, .25);
+    font-size: 13.5px; line-height: 1.45; font-weight: 800; color: var(--chalk-dim); text-align: center;
+    min-height: 3.9em;
+  }
+  .quarry.soaked .boss-stage::after {
+    content: ""; position: absolute; inset: -6%; z-index: 1; pointer-events: none; border-radius: 50%;
+    background: radial-gradient(circle, rgba(110, 215, 248, .45) 0%, rgba(110, 215, 248, 0) 66%);
+  }
+  .quarry.soaked .boss-onix { animation: onixSoak .42s ease-in-out infinite alternate; }
+  .quarry.soaked .boss-brock { animation: brockJump .6s ease-in-out infinite alternate; }
+  @keyframes onixSoak {
+    from { transform: translate(-3px, 2px) rotate(-3deg); filter: brightness(1.18) drop-shadow(0 0 12px rgba(110, 215, 248, .9)); }
+    to { transform: translate(3px, -2px) rotate(3deg); filter: brightness(1.35) drop-shadow(0 0 18px rgba(110, 215, 248, 1)); }
+  }
+  @keyframes brockJump { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+  /* ---- Board column ---- */
+  .board-wrap {
+    grid-area: board; --gap: clamp(4px, .8vh, 9px); --board: min(66vh, 44vw, 560px);
+    width: calc(var(--board) + 2 * var(--gap) + 6px); max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .board-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    width: 100%; padding: 0 4px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .7px; color: var(--brass-light); text-transform: uppercase;
+  }
+  .board-head span:last-child { color: var(--chalk-dim); }
+
+  .board {
+    --cell: calc((var(--board) - var(--gap) * 4) / 5);
+    position: relative; display: grid;
+    grid-template-columns: repeat(5, var(--cell)); grid-template-rows: repeat(5, var(--cell));
+    gap: var(--gap); padding: var(--gap);
+    background: rgba(9, 14, 18, .62);
+    border: 3px solid rgba(238, 242, 233, .55); border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(238, 242, 233, .12), 0 16px 34px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(238, 242, 233, .1);
+    transition: box-shadow .5s ease, border-color .5s ease;
+  }
+  .quarry.soaked .board {
+    border-color: rgba(143, 233, 255, .85);
+    box-shadow: 0 0 0 1px rgba(143, 233, 255, .35), 0 0 34px rgba(79, 195, 232, .5), 0 16px 34px rgba(0, 0, 0, .55);
+  }
+
+  /* ---- Cells ---- */
+  .cell {
+    position: relative; border-radius: 9px;
+    background: linear-gradient(180deg, rgba(52, 68, 81, .92) 0%, rgba(28, 39, 48, .92) 100%);
+    border: 2px solid rgba(238, 242, 233, .26);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(238, 242, 233, .08);
+    padding: 0; color: inherit; -webkit-tap-highlight-color: transparent;
+  }
+  .cell::before {
+    content: ""; position: absolute; inset: 5px; pointer-events: none; opacity: .5;
+    background:
+      linear-gradient(rgba(238, 242, 233, .18) 1px, transparent 1px) 0 0 / 100% 50%,
+      linear-gradient(90deg, rgba(238, 242, 233, .18) 1px, transparent 1px) 50% 0 / 50% 100%;
+    background-repeat: no-repeat;
+  }
+  .cell.pipe { cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .1s ease; }
+  .cell.pipe:hover {
+    border-color: var(--brass-light);
+    background: linear-gradient(180deg, rgba(64, 83, 98, .96) 0%, rgba(34, 47, 58, .96) 100%);
+    box-shadow: 0 0 0 2px rgba(240, 207, 122, .22), inset 0 2px 0 rgba(238, 242, 233, .1);
+  }
+  .cell.pipe:hover .glyph { filter: brightness(1.12); }
+  .cell.pipe:active { transform: scale(.96); }
+  .cell.pipe:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 2px; z-index: 5; }
+  .cell.tank { border-color: rgba(240, 207, 122, .6); background: linear-gradient(180deg, rgba(58, 72, 84, .95) 0%, rgba(30, 40, 49, .95) 100%); }
+  .cell.sprinkler { border-color: rgba(238, 242, 233, .45); }
+  .cell.leak { border-color: rgba(255, 107, 74, .85); }
+
+  /* ---- Pipe glyph: four arms + centre joint, turned by JS ---- */
+  .glyph {
+    position: absolute; inset: 0; display: block; pointer-events: none;
+    transition: transform .18s cubic-bezier(.3, 1.25, .5, 1), filter .15s ease;
+    will-change: transform;
+  }
+  .glyph::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 31%; height: 31%; z-index: 2;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f4f8f5 0%, #b4c0c4 55%, #6c7a82 100%);
+    border: 1.5px solid #37444c;
+  }
+  .arm {
+    position: absolute; display: block; z-index: 1;
+    background: linear-gradient(90deg, #68767e 0%, #eef3f0 42%, #b8c4c8 68%, #6c7a82 100%);
+    border: 1.5px solid #37444c;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+  }
+  .arm.n, .arm.s { left: 50%; width: 22%; transform: translateX(-50%); }
+  .arm.n { top: 0; height: 50%; border-radius: 7px 7px 0 0; border-bottom: 0; }
+  .arm.s { bottom: 0; height: 50%; border-radius: 0 0 7px 7px; border-top: 0; }
+  .arm.e, .arm.w { top: 50%; height: 22%; transform: translateY(-50%); background: linear-gradient(180deg, #68767e 0%, #eef3f0 42%, #b8c4c8 68%, #6c7a82 100%); }
+  .arm.e { right: 0; width: 50%; border-radius: 0 7px 7px 0; border-left: 0; }
+  .arm.w { left: 0; width: 50%; border-radius: 7px 0 0 7px; border-right: 0; }
+  .cell.sprinkler .glyph::after { display: none; }
+
+  /* flowing water */
+  .cell.wet .arm {
+    background-color: #2ba6d1; border-color: #0e4e68;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38), 0 0 8px rgba(79, 195, 232, .55);
+  }
+  .cell.wet .arm.n, .cell.wet .arm.s {
+    background-image: repeating-linear-gradient(180deg, #9fecff 0 6px, #2ba6d1 6px 12px);
+    background-size: 100% 12px; animation: flowY .6s linear infinite;
+  }
+  .cell.wet .arm.e, .cell.wet .arm.w {
+    background-image: repeating-linear-gradient(90deg, #9fecff 0 6px, #2ba6d1 6px 12px);
+    background-size: 12px 100%; animation: flowX .6s linear infinite;
+  }
+  .cell.wet .glyph::after {
+    background: radial-gradient(circle at 35% 30%, #d4f9ff 0%, #45bde5 55%, #177fa5 100%);
+    border-color: #0e4e68;
+  }
+  @keyframes flowY { from { background-position: 0 0; } to { background-position: 0 12px; } }
+  @keyframes flowX { from { background-position: 0 0; } to { background-position: 12px 0; } }
+
+  /* leaking open ends */
+  .arm.leaking {
+    background-image: none !important; background-color: #d9f7ff !important;
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 10px rgba(255, 107, 74, .85) !important;
+    animation: leakPulse .45s ease-in-out infinite alternate !important;
+  }
+  .arm.leaking::after {
+    content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; z-index: 4;
+    background: radial-gradient(circle at 35% 30%, #e6fbff, #4fc3e8 60%, #1f86ad);
+    border: 2px solid var(--danger);
+  }
+  .arm.n.leaking::after { top: -7px; left: 50%; margin-left: -5.5px; }
+  .arm.s.leaking::after { bottom: -7px; left: 50%; margin-left: -5.5px; }
+  .arm.e.leaking::after { right: -7px; top: 50%; margin-top: -5.5px; }
+  .arm.w.leaking::after { left: -7px; top: 50%; margin-top: -5.5px; }
+  @keyframes leakPulse { from { filter: brightness(1); } to { filter: brightness(1.25); } }
+
+  /* ---- Tank hub (centre cell) ---- */
+  .tank-top {
+    position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1; z-index: 4;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #f6e2b4 0%, #d3a552 40%, #9a6d27 74%, #5c3d12 100%);
+    border: 3px solid #2f2210;
+    box-shadow: 0 0 0 2px var(--brass), 0 4px 8px rgba(0, 0, 0, .55), 0 0 14px 2px rgba(79, 195, 232, .45), inset 0 2px 3px rgba(255, 255, 255, .4);
+  }
+  .tank-top::before {
+    content: ""; position: absolute; inset: 17%; border-radius: 50%;
+    border: 1.5px dashed rgba(61, 40, 10, .6);
+  }
+  .tank-top span {
+    position: relative; font-family: var(--font-pixel); font-size: clamp(5px, .9vh, 7px);
+    letter-spacing: .5px; color: #2b1e09;
+  }
+  .cell.tank.wet .tank-top { box-shadow: 0 0 0 2px var(--brass), 0 4px 8px rgba(0, 0, 0, .55), 0 0 18px 4px rgba(79, 195, 232, .65), inset 0 2px 3px rgba(255, 255, 255, .4); }
+
+  /* ---- Sprinkler heads (corners) ---- */
+  .sprinkler-head {
+    position: absolute; left: 50%; top: 50%; width: 48%; aspect-ratio: 1; z-index: 4;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f8e6b8 0%, #d3a552 45%, #8a5f1f 100%);
+    border: 2.5px solid #2f2210;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .55), inset 0 2px 2px rgba(255, 255, 255, .4);
+  }
+  .sprinkler-head::before {
+    content: ""; position: absolute; inset: 27%; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle at 40% 35%, #4b5a64, #1d262d 70%);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .7);
+  }
+  .sprinkler-head::after {
+    content: ""; position: absolute; left: -15%; right: -15%; top: 50%; height: 24%; z-index: 1;
+    transform: translateY(-50%); border-radius: 4px; border: 1.5px solid #2f2210;
+    background: linear-gradient(180deg, #f0cf7a 0%, #c9973f 60%, #7a551c 100%);
+  }
+  .cell.sprinkler.wet .sprinkler-head {
+    background: radial-gradient(circle at 35% 30%, #e2fbff 0%, #58c9ec 45%, #1c82a8 100%);
+    border-color: #0e4e68; box-shadow: 0 0 14px 3px rgba(79, 195, 232, .8), inset 0 2px 2px rgba(255, 255, 255, .5);
+  }
+  .cell.sprinkler.wet .sprinkler-head::after {
+    background: linear-gradient(180deg, #c9f6ff 0%, #4fc3e8 60%, #1f86ad 100%); border-color: #0e4e68;
+  }
+
+  /* sprinkler spray on win */
+  .spray { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 6; pointer-events: none; }
+  .spray i {
+    position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 35% 30%, #e6fbff, #4fc3e8 60%, #1f86ad);
+    box-shadow: 0 0 6px rgba(143, 233, 255, .8);
+  }
+  .cell.sprinkler.spraying .spray i { animation: jetFly .9s ease-out infinite; }
+  .spray i:nth-child(2) { animation-delay: .3s !important; width: 7px !important; height: 7px !important; }
+  .spray i:nth-child(3) { animation-delay: .6s !important; width: 8px !important; height: 8px !important; }
+  @keyframes jetFly {
+    0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(calc(var(--dx) * var(--cell) * .95), calc(var(--dy) * var(--cell) * .95)) scale(1.15); opacity: 0; }
+  }
+
+  /* ---- Board footer ---- */
+  .board-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .hint {
+    flex: 1 1 auto; font-weight: 800; font-size: 12.5px; line-height: 1.35; color: var(--chalk-dim);
+  }
+  .hint.done { color: #9fe6ff; }
+
+  /* ---- Gauge panel ---- */
+  .gauge-panel {
+    grid-area: gauges; justify-self: start; width: 100%; max-width: 264px;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .readout { padding: 11px 13px 13px; }
+  .readout .bp-label { margin-bottom: 6px; }
+  .readout-big { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--chalk); }
+  .readout-big b { font-weight: 400; color: var(--brass-light); }
+  .readout-big small { font-family: var(--font-display); font-size: 16px; color: var(--chalk-dim); margin-left: 2px; }
+  .sprinkler-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .lamp {
+    width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto;
+    background: #131a20; border: 2px solid var(--brass);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, .7);
+    transition: background .25s ease, box-shadow .25s ease;
+  }
+  .lamp.on {
+    background: radial-gradient(circle at 35% 30%, #c4f5ff, #3bb9e2 55%, #1a7da3);
+    box-shadow: 0 0 10px 2px rgba(79, 195, 232, .8), inset 0 2px 2px rgba(255, 255, 255, .55);
+  }
+  #leakCard.alert { border-color: var(--danger); }
+  #leakCard.alert .readout-big b { color: #ff8a6b; }
+  .mini-row { display: flex; gap: 10px; }
+  .mini-row .readout { flex: 1 1 0; min-width: 0; }
+
+  .gauge {
+    position: relative; width: 128px; height: 128px; margin: 4px auto 2px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f8e4b2 0%, #d8ab57 35%, #a5762c 70%, #6e4a17 100%);
+    border: 4px solid #3a2a10;
+    box-shadow: 0 0 0 3px var(--brass), 0 5px 0 var(--ink), inset 0 2px 4px rgba(255, 255, 255, .35);
+  }
+  .gauge::after {
+    content: ""; position: absolute; inset: 8px; border-radius: 50%; pointer-events: none;
+    background: linear-gradient(140deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, 0) 42%);
+  }
+  .gauge-face {
+    position: absolute; inset: 11px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #fbf6e6 0%, #e6dec6 68%, #c9bf9f 100%);
+    border: 3px solid var(--brass-dark);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, .35);
+  }
+  .gauge-face::before {
+    content: ""; position: absolute; inset: 3px; border-radius: 50%; opacity: .7;
+    background: repeating-conic-gradient(from 0deg, #2b2316 0deg 1.6deg, transparent 1.6deg 18deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 70%, #000 71% 100%);
+    mask: radial-gradient(circle, transparent 0 70%, #000 71% 100%);
+  }
+  .needle {
+    position: absolute; left: 50%; bottom: 50%; width: 4px; height: 36%; margin-left: -2px; z-index: 2;
+    background: linear-gradient(180deg, #d84a35 0%, #8e2417 100%);
+    border-radius: 2px; transform-origin: 50% 100%; transform: rotate(-90deg);
+    transition: transform .35s cubic-bezier(.3, 1.3, .5, 1);
+  }
+  #pressurePct {
+    position: absolute; left: 0; right: 0; bottom: 12%; z-index: 3; text-align: center;
+    font-family: var(--font-pixel); font-size: 8px; color: #2b2316; letter-spacing: .3px;
+  }
+  .gauge-min, .gauge-max {
+    position: absolute; bottom: 6%; z-index: 3; font-family: var(--font-pixel);
+    font-size: 5px; color: rgba(43, 35, 22, .7);
+  }
+  .gauge-min { left: 13%; }
+  .gauge-max { right: 9%; }
+  .gauge-hub {
+    position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; z-index: 4;
+    border-radius: 50%; border: 2px solid #3a2a10;
+    background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass) 60%, var(--brass-dark));
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .5);
+  }
+  #pressureCard.low .needle { background: linear-gradient(180deg, #ff7a5c 0%, #a82d1c 100%); }
+
+  .key-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; }
+  .key-strip .bp-label { margin: 0; }
+  .key-state {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-pixel);
+    font-size: 8px; letter-spacing: .5px; color: #ff9a7c;
+  }
+  .key-state::before {
+    content: ""; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto;
+    background: var(--danger); box-shadow: 0 0 8px rgba(255, 107, 74, .7);
+  }
+  .key-strip.open { border-color: var(--brass-light); }
+  .key-strip.open .key-state { color: #9fe6ff; }
+  .key-strip.open .key-state::before { background: var(--water); box-shadow: 0 0 10px rgba(79, 195, 232, .9); }
+
+  /* ---- End screen ---- */
+  .screen {
+    position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
+    padding: 18px; background: radial-gradient(circle at 50% 42%, rgba(24, 36, 45, .45), rgba(6, 10, 13, .86));
+    backdrop-filter: blur(3px);
+  }
+  .screen.show { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .end-card {
+    width: 100%; max-width: 480px; text-align: center; padding: 22px 24px 24px;
+    animation: popIn .34s cubic-bezier(.3, 1.5, .5, 1) both;
+  }
+  @keyframes popIn { from { transform: scale(.78); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .badge-wrap { position: relative; width: 116px; height: 116px; margin: 8px auto 4px; }
+  .boulder-badge {
+    position: relative; z-index: 2; width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(240, 207, 122, .55));
+    animation: badgeFloat 2.2s ease-in-out infinite;
+  }
+  @keyframes badgeFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .badge-glow {
+    position: absolute; inset: -18%; z-index: 1; border-radius: 50%;
+    background: radial-gradient(circle, rgba(240, 207, 122, .42) 0%, rgba(240, 207, 122, 0) 68%);
+  }
+  .end-card h3 {
+    margin: 6px 0 6px; font-family: var(--font-display); font-size: clamp(28px, 5vw, 38px);
+    letter-spacing: 1.2px; line-height: 1.02; color: var(--brass-light);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+  }
+  .end-card p { margin: 0 auto 14px; max-width: 370px; font-size: 15.5px; line-height: 1.45; font-weight: 800; color: rgba(238, 242, 233, .84); }
+  .end-stats { display: flex; justify-content: center; gap: 9px; margin: 0 0 18px; }
+  .end-stats > div {
+    flex: 1 1 0; max-width: 150px; padding: 8px 8px 9px; border-radius: 8px;
+    background: rgba(10, 15, 19, .45); border: 1.5px dashed rgba(238, 242, 233, .3);
+  }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.1; color: var(--brass-light); }
+  .end-stats span { display: block; margin-top: 3px; font-family: var(--font-pixel); font-size: 6px; letter-spacing: .4px; color: var(--chalk-dim); }
+  .end-card .btn { font-size: 21px; padding: 12px 26px 14px; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .game-layout {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 8px 10px 10px;
+    }
+    .gauge-panel {
+      order: 1; display: grid; grid-template-columns: 1.1fr 1fr 1fr; align-items: stretch;
+      gap: 6px; width: 100%; max-width: 520px;
+    }
+    .readout { padding: 6px 9px 8px; }
+    .bp-label { font-size: 6px; }
+    .readout .bp-label { margin-bottom: 4px; }
+    .readout-big { font-size: 22px; }
+    .sprinkler-row { gap: 5px; margin-bottom: 3px; }
+    .lamp { width: 13px; height: 13px; border-width: 1.5px; }
+    .gauge { width: 78px; height: 78px; margin: 1px auto 0; border-width: 3px; box-shadow: 0 0 0 2px var(--brass), 0 3px 0 var(--ink); }
+    .gauge-face { inset: 7px; border-width: 2px; }
+    .gauge-hub { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+    #pressurePct { font-size: 6px; bottom: 9%; }
+    .gauge-min, .gauge-max { display: none; }
+    .mini-row { display: flex; flex-direction: column; gap: 6px; }
+    .mini-row .readout { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 9px 6px; }
+    .mini-row .readout .bp-label { margin: 0; }
+    .mini-row .readout-big { font-size: 19px; }
+    .key-strip { display: none; }
+
+    .board-wrap { order: 2; --gap: clamp(4px, .9vw, 7px); --board: min(54vh, calc(100vw - 28px), 520px); gap: 6px; }
+    .board-head { font-size: 6px; letter-spacing: .5px; }
+    .board { border-width: 2px; border-radius: 10px; }
+    .cell { border-radius: 7px; }
+    .hint { font-size: 11.5px; }
+    .btn.small { font-size: 14px; padding: 6px 10px 8px; }
+
+    .boss-card {
+      order: 3; flex-direction: row; align-items: center; gap: 10px; text-align: left;
+      max-width: 520px; padding: 8px 12px;
+    }
+    .boss-card .bp-label { display: none; }
+    .boss-stage { width: auto; height: 52px; flex: 0 0 auto; gap: 0; }
+    .boss-stage::before { display: none; }
+    .boss-onix { width: 66px; }
+    .boss-brock { width: 40px; margin-left: -8px; margin-bottom: 0; }
+    .boss-quote {
+      border-top: 0; margin: 0; padding: 0; min-height: 0; text-align: left;
+      font-size: 12px; line-height: 1.35;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 9px 14px; gap: 8px; }
+    .brand .ball { width: 30px; height: 30px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 20px; }
+    .brand small { font-size: 6px; }
+    .region-chip { display: none; }
+    .frame { inset: 6px; }
+    .corner { width: 14px; height: 14px; }
+    .corner.tl { left: 10px; top: 10px; } .corner.tr { right: 10px; top: 10px; }
+    .corner.bl { left: 10px; bottom: 10px; } .corner.br { right: 10px; bottom: 10px; }
+
+    .gym-sign { top: 10px; padding: 8px 18px 9px; }
+    .intro-ash { left: 5%; bottom: 38%; width: 76px; }
+    .intro-pika { left: 25%; bottom: 37%; width: 68px; }
+    .intro-onix { right: 22%; bottom: 38%; width: 118px; }
+    .intro-brock { right: 4%; bottom: 38%; width: 72px; }
+    .intro-card { bottom: 12px; padding: 20px 16px 14px; border-radius: 10px; }
+    .intro-card p { font-size: 16px; min-height: 5em; }
+    .who { left: 14px; font-size: 15px; padding: 6px 12px 7px; }
+
+    .game-layout { gap: 6px; padding: 6px 8px 8px; }
+    .board-wrap { --board: min(52vh, calc(100vw - 24px), 430px); }
+    .board-head span:last-child { display: none; }
+    .hint { font-size: 11px; line-height: 1.3; }
+    .btn.small { font-size: 13px; padding: 5px 9px 7px; }
+    .end-card { padding: 20px 16px 18px; }
+    .badge-wrap { width: 96px; height: 96px; }
+    .end-card p { font-size: 14.5px; }
+  }
+
+  /* short landscape screens (phones on their side) */
+  @media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+    .topbar { padding: 5px 16px; gap: 8px; }
+    .brand .ball { width: 28px; height: 28px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 19px; }
+    .brand small { font-size: 5.5px; margin-top: 3px; }
+    .region-chip { font-size: 10px; padding: 4px 9px; }
+    .page-chip { font-size: 8px; padding: 5px 7px; }
+
+    .gym-sign { top: 8px; padding: 6px 22px 8px; }
+    .sign-top { font-size: 26px; }
+    .sign-sub { font-size: 7px; margin-top: 3px; }
+    .intro-card { bottom: 8px; width: min(700px, calc(100% - 20px)); padding: 16px 18px 10px; }
+    .intro-card p { font-size: 13.5px; min-height: 2.8em; margin-top: 4px; line-height: 1.4; }
+    .intro-card .btn { margin-top: 6px; font-size: 15px; padding: 6px 16px 8px; }
+    .who { top: -13px; left: 16px; font-size: 13px; padding: 5px 10px 6px; }
+    .intro-ash, .intro-brock { width: 76px; bottom: 36%; }
+    .intro-ash { left: 17%; }
+    .intro-brock { right: 11%; }
+    .intro-pika { width: 66px; bottom: 35%; left: 28%; }
+    .intro-onix { width: 118px; bottom: 36%; right: 21%; }
+
+    .game-layout {
+      display: grid; grid-template-columns: minmax(180px, 1fr) auto;
+      grid-template-areas: "gauges board"; align-items: center; justify-items: center;
+      gap: 10px; padding: 6px 12px;
+    }
+    .gauge-panel { grid-area: gauges; display: flex; flex-direction: column; gap: 5px; width: 100%; max-width: 290px; }
+    .readout { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; }
+    .readout .bp-label { margin: 0; }
+    .gauge { width: 66px; height: 66px; margin: 0; }
+    #pressureCard { padding: 5px 10px; }
+    .key-strip { display: none; }
+    .mini-row { flex-direction: row; gap: 5px; }
+    .mini-row .readout { flex-direction: row; }
+    .sprinkler-row { margin: 0; }
+    .boss-card { display: none; }
+    .board-wrap { grid-area: board; --board: min(66vh, 42vw, 330px); gap: 4px; }
+    .board-head span:last-child { display: none; }
+    .hint { display: none; }
+    .board-foot { justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro-pika, .intro-onix, .boulder-badge, .quarry.soaked .boss-onix, .quarry.soaked .boss-brock { animation: none; }
+    .scene.active, .screen.show, .end-card { animation: none; }
+    .cell.wet .arm, .arm.leaking, .cell.sprinkler.spraying .spray i { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ball" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name">POKéMON <em>ESCAPE</em></span>
+      <small>PAGE 03 · BREAKING THE ROCK</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · PEWTER CITY</span>
+    <span class="page-chip">03 / 15</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO AT THE GYM ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="quarry">
+      <span class="frame" aria-hidden="true"></span>
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <div class="gym-sign">
+        <span class="sign-top">PEWTER CITY GYM</span>
+        <span class="sign-sub">BREAKING THE ROCK</span>
+      </div>
+
+      <img src="assets/ash.png" alt="Ash" class="intro-ash" draggable="false">
+      <img src="assets/pikachu.gif" alt="Pikachu" class="intro-pika" draggable="false">
+      <img src="assets/onix.gif" alt="Onix" class="intro-onix" draggable="false">
+      <img src="assets/brock.png" alt="Brock" class="intro-brock" draggable="false">
+
+      <div class="bp-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn primary" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: FLOOD THE GYM ============ -->
+  <section id="scene-game" class="scene">
+    <div id="quarry" class="quarry">
+      <span class="frame" aria-hidden="true"></span>
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <div class="game-layout">
+        <!-- Boss panel -->
+        <aside class="bp-card boss-card">
+          <span class="bp-label">GYM LEADER · ROCK TYPE</span>
+          <div class="boss-stage">
+            <img src="assets/onix.gif" alt="Brock's Onix" class="boss-onix" draggable="false">
+            <img src="assets/brock.png" alt="Brock" class="boss-brock" draggable="false">
+          </div>
+          <p class="boss-quote" id="bossQuote">"Electric moves bounce right off Onix."</p>
+        </aside>
+
+        <!-- Pipe board -->
+        <div class="board-wrap">
+          <div class="board-head">
+            <span>ROOFTOP CIRCUIT · 5 × 5</span>
+            <span>SHEET 03 · TANK TO SPRINKLERS</span>
+          </div>
+          <div id="board" class="board" role="group" aria-label="5 by 5 rooftop pipe circuit"></div>
+          <div class="board-foot">
+            <div id="hint" class="hint" aria-live="polite">Click a pipe to turn it. Link the tank to all 4 sprinklers with no leaks.</div>
+            <button id="resetBtn" class="btn small" type="button">↻ Reset Pipes</button>
+          </div>
+        </div>
+
+        <!-- Brass gauges -->
+        <aside class="gauge-panel">
+          <div class="bp-card readout" id="sprinklerCard">
+            <span class="bp-label">SPRINKLERS ONLINE</span>
+            <div class="sprinkler-row" aria-hidden="true">
+              <i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i>
+            </div>
+            <span class="readout-big"><b id="sprinklerCount">0</b><small>/ 4</small></span>
+          </div>
+
+          <div class="bp-card readout" id="pressureCard">
+            <span class="bp-label">LINE PRESSURE</span>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-face">
+                <span class="gauge-min">0</span>
+                <span class="gauge-max">100</span>
+                <span id="pressurePct">0%</span>
+                <div class="needle" id="needle"></div>
+              </div>
+              <div class="gauge-hub"></div>
+            </div>
+          </div>
+
+          <div class="mini-row">
+            <div class="bp-card readout" id="leakCard">
+              <span class="bp-label">LEAKS</span>
+              <span class="readout-big"><b id="leakCount">0</b></span>
+            </div>
+            <div class="bp-card readout" id="moveCard">
+              <span class="bp-label">MOVES</span>
+              <span class="readout-big"><b id="moveCount">0</b></span>
+            </div>
+          </div>
+
+          <div class="bp-card key-strip" id="keyStrip">
+            <span class="bp-label">BADGE KEY</span>
+            <span class="key-state" id="keyState">LOCKED</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="bp-card end-card">
+          <span class="bp-label">GYM CHALLENGE COMPLETE</span>
+          <div class="badge-wrap" aria-hidden="true">
+            <div class="badge-glow"></div>
+            <svg class="boulder-badge" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="badgeOuter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#d7dee2"/>
+                  <stop offset=".5" stop-color="#8a969e"/>
+                  <stop offset="1" stop-color="#4c5860"/>
+                </linearGradient>
+                <linearGradient id="badgeInner" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#aab6bd"/>
+                  <stop offset="1" stop-color="#5b6871"/>
+                </linearGradient>
+              </defs>
+              <polygon points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38" fill="url(#badgeOuter)" stroke="#1b2228" stroke-width="5"/>
+              <polygon points="42,18 78,18 102,42 102,78 78,102 42,102 18,78 18,42" fill="url(#badgeInner)" stroke="#39454d" stroke-width="3"/>
+              <polygon points="42,18 78,18 60,60" fill="rgba(255,255,255,.28)"/>
+              <polygon points="18,42 42,18 60,60" fill="rgba(0,0,0,.16)"/>
+              <polygon points="102,78 102,42 60,60" fill="rgba(255,255,255,.12)"/>
+              <circle cx="60" cy="60" r="13" fill="#232d34" stroke="#f0cf7a" stroke-width="3"/>
+              <path d="M60 51 v18 M51 60 h18" stroke="#f0cf7a" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>BOULDER BADGE UNLOCKED!</h3>
+          <p>All four sprinklers soaked Onix. The pressure lock clicks open and the Boulder Badge key is yours.</p>
+          <div class="end-stats">
+            <div><b id="winMoves">0</b><span>MOVES</span></div>
+            <div><b id="winPressure">100%</b><span>PRESSURE</span></div>
+            <div><b>0</b><span>LEAKS</span></div>
+          </div>
+          <a class="btn primary" id="nextLink" href="page4.html">Next Page ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 3 — Breaking the Rock
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'Pewter City Gym... Brock is the Rock-type Gym Leader.' },
+    { who: 'brock', name: 'BROCK',   text: 'Electric attacks bounce right off my Onix. Rock does not flinch.' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika... pii.' },
+    { who: 'ash',   name: 'ASH',     text: 'Then we change the plan. I saw a water tank on the roof and four old overhead sprinklers.' },
+    { who: 'brock', name: 'BROCK',   text: 'Those sprinkler pipes are turned every which way. Nobody can sort out that mess.' },
+    { who: 'ash',   name: 'ASH',     text: 'Blueprint time! I will turn the pipes, soak Onix, and unlock the Boulder Badge key!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Open Blueprint ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      startGame();
+    }
+  });
+
+  /* ---------- Flood the Gym (pipe-rotation circuit) ---------- */
+  const N = 1, E = 2, S = 4, W = 8;               // side bits
+  const BITS = [[N, 'n'], [E, 'e'], [S, 's'], [W, 'w']];
+  const OPP_BIT = { 1: 4, 2: 8, 4: 1, 8: 2 };
+  const DELTA = { n: [-1, 0], e: [0, 1], s: [1, 0], w: [0, -1] };
+  const SIDE_BIT = { N: N, E: E, S: S, W: W };
+
+  const HUB = { r: 2, c: 2 };                     // rooftop tank sits on the centre cell
+
+  // Four overhead sprinklers in the corners. "open" is the side that faces the grid.
+  const SPRINKLERS = [
+    { r: 0, c: 0, open: 'E', dx:  1, dy:  1 },
+    { r: 0, c: 4, open: 'W', dx: -1, dy:  1 },
+    { r: 4, c: 0, open: 'E', dx:  1, dy: -1 },
+    { r: 4, c: 4, open: 'W', dx: -1, dy: -1 }
+  ];
+
+  // Solved pipe layout. Rotating every tile back to 0 turns the board into this.
+  const PIPES = [
+    { r: 1, c: 2, mask: S | W }, { r: 1, c: 1, mask: N | E }, { r: 0, c: 1, mask: S | W },
+    { r: 2, c: 3, mask: N | W }, { r: 1, c: 3, mask: N | S }, { r: 0, c: 3, mask: S | E },
+    { r: 3, c: 2, mask: N | E }, { r: 3, c: 3, mask: S | W }, { r: 4, c: 3, mask: N | E },
+    { r: 2, c: 1, mask: E | S }, { r: 3, c: 1, mask: N | S }, { r: 4, c: 1, mask: N | W }
+  ];
+
+  // Extra pipes that are dry in the solved layout. They add turns and dead ends.
+  const DECOYS = [
+    { r: 0, c: 2, mask: E | W }, { r: 1, c: 0, mask: N | E }, { r: 1, c: 4, mask: S | W },
+    { r: 2, c: 0, mask: N | S }, { r: 2, c: 4, mask: N | E }, { r: 3, c: 0, mask: E | S },
+    { r: 3, c: 4, mask: E | W }, { r: 4, c: 2, mask: N | W }
+  ];
+
+  const HINT_TEXT = 'Click a pipe to turn it. Link the tank to all 4 sprinklers with no leaks.';
+
+  const quarry      = $('#quarry');
+  const board       = $('#board');
+  const hint        = $('#hint');
+  const resetBtn    = $('#resetBtn');
+  const bossQuote   = $('#bossQuote');
+  const sprinklerCount = $('#sprinklerCount');
+  const leakCount   = $('#leakCount');
+  const leakCard    = $('#leakCard');
+  const moveCount   = $('#moveCount');
+  const pressureCard = $('#pressureCard');
+  const pressurePct = $('#pressurePct');
+  const needle      = $('#needle');
+  const keyStrip    = $('#keyStrip');
+  const keyState    = $('#keyState');
+  const winScreen   = $('#winScreen');
+  const winMoves    = $('#winMoves');
+  const winPressure = $('#winPressure');
+  const lamps       = $$('.lamp');
+
+  const grid = [];
+  const sprinklerCells = [];
+  let lampIndex = 0;
+
+  const game = {
+    phase: 'idle',       // idle | play | win
+    moves: 0,
+    winTimer: 0
+  };
+
+  function rotMask(mask, rot) {
+    for (let i = 0; i < rot; i++) mask = ((mask << 1) & 15) | ((mask >> 3) & 1);
+    return mask;
+  }
+
+  function sprinklerAt(r, c) {
+    return SPRINKLERS.find(s => s.r === r && s.c === c) || null;
+  }
+
+  /* ---------- Build the 5 x 5 board once ---------- */
+  function buildBoard() {
+    board.innerHTML = '';
+    const pipeAt = {};
+    PIPES.concat(DECOYS).forEach(p => { pipeAt[p.r + ',' + p.c] = p.mask; });
+
+    for (let r = 0; r < 5; r++) {
+      grid[r] = [];
+      for (let c = 0; c < 5; c++) {
+        const spr = sprinklerAt(r, c);
+        let kind, mask;
+        if (r === HUB.r && c === HUB.c) { kind = 'tank'; mask = 15; }
+        else if (spr) { kind = 'sprinkler'; mask = SIDE_BIT[spr.open]; }
+        else { kind = 'pipe'; mask = pipeAt[r + ',' + c]; }
+
+        const el = document.createElement(kind === 'pipe' ? 'button' : 'div');
+        el.className = 'cell ' + kind;
+        el.dataset.r = r;
+        el.dataset.c = c;
+        if (kind === 'pipe') {
+          el.type = 'button';
+          el.setAttribute('aria-label', 'Pipe, row ' + (r + 1) + ', column ' + (c + 1) + '. Click to turn.');
+        }
+        if (kind === 'sprinkler') {
+          el.style.setProperty('--dx', spr.dx);
+          el.style.setProperty('--dy', spr.dy);
+        }
+
+        const glyph = document.createElement('span');
+        glyph.className = 'glyph';
+        const arms = {};
+        BITS.forEach(([bit, key]) => {
+          if (mask & bit) {
+            const arm = document.createElement('span');
+            arm.className = 'arm ' + key;
+            glyph.appendChild(arm);
+            arms[key] = arm;
+          }
+        });
+        el.appendChild(glyph);
+
+        if (kind === 'tank') {
+          const top = document.createElement('span');
+          top.className = 'tank-top';
+          const label = document.createElement('span');
+          label.textContent = 'TANK';
+          top.appendChild(label);
+          el.appendChild(top);
+        }
+        if (kind === 'sprinkler') {
+          const head = document.createElement('span');
+          head.className = 'sprinkler-head';
+          el.appendChild(head);
+          const spray = document.createElement('span');
+          spray.className = 'spray';
+          for (let i = 0; i < 3; i++) spray.appendChild(document.createElement('i'));
+          el.appendChild(spray);
+        }
+
+        board.appendChild(el);
+        const cell = { r, c, kind, baseMask: mask, rot: 0, el, glyph, arms };
+        grid[r][c] = cell;
+
+        if (kind === 'sprinkler') {
+          sprinklerCells.push({ cell, lamp: lamps[lampIndex++] });
+        }
+      }
+    }
+  }
+
+  /* ---------- Flow maths ---------- */
+  function computeFlow() {
+    const masks = grid.map(row => row.map(cell => {
+      if (cell.kind === 'tank') return 15;
+      if (cell.kind === 'sprinkler') return cell.baseMask;
+      return rotMask(cell.baseMask, cell.rot);
+    }));
+
+    const wet = Array.from({ length: 5 }, () => Array(5).fill(false));
+    const queue = [[HUB.r, HUB.c]];
+    wet[HUB.r][HUB.c] = true;
+    for (let head = 0; head < queue.length; head++) {
+      const [r, c] = queue[head];
+      BITS.forEach(([bit, key]) => {
+        if (!(masks[r][c] & bit)) return;
+        const [dr, dc] = DELTA[key];
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nr > 4 || nc < 0 || nc > 4) return;
+        if (wet[nr][nc]) return;
+        if (!(masks[nr][nc] & OPP_BIT[bit])) return;
+        wet[nr][nc] = true;
+        queue.push([nr, nc]);
+      });
+    }
+
+    let leaks = 0;
+    const leakSides = Array.from({ length: 5 }, () => Array(5).fill(null));
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        if (!wet[r][c]) continue;
+        BITS.forEach(([bit, key]) => {
+          if (!(masks[r][c] & bit)) return;
+          const [dr, dc] = DELTA[key];
+          const nr = r + dr, nc = c + dc;
+          const matched = nr >= 0 && nr <= 4 && nc >= 0 && nc <= 4 && (masks[nr][nc] & OPP_BIT[bit]);
+          if (!matched) {
+            leaks++;
+            if (!leakSides[r][c]) leakSides[r][c] = [];
+            leakSides[r][c].push(key);
+          }
+        });
+      }
+    }
+
+    const sprinklerWet = SPRINKLERS.map(s => wet[s.r][s.c]);
+    const wetCount = sprinklerWet.filter(Boolean).length;
+    const pressure = Math.max(0, 100 - leaks * 18 - (4 - wetCount) * 6);
+    return { wet, leakSides, leaks, sprinklerWet, wetCount, pressure, win: wetCount === 4 && leaks === 0 };
+  }
+
+  function paintFlow(st) {
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const cell = grid[r][c];
+        cell.el.classList.remove('wet', 'leak');
+        Object.keys(cell.arms).forEach(k => cell.arms[k].classList.remove('leaking'));
+        if (st.wet[r][c]) cell.el.classList.add('wet');
+        const sides = st.leakSides[r][c];
+        if (sides) {
+          cell.el.classList.add('leak');
+          sides.forEach(k => { if (cell.arms[k]) cell.arms[k].classList.add('leaking'); });
+        }
+      }
+    }
+
+    sprinklerCells.forEach((s, i) => s.lamp.classList.toggle('on', st.sprinklerWet[i]));
+    sprinklerCount.textContent = st.wetCount;
+    leakCount.textContent = st.leaks;
+    leakCard.classList.toggle('alert', st.leaks > 0);
+    pressurePct.textContent = st.pressure + '%';
+    needle.style.transform = 'rotate(' + (-90 + st.pressure * 1.8) + 'deg)';
+    pressureCard.classList.toggle('low', st.pressure < 50);
+
+    if (game.phase === 'play') {
+      if (st.leaks > 0) {
+        bossQuote.textContent = '"The lines are leaking! Turn every open end until it meets another pipe."';
+      } else if (st.wetCount === 0) {
+        bossQuote.textContent = '"The tank is full. Turn the pipes to reach all four sprinkler heads."';
+      } else if (st.wetCount < 4) {
+        bossQuote.textContent = '"Water is flowing! ' + st.wetCount + ' of 4 sprinklers are online."';
+      } else {
+        bossQuote.textContent = '"All four sprinklers are online and the lines are tight!"';
+      }
+    }
+  }
+
+  function updateFlow() {
+    const st = computeFlow();
+    paintFlow(st);
+    return st;
+  }
+
+  /* ---------- Turns, scramble, reset ---------- */
+  function isStraight(mask) { return mask === (N | S) || mask === (E | W); }
+
+  function scramble() {
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const cell = grid[r][c];
+        if (cell.kind !== 'pipe') continue;
+        // Straights get a quarter turn (1 or 3); elbows get 1, 2 or 3 quarter turns.
+        cell.rot = isStraight(cell.baseMask)
+          ? (Math.random() < 0.5 ? 1 : 3)
+          : 1 + Math.floor(Math.random() * 3);
+        cell.glyph.style.transform = 'rotate(' + (cell.rot * 90) + 'deg)';
+      }
+    }
+  }
+
+  function resetPuzzle() {
+    clearTimeout(game.winTimer);
+    game.phase = 'play';
+    game.moves = 0;
+    moveCount.textContent = '0';
+
+    quarry.classList.remove('soaked');
+    winScreen.classList.remove('show');
+    sprinklerCells.forEach(s => s.cell.el.classList.remove('spraying'));
+    keyStrip.classList.remove('open');
+    keyState.textContent = 'LOCKED';
+    hint.textContent = HINT_TEXT;
+    hint.classList.remove('done');
+
+    let tries = 0;
+    do {
+      scramble();
+      tries++;
+    } while (computeFlow().win && tries < 40);
+
+    updateFlow();
+  }
+
+  function turnPipe(cell) {
+    if (game.phase !== 'play') return;
+    cell.rot = (cell.rot + 1) % 4;
+    cell.glyph.style.transform = 'rotate(' + (cell.rot * 90) + 'deg)';
+    game.moves++;
+    moveCount.textContent = game.moves;
+    const st = updateFlow();
+    if (st.win) winGame();
+  }
+
+  board.addEventListener('click', e => {
+    const btn = e.target.closest('.pipe');
+    if (!btn) return;
+    turnPipe(grid[+btn.dataset.r][+btn.dataset.c]);
+  });
+
+  resetBtn.addEventListener('click', resetPuzzle);
+
+  /* ---------- Win ---------- */
+  function winGame() {
+    if (game.phase !== 'play') return;
+    game.phase = 'win';
+    quarry.classList.add('soaked');
+    sprinklerCells.forEach(s => s.cell.el.classList.add('spraying'));
+    keyStrip.classList.add('open');
+    keyState.textContent = 'UNLOCKED';
+    bossQuote.textContent = '"Onix is soaked! The sprinklers are working!"';
+    hint.textContent = 'Circuit complete — all four sprinklers are online!';
+    hint.classList.add('done');
+    winMoves.textContent = game.moves;
+    winPressure.textContent = '100%';
+
+    game.winTimer = setTimeout(() => {
+      if (game.phase === 'win') winScreen.classList.add('show');
+    }, 1300);
+  }
+
+  function startGame() {
+    resetPuzzle();
+  }
+
+  buildBoard();
+  renderIntro();
+  console.log(
+    '%c🧱 POKéMON ESCAPE %c Page 3 loaded ',
+    'background:#c9973f;color:#131a20;font-weight:900;padding:3px 6px;border-radius:4px 0 0 4px;',
+    'background:#24313b;color:#eef2e9;padding:3px 6px;border-radius:0 4px 4px 0;'
+  );
+})();
+</script>
+</body>
+</html>

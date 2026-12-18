@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 12 — Meltdown Path</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — volcanic basalt & magma palette
+     ============================================================ */
+  :root {
+    --obs-950: #0c0605;
+    --obs-900: #150b09;
+    --obs-800: #22120e;
+    --obs-700: #33201a;
+    --rock-500: #5a463e;
+    --rock-300: #8a6f60;
+    --lava-500: #ff7a1a;
+    --lava-400: #ffa23a;
+    --hot: #ffd24a;
+    --deep: #b3260a;
+    --cream: #ffe9cf;
+    --cyan: #7fe3ff;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--cream);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--obs-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — obsidian slab with a glowing magma trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 70; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      radial-gradient(50% 150% at 20% 0%, rgba(255, 122, 26, .25) 0%, rgba(255, 122, 26, 0) 70%),
+      repeating-linear-gradient(115deg, rgba(0, 0, 0, .35) 0 3px, transparent 3px 16px),
+      linear-gradient(180deg, #2a1611 0%, #170c09 60%, #0c0605 100%);
+    border-bottom: 4px solid var(--lava-500);
+    box-shadow: 0 3px 0 #3a1006, 0 10px 26px rgba(255, 110, 30, .22);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--hot) 0 8px, transparent 8px 34px);
+    opacity: .7; pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .magma-mark {
+    width: 36px; height: 36px; flex: 0 0 auto; border-radius: 8px 8px 12px 12px; position: relative;
+    background: radial-gradient(circle at 50% 75%, var(--hot) 0%, var(--lava-500) 35%, var(--deep) 62%, #3a0f08 100%);
+    border: 2px solid #0c0605; box-shadow: 0 0 16px rgba(255, 122, 26, .65), inset 0 0 10px rgba(0, 0, 0, .55);
+  }
+  .brand .magma-mark::before {
+    content: ""; position: absolute; left: 18%; right: 18%; top: -5px; height: 10px; border-radius: 50% 50% 30% 30%;
+    background: #1a0d0a; border: 2px solid #0c0605;
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: var(--cream); text-shadow: 0 2px 0 #0c0605, 0 0 14px rgba(255, 140, 40, .45);
+  }
+  .brand-name em { font-style: normal; color: var(--lava-400); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: #ffb27a; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--cream);
+    background: rgba(255, 122, 26, .14); border: 2px solid var(--lava-500); padding: 5px 12px; border-radius: 999px;
+    box-shadow: inset 0 0 10px rgba(255, 140, 40, .25);
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #2a0c04; letter-spacing: .5px;
+    background: linear-gradient(180deg, #ffd98a, #ff8a2a); border: 2px solid #5a1c06; border-radius: 6px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #5a1c06, 0 0 16px rgba(255, 130, 30, .5);
+  }
+
+  /* ============================================================
+     SCENES + BUTTONS
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .4s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 400; font-size: 18px; letter-spacing: 1px;
+    color: #2a0c04; background: linear-gradient(180deg, #ffe09a, #ff8a2a);
+    border: 2px solid #4a1404; border-radius: 8px; padding: 10px 22px; cursor: pointer;
+    box-shadow: 0 5px 0 #4a1404, 0 0 22px rgba(255, 130, 30, .35);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none; text-transform: uppercase;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4a1404; }
+  .btn.small { font-size: 14px; padding: 8px 14px; }
+
+  /* ============================================================
+     VOLCANO BACKDROP + EMBERS
+     ============================================================ */
+  .volcano {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(80% 50% at 50% 112%, #ffc45a 0%, #ff7a1a 20%, #a8240a 44%, #3a0f08 72%, transparent 100%),
+      linear-gradient(180deg, #150b09 0%, #22120e 46%, #3a150c 100%);
+  }
+  .volcano::before {
+    /* cracked obsidian shards in the backdrop */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background:
+      repeating-linear-gradient(118deg, rgba(255, 130, 40, .07) 0 2px, transparent 2px 46px),
+      repeating-linear-gradient(62deg, rgba(255, 130, 40, .06) 0 2px, transparent 2px 66px),
+      linear-gradient(180deg, transparent 0 70%, rgba(255, 122, 26, .16) 100%);
+  }
+  .embers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .ember {
+    position: absolute; bottom: -14px; border-radius: 50%;
+    background: radial-gradient(circle, #fff3c4 0%, #ff9a2a 55%, rgba(255, 100, 20, 0) 75%);
+    box-shadow: 0 0 8px rgba(255, 140, 40, .8);
+    animation: emberRise linear infinite; opacity: 0;
+  }
+  @keyframes emberRise {
+    0% { transform: translate(0, 0) scale(.5); opacity: 0; }
+    10% { opacity: .95; }
+    70% { opacity: .8; }
+    100% { transform: translate(var(--drift, 24px), -104vh) scale(.15); opacity: 0; }
+  }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-volcano { align-items: center; }
+  .volcano-sign {
+    position: relative; z-index: 4; margin-top: 14px; text-align: center;
+    padding: 10px 34px 12px; border-radius: 8px;
+    background: linear-gradient(180deg, #33201a 0%, #1a0d0a 100%);
+    border: 3px solid var(--lava-500);
+    box-shadow: 0 5px 0 #0c0605, 0 0 26px rgba(255, 122, 26, .45), inset 0 0 18px rgba(0, 0, 0, .7);
+  }
+  .volcano-sign h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3.3vw, 36px); letter-spacing: 1.8px; line-height: 1; color: var(--cream); text-shadow: 0 0 16px rgba(255, 140, 40, .7), 0 3px 0 #0c0605; }
+  .volcano-sign small { display: block; margin-top: 7px; font-family: var(--font-pixel); font-size: clamp(6.5px, .95vw, 9px); letter-spacing: 1.3px; color: #ffb27a; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(255, 130, 40, .4)) drop-shadow(0 5px 5px rgba(0, 0, 0, .55)); }
+  .cast figcaption { margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #ffcf9a; text-shadow: 0 1px 0 #0c0605; }
+  .cast .c-ash   { left: 8%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika  { left: 26%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 2.3s ease-in-out infinite alternate; }
+  .cast .c-blaine{ right: 22%; bottom: 9%; width: clamp(78px, 11vw, 134px); }
+  .cast .c-magmar{ right: 5%;  bottom: 6%; width: clamp(84px, 12vw, 142px); animation: bob 1.5s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  .heat-bar {
+    flex: 0 0 auto; height: 8px; width: min(760px, 90%); margin: 0 auto 0; border-radius: 99px;
+    background: linear-gradient(90deg, #ffd24a 0%, #ff7a1a 45%, #b3260a 80%, #4a1404 100%);
+    box-shadow: 0 0 16px rgba(255, 120, 30, .7); opacity: .9;
+  }
+
+  .magma-card {
+    position: relative; z-index: 5; width: min(850px, 94%); margin: 10px auto 18px; padding: 13px 20px 15px;
+    color: var(--cream);
+    background:
+      repeating-linear-gradient(118deg, rgba(255, 130, 40, .06) 0 2px, transparent 2px 30px),
+      linear-gradient(180deg, #2a1712 0%, #170c0a 100%);
+    border: 3px solid #ff8a2a; border-radius: 10px;
+    box-shadow: 0 7px 0 #0c0605, 0 0 28px rgba(255, 122, 26, .22), inset 0 0 26px rgba(0, 0, 0, .6);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .magma-card.intro-card { margin-top: 12px; margin-bottom: 16px; }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px 5px; border-radius: 3px; color: #2a0c04; background: linear-gradient(180deg, #ffd98a, #ff8a2a);
+  }
+  .who.pika  { background: var(--hot); }
+  .who.blaine{ background: #ff6a4a; color: #2a0c04; }
+  .magma-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; flex: 1 1 auto; }
+  .magma-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE
+     ============================================================ */
+  .hud {
+    position: relative; z-index: 20; flex: 0 0 auto;
+    display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap;
+    padding: 8px 10px 2px;
+  }
+  .hud-card {
+    display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 100px;
+    padding: 6px 13px 7px; background: linear-gradient(180deg, #2a1712, #170c0a);
+    border: 2px solid #ff8a2a; border-radius: 7px;
+    box-shadow: 0 3px 0 #0c0605, inset 0 0 14px rgba(0, 0, 0, .6), 0 0 14px rgba(255, 122, 26, .2);
+  }
+  .hud-label { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .4px; color: #ffb27a; }
+  .hud-big { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--cream); display: flex; align-items: baseline; gap: 4px; }
+  .hud-big small { font-family: var(--font-body); font-weight: 900; font-size: 12px; color: #ffb27a; }
+  .hud-big.on { color: #8ff0b4; text-shadow: 0 0 12px rgba(110, 240, 160, .6); }
+  .hud-big.off { color: #ff9a7a; }
+  .pips { display: flex; gap: 4px; margin-top: 1px; }
+  .pips i { width: 13px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .12); border: 1.5px solid rgba(127, 227, 255, .4); }
+  .pips i.on { background: radial-gradient(circle at 35% 30%, #fff, #7fe3ff 45%, #1f7fd0); border-color: #c9f4ff; box-shadow: 0 0 8px rgba(127, 227, 255, .85); }
+
+  .arena-wrap {
+    position: relative; z-index: 5; flex: 1 1 auto; min-height: 0;
+    display: flex; align-items: center; justify-content: center; padding: 6px 10px 2px;
+  }
+  .board-frame {
+    position: relative; padding: 10px; border-radius: 16px;
+    background: linear-gradient(180deg, #2a1712 0%, #140a08 100%);
+    border: 3px solid #ff8a2a;
+    animation: shimmer 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer {
+    from { box-shadow: 0 0 0 2px #2a0a04, 0 0 18px rgba(255, 110, 30, .3), inset 0 0 22px rgba(0, 0, 0, .7); }
+    to   { box-shadow: 0 0 0 2px #2a0a04, 0 0 36px rgba(255, 150, 50, .65), inset 0 0 22px rgba(0, 0, 0, .7); }
+  }
+  .board { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: 5px; width: 300px; height: 300px; }
+
+  .tile {
+    position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0;
+    border-radius: 9px; padding: 0; border: none; -webkit-tap-highlight-color: transparent;
+  }
+  .tile.wall {
+    background:
+      linear-gradient(135deg, transparent 46%, rgba(255, 110, 30, .28) 47% 50%, transparent 51%),
+      linear-gradient(35deg, transparent 62%, rgba(255, 110, 30, .2) 63% 66%, transparent 67%),
+      repeating-linear-gradient(120deg, #1e120e 0 9px, #170d0a 9px 18px);
+    box-shadow: inset 0 0 0 2px #0a0504, inset 0 0 14px rgba(0, 0, 0, .8);
+    opacity: .92;
+  }
+  .tile.wall::after {
+    content: ""; position: absolute; inset: 24%; border-radius: 46% 54% 52% 48%; border: 1.5px solid rgba(255, 110, 30, .35); transform: rotate(20deg);
+  }
+  .tile.rock {
+    cursor: pointer; touch-action: manipulation;
+    background:
+      radial-gradient(circle at 24% 22%, rgba(255, 220, 190, .16) 0 12%, transparent 13%),
+      repeating-linear-gradient(128deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 12px),
+      linear-gradient(160deg, #6b5449 0%, #4a3a33 48%, #2a201c 100%);
+    box-shadow: inset 3px 3px 0 rgba(255, 220, 180, .16), inset -3px -4px 0 rgba(0, 0, 0, .5), 0 4px 0 #0e0806;
+    transition: transform .1s ease, filter .1s ease, box-shadow .1s ease;
+  }
+  .tile.rock:hover { filter: brightness(1.14); transform: translateY(-1px); }
+  .tile.rock:active { transform: translateY(2px); box-shadow: inset 3px 3px 0 rgba(255, 220, 180, .12), inset -3px -4px 0 rgba(0, 0, 0, .5), 0 1px 0 #0e0806; }
+  .tile.rock.adj { box-shadow: inset 0 0 0 2px rgba(255, 170, 70, .75), inset 3px 3px 0 rgba(255, 220, 180, .16), 0 4px 0 #0e0806, 0 0 12px rgba(255, 140, 40, .35); }
+  .tile.rock.here { background: linear-gradient(160deg, #7a6255 0%, #4f3d35 50%, #2e221d 100%); box-shadow: inset 0 0 0 2.5px #ffb347, inset 0 0 16px rgba(255, 150, 40, .35), 0 4px 0 #0e0806; cursor: default; }
+  .tile.rock.nudge { animation: nudge .3s ease; }
+  @keyframes nudge { 0%, 100% { translate: 0; } 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+  .tile.door-ready { box-shadow: inset 0 0 0 2.5px #7df0b0, 0 0 18px rgba(90, 240, 160, .6), 0 4px 0 #0e0806; animation: readyPulse 1s ease-in-out infinite alternate; }
+  @keyframes readyPulse { from { filter: brightness(1); } to { filter: brightness(1.22); } }
+  .tile.lava {
+    background:
+      linear-gradient(132deg, transparent 44%, rgba(60, 12, 4, .7) 45% 48%, transparent 49%),
+      linear-gradient(48deg, transparent 60%, rgba(60, 12, 4, .6) 61% 64%, transparent 65%),
+      radial-gradient(circle at 35% 35%, #ffe27a 0%, #ff9a2a 30%, #d63a0c 62%, #6a1606 100%);
+    box-shadow: inset 0 0 0 2px #2a0a04, inset 0 0 14px rgba(0, 0, 0, .55), 0 0 14px rgba(255, 110, 30, .6);
+    animation: lavaCool .5s ease;
+  }
+  @keyframes lavaCool { from { transform: scale(1.08); filter: brightness(1.8) saturate(1.4); } to { transform: none; filter: none; } }
+
+  .ash-token { position: absolute; width: 84%; height: 84%; object-fit: contain; pointer-events: none; z-index: 4; filter: drop-shadow(0 0 6px rgba(255, 210, 140, .85)) drop-shadow(0 2px 0 rgba(0, 0, 0, .6)); animation: ashHop .26s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes ashHop { from { transform: scale(.7) translateY(-8px); opacity: .3; } to { transform: none; opacity: 1; } }
+  .orb {
+    width: 44%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 2;
+    background: radial-gradient(circle at 34% 30%, #ffffff 0%, #b9f0ff 26%, #3fb4ff 60%, #0b4fa8 100%);
+    border: 2px solid #062a52;
+    box-shadow: 0 0 12px 3px rgba(100, 205, 255, .85), inset 0 0 6px rgba(255, 255, 255, .6);
+    animation: orbFloat 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes orbFloat { from { transform: translateY(0) scale(1); } to { transform: translateY(-9%) scale(1.07); } }
+  .switch-ic {
+    width: 58%; height: 58%; border-radius: 50%; pointer-events: none; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: clamp(11px, 2.2vmin, 18px); line-height: 1; color: #3a0d04;
+    background: radial-gradient(circle at 35% 30%, #ffe6a8, #ff8a1a 48%, #8a2c06 100%);
+    border: 2.5px solid #2a0a04; box-shadow: 0 0 12px rgba(255, 130, 30, .8); animation: orbFloat 1.3s ease-in-out infinite alternate;
+  }
+  .switch-ic.on { background: radial-gradient(circle at 35% 30%, #e2ffe9, #57d99a 48%, #0f6a3d 100%); border-color: #063a20; box-shadow: 0 0 14px rgba(90, 240, 160, .9); color: #063a20; animation: none; }
+  .door-ic {
+    position: relative; width: 62%; height: 74%; border-radius: 7px 7px 4px 4px; pointer-events: none; z-index: 2;
+    background: linear-gradient(180deg, #b8c4cf 0%, #6b7885 48%, #3d4752 100%);
+    border: 2px solid #0f1418; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25), 0 0 8px rgba(0, 0, 0, .5);
+  }
+  .door-ic::before {
+    content: ""; position: absolute; left: 14%; right: 14%; top: 42%; height: 12%; border-radius: 2px;
+    background: #ff8a1a; box-shadow: 0 0 8px rgba(255, 140, 30, .9);
+  }
+  .tile.door-ready .door-ic { background: linear-gradient(180deg, #e2ffee 0%, #57d99a 48%, #1f8a54 100%); box-shadow: 0 0 14px rgba(90, 240, 160, .85), inset 0 0 0 2px rgba(255, 255, 255, .35); }
+
+  .feedback {
+    position: relative; z-index: 15; flex: 0 0 auto;
+    width: max-content; max-width: 94%; margin: 5px auto 8px; text-align: center; pointer-events: none;
+    padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.45vw, 13.5px); line-height: 1.3;
+    color: var(--cream); background: rgba(12, 6, 5, .9); border: 1.5px solid rgba(255, 138, 42, .65);
+    box-shadow: 0 0 16px rgba(255, 122, 26, .2);
+  }
+  .feedback.warn { background: rgba(70, 14, 8, .94); border-color: #ff9a7a; color: #ffe1d6; }
+  .feedback.good { background: rgba(10, 48, 30, .94); border-color: #8fe6a8; color: #e2ffe9; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(8, 4, 3, .8); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(480px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; border-radius: 12px; border: 3px solid #ff8a2a;
+    background: linear-gradient(180deg, #2c1813 0%, #150b09 100%); color: var(--cream);
+    box-shadow: 0 0 0 3px #0c0605, 0 0 38px rgba(255, 122, 26, .45), 0 10px 0 #0c0605, 0 26px 44px rgba(0, 0, 0, .7);
+    transform: translateY(16px) scale(.95); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .end-card.lose { border-color: #b3260a; }
+  .end-kicker {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px;
+    color: #2a0c04; background: linear-gradient(180deg, #ffe09a, #ff8a2a); padding: 6px 12px 5px; border-radius: 4px; margin-bottom: 6px;
+    box-shadow: 0 0 14px rgba(255, 130, 30, .5);
+  }
+  .end-card.lose .end-kicker { background: #b3260a; color: #ffe9df; box-shadow: 0 0 14px rgba(200, 50, 20, .6); }
+  .end-blaine { height: 76px; width: auto; display: block; margin: 0 auto 2px; filter: drop-shadow(0 0 10px rgba(255, 140, 40, .6)); }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 4.4vw, 36px); letter-spacing: 1.5px; color: var(--hot); line-height: 1.04; text-shadow: 0 0 18px rgba(255, 180, 60, .5), 0 3px 0 #0c0605; }
+  .end-card.lose h3 { color: #ff8a6a; text-shadow: 0 0 18px rgba(255, 80, 40, .5), 0 3px 0 #0c0605; }
+  .end-card p { margin: 0 auto 12px; max-width: 390px; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #ffdfc4; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 88px; max-width: 150px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 122, 26, .1); border: 1.5px solid rgba(255, 170, 90, .45); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1; color: var(--hot); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #ffb27a; line-height: 1.6; }
+  .end-card .btn { min-width: 150px; }
+
+  @media (max-width: 620px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .cast .c-blaine { right: 5%; bottom: auto; top: 6%; }
+    .cast .c-magmar { right: 25%; bottom: auto; top: 12%; }
+    .magma-card { padding: 12px 14px 14px; }
+    .hud { gap: 6px; padding: 6px 6px 2px; }
+    .hud-card { min-width: 82px; padding: 5px 9px 6px; }
+    .hud-big { font-size: 20px; }
+    .feedback { margin: 4px auto 6px; padding: 5px 12px; }
+  }
+  @media (max-height: 560px) {
+    .topbar { padding: 6px 14px 7px; }
+    .hud { padding: 4px 8px 1px; gap: 6px; }
+    .hud-card { flex-direction: row; align-items: center; gap: 7px; padding: 4px 10px; min-width: 0; }
+    .hud-label { font-size: 6px; }
+    .hud-big { font-size: 18px; }
+    .pips { display: none; }
+    .btn.small { padding: 6px 10px; font-size: 12px; box-shadow: 0 3px 0 #4a1404; }
+    .arena-wrap { padding: 3px 8px 1px; }
+    .board { gap: 4px; }
+    .board-frame { padding: 6px; border-width: 2px; }
+    .feedback { margin: 2px auto 4px; padding: 4px 12px; font-size: 10.5px; }
+    .magma-card { min-height: 0; }
+    .cast figcaption { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="magma-mark" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 12</span>
+      <small>PAGE 12 · MELTDOWN PATH</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · CINNABAR ISLAND</span>
+    <span class="page-chip">MAGMA 12</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="volcano intro-volcano">
+      <div class="embers" id="embersIntro" aria-hidden="true"></div>
+
+      <div class="volcano-sign">
+        <h1>CINNABAR ISLAND · MELTDOWN PATH</h1>
+        <small>CINNABAR GYM · BATTLE OVER LAVA</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-blaine"><img src="assets/blaine.png" alt="Blaine" draggable="false"><figcaption>BLAINE</figcaption></figure>
+        <figure class="c-magmar"><img src="assets/magmar.gif" alt="Magmar" draggable="false"><figcaption>MAGMAR</figcaption></figure>
+      </div>
+
+      <div class="magma-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+      <div class="heat-bar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: MELTDOWN PATH ============ -->
+  <section id="scene-game" class="scene">
+    <div id="volcano" class="volcano">
+      <div class="embers" id="embersGame" aria-hidden="true"></div>
+
+      <div id="hud" class="hud">
+        <div class="hud-card">
+          <span class="hud-label">COOLANT ORBS</span>
+          <span class="hud-big"><b id="orbCount">0</b><small>/ 4</small></span>
+          <div class="pips" id="orbPips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">MAGMAR SWITCH</span>
+          <span class="hud-big off" id="switchState">OFF</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">STEPS</span>
+          <span class="hud-big"><b id="stepCount">0</b></span>
+        </div>
+        <button id="resetBtn" class="btn small" type="button">↻ Reset Path</button>
+      </div>
+
+      <div class="arena-wrap" id="arenaWrap">
+        <div class="board-frame">
+          <div id="board" class="board" aria-label="Meltdown Path grid. Step tile by tile."></div>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="end-kicker">VOLCANO BADGE WON</span>
+          <img class="end-blaine" src="assets/blaine.png" alt="Blaine" draggable="false">
+          <h3>VOLCANO BADGE WON!</h3>
+          <p>All 4 coolant orbs are safe, Magmar's switch is hit, and the blast door opens. Blaine laughs and hands over the Volcano Badge!</p>
+          <div class="end-stats">
+            <div><b>4 / 4</b><span>COOLANT ORBS</span></div>
+            <div><b id="winTiles">0</b><span>TILES TOUCHED</span></div>
+            <div><b id="winSteps">0</b><span>STEPS</span></div>
+          </div>
+          <a class="btn" href="page13.html">Next Page ▶</a>
+        </div>
+      </div>
+
+      <!-- Lose screen -->
+      <div id="loseScreen" class="screen">
+        <div class="end-card lose">
+          <span class="end-kicker">TRAPPED IN LAVA</span>
+          <h3>TRAPPED IN LAVA!</h3>
+          <p>Every tile next to Ash is now lava, and the blast door is still closed. Plan one clean path: collect all 4 orbs, hit the switch, then reach the door.</p>
+          <div class="end-stats">
+            <div><b id="loseOrbs">0 / 4</b><span>COOLANT ORBS</span></div>
+            <div><b id="loseSwitch">OFF</b><span>MAGMAR SWITCH</span></div>
+            <div><b id="loseSteps">0</b><span>STEPS</span></div>
+          </div>
+          <button id="retryBtn" class="btn" type="button">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 12 — Meltdown Path
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'Blaine! Your volcano arena... the floor is cracking under my feet!' },
+    { who: 'blaine',name: 'BLAINE',  text: 'Ha! Magmar\'s arena is a meltdown grid. Step off a rock tile and it cracks into lava forever. No going back!' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika-pi!' },
+    { who: 'ash',   name: 'ASH',     text: 'Then I need one clean path: collect 4 coolant orbs, hit Magmar\'s switch, and reach the blast door.' },
+    { who: 'blaine',name: 'BLAINE',  text: 'Smart! Touch any tile twice, or walk into a dead end, and you are trapped in lava. Reach the blast door with all 4 orbs to win the Volcano Badge!' },
+    { who: 'ash',   name: 'ASH',     text: 'One pass, no steps back. Pikachu, let\'s find the path!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Step onto the Arena ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Embers ---------- */
+  function makeEmbers(container, count) {
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'ember';
+      const sz = 3 + Math.random() * 5;
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      s.style.animationDuration = (5 + Math.random() * 6) + 's';
+      s.style.animationDelay = (-Math.random() * 9) + 's';
+      s.style.setProperty('--drift', ((Math.random() * 90) - 45) + 'px');
+      container.appendChild(s);
+    }
+  }
+  makeEmbers($('#embersIntro'), 16);
+  makeEmbers($('#embersGame'), 14);
+
+  /* ---------- Game elements ---------- */
+  const arenaWrap  = $('#arenaWrap');
+  const boardEl    = $('#board');
+  const orbCount   = $('#orbCount');
+  const orbPips    = $$('#orbPips i');
+  const switchState= $('#switchState');
+  const stepCount  = $('#stepCount');
+  const feedback   = $('#feedback');
+  const resetBtn   = $('#resetBtn');
+  const retryBtn   = $('#retryBtn');
+  const winScreen  = $('#winScreen');
+  const loseScreen = $('#loseScreen');
+
+  /* ---------- Map (6 x 6) ---------- */
+  const SIZE  = 6;
+  const WALLS = new Set(['0,0', '0,5', '1,1', '1,3', '2,3', '2,5', '3,3', '4,1', '4,4', '5,2']);
+  const START = [5, 0];
+  const ORB_CELLS = new Set(['2,2', '0,4', '5,4', '4,2']);
+  const SWITCH_CELL = '3,2';
+  const EXIT_CELL = '3,1';
+
+  /* ---------- State ---------- */
+  let ashR = START[0], ashC = START[1];
+  let visited = new Set();
+  let orbs = new Set();
+  let switchOn = false;
+  let steps = 0;
+  let won = false;
+  let busy = false;
+  let roundId = 0;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let stepTimer = 0;
+
+  const DEFAULT_HINT = 'Step onto a touching tile. Tiles behind Ash turn to lava. Collect 4 coolant orbs, hit Magmar\'s switch, then reach the blast door!';
+
+  const key = (r, c) => r + ',' + c;
+  const inBounds = (r, c) => r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+  const isOpen = (r, c) => !WALLS.has(key(r, c));
+  const objectivesDone = () => orbs.size === 4 && switchOn;
+  const isAdjacent = (r, c) => Math.abs(r - ashR) + Math.abs(c - ashC) === 1;
+
+  function legalMoves(r, c) {
+    const out = [];
+    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (const [dr, dc] of dirs) {
+      const nr = r + dr, nc = c + dc;
+      if (!inBounds(nr, nc)) continue;
+      const k = key(nr, nc);
+      if (!isOpen(nr, nc)) continue;
+      if (visited.has(k)) continue;
+      if (nr === ashR && nc === ashC) continue;
+      if (k === EXIT_CELL && !objectivesDone()) continue;
+      out.push([nr, nc]);
+    }
+    return out;
+  }
+
+  /* ---------- Feedback / HUD ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 3400);
+  }
+
+  function updateHud() {
+    orbCount.textContent = orbs.size;
+    orbPips.forEach((p, i) => p.classList.toggle('on', i < orbs.size));
+    switchState.textContent = switchOn ? 'ON' : 'OFF';
+    switchState.className = 'hud-big ' + (switchOn ? 'on' : 'off');
+    stepCount.textContent = steps;
+  }
+
+  /* ---------- Board render ---------- */
+  function renderBoard() {
+    let html = '';
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const k = key(r, c);
+        if (WALLS.has(k)) {
+          html += '<div class="tile wall" aria-hidden="true"></div>';
+          continue;
+        }
+        if (visited.has(k)) {
+          html += '<div class="tile lava" aria-hidden="true"></div>';
+          continue;
+        }
+        const here = (r === ashR && c === ashC);
+        const isExit = k === EXIT_CELL;
+        const isSwitch = k === SWITCH_CELL;
+        const isOrb = ORB_CELLS.has(k) && !orbs.has(k);
+        const adj = !won && !here && isAdjacent(r, c) && !(isExit && !objectivesDone());
+        let cls = 'tile rock';
+        if (here) cls += ' here';
+        if (adj) cls += ' adj';
+        if (isExit && objectivesDone()) cls += ' door-ready';
+        html += '<button class="' + cls + '" type="button" data-r="' + r + '" data-c="' + c + '" aria-label="Rock tile, row ' + (r + 1) + ', column ' + (c + 1) + '">';
+        if (isExit) html += '<span class="door-ic" aria-hidden="true"></span>';
+        if (isSwitch) html += '<span class="switch-ic' + (switchOn ? ' on' : '') + '" aria-hidden="true">' + (switchOn ? '✓' : '') + '</span>';
+        if (isOrb) html += '<span class="orb" aria-hidden="true"></span>';
+        if (here) html += '<img class="ash-token" src="assets/ash.png" alt="Ash" draggable="false">';
+        html += '</button>';
+      }
+    }
+    boardEl.innerHTML = html;
+  }
+
+  /* ---------- Layout ---------- */
+  function layout() {
+    const wr = arenaWrap.getBoundingClientRect();
+    if (!wr.width || !wr.height) return;
+    const size = Math.floor(Math.max(180, Math.min(wr.width, wr.height) - 42));
+    boardEl.style.width = size + 'px';
+    boardEl.style.height = size + 'px';
+  }
+
+  /* ---------- Moves ---------- */
+  function moveTo(r, c) {
+    busy = true;
+    const oldKey = key(ashR, ashC);
+    visited.add(oldKey); /* stepping off a rock tile cracks it into lava */
+    ashR = r;
+    ashC = c;
+    steps++;
+    const k = key(r, c);
+    let msg = '', tone = '';
+
+    if (ORB_CELLS.has(k) && !orbs.has(k)) {
+      orbs.add(k);
+      msg = 'Coolant orb collected! ' + orbs.size + ' / 4.';
+      tone = 'good';
+    }
+    if (k === SWITCH_CELL) {
+      switchOn = true;
+      msg = (msg ? msg + ' ' : '') + 'Magmar\'s switch hit! The blast door is powering up.';
+      tone = 'good';
+    }
+
+    renderBoard();
+    updateHud();
+
+    if (k === EXIT_CELL && objectivesDone()) {
+      winRound();
+      return;
+    }
+
+    if (legalMoves(ashR, ashC).length === 0) {
+      setFeedback('No safe tile left to step on! The lava is closing in...', 'warn');
+      const id = roundId;
+      stepTimer = setTimeout(() => { if (id === roundId) loseRound(); }, 540);
+      return;
+    }
+
+    if (msg) setFeedback(msg, tone);
+    else setFeedback('Tiles behind Ash are lava now. ' + legalMoves(ashR, ashC).length + ' safe step' + (legalMoves(ashR, ashC).length === 1 ? '' : 's') + ' left from here.', '');
+    busy = false;
+  }
+
+  boardEl.addEventListener('click', (e) => {
+    const t = e.target.closest('.tile.rock');
+    if (!t || won || busy) return;
+    const r = Number(t.dataset.r), c = Number(t.dataset.c);
+    const k = key(r, c);
+
+    if (!isAdjacent(r, c)) {
+      t.classList.remove('nudge');
+      void t.offsetWidth;
+      t.classList.add('nudge');
+      setFeedback('Ash can only step to a tile that touches his tile: up, down, left or right.', 'warn');
+      return;
+    }
+
+    if (k === EXIT_CELL && !objectivesDone()) {
+      t.classList.remove('nudge');
+      void t.offsetWidth;
+      t.classList.add('nudge');
+      const missing = [];
+      const left = 4 - orbs.size;
+      if (left > 0) missing.push(left + ' coolant ' + (left === 1 ? 'orb' : 'orbs'));
+      if (!switchOn) missing.push('Magmar\'s switch');
+      setFeedback('The blast door is locked! It still needs ' + missing.join(' and ') + '.', 'warn');
+      return;
+    }
+
+    moveTo(r, c);
+  });
+
+  /* ---------- Win / lose / reset ---------- */
+  function winRound() {
+    if (won) return;
+    won = true;
+    busy = true;
+    clearTimeout(fbTimer);
+    setFeedback('The blast door opens! Ash clears the Meltdown Path!', 'good');
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winTiles').textContent = visited.size + 1;
+      $('#winSteps').textContent = steps;
+      winScreen.classList.add('show');
+    }, 750);
+  }
+
+  function loseRound() {
+    if (won) return;
+    won = true;
+    busy = true;
+    clearTimeout(fbTimer);
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#loseOrbs').textContent = orbs.size + ' / 4';
+      $('#loseSwitch').textContent = switchOn ? 'ON' : 'OFF';
+      $('#loseSteps').textContent = steps;
+      loseScreen.classList.add('show');
+    }, 120);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    clearTimeout(stepTimer);
+    ashR = START[0];
+    ashC = START[1];
+    visited = new Set();
+    orbs = new Set();
+    switchOn = false;
+    steps = 0;
+    won = false;
+    busy = false;
+    winScreen.classList.remove('show');
+    loseScreen.classList.remove('show');
+    renderBoard();
+    updateHud();
+    layout();
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+  retryBtn.addEventListener('click', resetRound);
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(arenaWrap);
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 12 — Meltdown Path loaded.');
+})();
+</script>
+</body>
+</html>

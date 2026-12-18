@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 8 — Tune the Silph Scope</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — spectral static & haunted fog palette
+     ============================================================ */
+  :root {
+    --lav-950: #100e17;
+    --lav-900: #191622;
+    --lav-850: #221e2e;
+    --lav-800: #2c2739;
+    --lav-700: #3d3650;
+    --lav-600: #544c6b;
+    --lav-500: #6f6788;
+    --lav-400: #938ba9;
+    --lav-300: #b8b1c9;
+    --lav-200: #d8d3e3;
+    --sepia-50: #f3ead6;
+    --sepia-100: #e9dcc0;
+    --sepia-200: #d8c6a2;
+    --sepia-400: #a58a5e;
+    --sepia-700: #5c4a30;
+    --sepia-900: #2e2417;
+    --teal: #8fd3c8;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--lav-200);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--lav-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — cold lavender mist with sepia plate
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 60; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      radial-gradient(50% 140% at 80% 0%, rgba(185, 178, 214, .22) 0%, rgba(185, 178, 214, 0) 70%),
+      linear-gradient(180deg, #2a2538 0%, #1a1625 60%, #12101a 100%);
+    border-bottom: 4px solid #8d84aa;
+    box-shadow: 0 3px 0 #0b0912, 0 10px 24px rgba(0, 0, 0, .55);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, rgba(216, 211, 227, .35) 0 2px, transparent 2px 12px);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .orb {
+    width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: radial-gradient(circle at 36% 32%, #efeaff 0%, #a59dc0 35%, #4a4263 70%, #1b1728 100%);
+    border: 2px solid #8d84aa; box-shadow: 0 0 16px rgba(180, 170, 220, .45), inset 0 0 10px rgba(0, 0, 0, .6);
+  }
+  .brand .orb::after {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 12px; border-radius: 50%;
+    background: #17131f; border: 2px solid #d8d3e3; box-shadow: 0 0 8px rgba(216, 211, 227, .6);
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: var(--sepia-50); text-shadow: 0 2px 0 #0b0912, 0 0 14px rgba(185, 178, 214, .35);
+  }
+  .brand-name em { font-style: normal; color: #b9b1d6; }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: #a79fc2; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--sepia-50);
+    background: rgba(216, 198, 162, .12); border: 2px solid #a58a5e; padding: 5px 12px; border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(216, 198, 162, .15);
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: var(--sepia-900); letter-spacing: .5px;
+    background: linear-gradient(180deg, #ecdfc4, #cbb489);
+    border: 2px solid #5c4a30; border-radius: 5px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #241c11;
+  }
+
+  /* ============================================================
+     SCENES
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .6s ease both; }
+  @keyframes sceneIn { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 900; font-size: 15px; letter-spacing: .5px;
+    color: var(--sepia-900); background: linear-gradient(180deg, #f3ead6, #d3bf98);
+    border: 2px solid #5c4a30; border-radius: 6px; padding: 10px 20px; cursor: pointer;
+    box-shadow: 0 4px 0 #3a2d1c, 0 8px 16px rgba(0, 0, 0, .45);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none;
+  }
+  .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a2d1c; }
+  .btn.small { font-size: 12.5px; padding: 8px 13px; }
+
+  /* ============================================================
+     SHARED TOWER BACKDROP — fog, arches and CRT scanlines
+     ============================================================ */
+  .tower {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(160, 150, 200, .22) 0%, rgba(160, 150, 200, 0) 70%),
+      linear-gradient(180deg, #2b263c 0%, #1d1929 45%, #12101a 100%);
+  }
+  .tower::before {
+    /* tower arches + pillars */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background:
+      radial-gradient(38% 46% at 50% 42%, rgba(12, 10, 18, .85) 0 58%, transparent 59%),
+      repeating-linear-gradient(90deg, rgba(12, 10, 19, .55) 0 34px, transparent 34px 150px);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .25) 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .25) 80%, transparent 100%);
+  }
+  .mist {
+    position: absolute; left: -30%; right: -30%; height: 42%; pointer-events: none; filter: blur(22px); opacity: .55;
+    background: radial-gradient(50% 60% at 30% 50%, rgba(200, 195, 225, .35) 0%, rgba(200, 195, 225, 0) 70%),
+                radial-gradient(40% 50% at 72% 40%, rgba(170, 162, 200, .32) 0%, rgba(170, 162, 200, 0) 70%);
+  }
+  .mist.m1 { bottom: -6%; animation: mistDrift 17s ease-in-out infinite alternate; }
+  .mist.m2 { top: 8%; opacity: .38; animation: mistDrift 23s ease-in-out infinite alternate-reverse; }
+  @keyframes mistDrift {
+    from { transform: translateX(-7%) translateY(0) scaleY(1); }
+    to   { transform: translateX(9%) translateY(-10px) scaleY(1.15); }
+  }
+  .scanlines {
+    position: absolute; inset: 0; pointer-events: none; z-index: 55; opacity: .5;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .32) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .scanlines::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 22%; top: -22%;
+    background: linear-gradient(180deg, transparent, rgba(220, 214, 240, .08), transparent);
+    animation: crtRoll 7s linear infinite;
+  }
+  @keyframes crtRoll { to { top: 110%; } }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-tower { display: flex; flex-direction: column; align-items: center; }
+  .tower-sign {
+    position: relative; z-index: 3; margin-top: 16px; text-align: center;
+    padding: 12px 34px 13px; border-radius: 4px;
+    background: linear-gradient(180deg, #efe4cd 0%, #cbb68d 100%);
+    border: 3px solid #5c4a30;
+    box-shadow: 0 5px 0 #2e2417, 0 16px 30px rgba(0, 0, 0, .55), inset 0 0 26px rgba(120, 90, 45, .35);
+    animation: cardFlicker 4.6s linear infinite;
+  }
+  .tower-sign h1 {
+    margin: 0; font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(21px, 3.3vw, 36px); letter-spacing: 2px; color: #3a2c1a; line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 250, 235, .7);
+  }
+  .tower-sign small {
+    display: block; margin-top: 8px; font-family: var(--font-pixel); font-size: clamp(6.5px, .95vw, 9px);
+    letter-spacing: 1.5px; color: #5c4a30;
+  }
+  @keyframes cardFlicker {
+    0%, 100% { opacity: 1; }
+    47% { opacity: 1; } 48% { opacity: .72; } 49% { opacity: 1; }
+    82% { opacity: 1; } 83% { opacity: .82; } 84% { opacity: 1; } 86% { opacity: .7; } 87% { opacity: 1; }
+  }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; }
+  .cast figcaption {
+    margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #c9c1dd;
+    text-shadow: 0 1px 0 #000;
+  }
+  .cast .c-ash    { left: 7%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-ash img, .cast .c-pika img { filter: grayscale(.35) sepia(.25) brightness(.88) drop-shadow(0 6px 8px rgba(0, 0, 0, .6)); }
+  .cast .c-pika   { left: 25%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 3s ease-in-out infinite alternate; }
+  .cast .c-maro   { right: 9%; bottom: 10%; width: clamp(86px, 12vw, 146px); animation: ghostFloat 4.4s ease-in-out infinite alternate; }
+  .cast .c-maro img { filter: grayscale(1) sepia(.75) brightness(1.08) contrast(.95) drop-shadow(0 0 16px rgba(215, 208, 235, .55)); opacity: .88; }
+  .cast .c-maro figcaption { color: #d9cfb8; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  @keyframes ghostFloat {
+    from { transform: translateY(0) scale(1); opacity: .78; filter: blur(0); }
+    to   { transform: translateY(-14px) scale(1.04); opacity: .95; }
+  }
+
+  .sepia-card {
+    position: relative; z-index: 5; width: min(850px, 94%); margin: 0 auto 16px; padding: 13px 20px 15px;
+    color: var(--sepia-900);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 235, .55) 0%, rgba(255, 250, 235, 0) 70%),
+      linear-gradient(180deg, #f1e7d1 0%, #dccaa6 100%);
+    border: 3px solid #5c4a30; border-radius: 5px;
+    box-shadow: 0 8px 0 #241c11, 0 20px 34px rgba(0, 0, 0, .55), inset 0 0 36px rgba(110, 80, 40, .35);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+    animation: cardFlicker 5.8s linear infinite;
+  }
+  .sepia-card::before {
+    /* sepia scratches */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; border-radius: 3px;
+    background:
+      linear-gradient(96deg, transparent 20%, rgba(90, 65, 35, .35) 20.3%, transparent 20.6%),
+      linear-gradient(84deg, transparent 64%, rgba(90, 65, 35, .3) 64.2%, transparent 64.5%),
+      radial-gradient(circle at 82% 18%, rgba(255, 250, 235, .6) 0 2px, transparent 3px);
+  }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px 5px; border-radius: 3px; color: var(--sepia-50); background: #4a4060;
+  }
+  .who.pika { background: #8a6a2a; }
+  .who.ghost { background: #3d3a52; color: #d8d3e3; box-shadow: inset 0 0 0 1px #8d84aa; }
+  .sepia-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; flex: 1 1 auto; }
+  .sepia-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE — scope viewport + tuning panel
+     ============================================================ */
+  .game-tower { display: flex; flex-direction: column; }
+  .tower-main {
+    position: relative; z-index: 5; flex: 1 1 auto; min-height: 0;
+    display: flex; gap: 12px; padding: 10px 14px 4px;
+  }
+
+  .scope-wrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .scope-title {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-family: var(--font-pixel); font-size: 8px; letter-spacing: .8px; color: #b9b1d6;
+    padding: 0 2px;
+  }
+  .scope-title b { color: var(--sepia-50); font-weight: 400; }
+  .scope {
+    position: relative; flex: 1 1 auto; min-height: 120px; overflow: hidden; border-radius: 8px;
+    background: #0d0b14;
+    border: 3px solid #7d7599;
+    box-shadow: 0 0 0 2px #15121e, 0 0 28px rgba(140, 130, 180, .22), inset 0 0 50px rgba(0, 0, 0, .85);
+    cursor: crosshair; touch-action: none; user-select: none;
+  }
+  .ghost-layer {
+    position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px 18px; padding: 14px; text-align: center; pointer-events: none;
+    will-change: filter, opacity;
+  }
+  .ghost-layer img { height: clamp(74px, 24vh, 190px); width: auto; display: block; }
+  .warning { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 100%; }
+  .warning .warn-top { font-family: var(--font-pixel); font-size: clamp(7px, 1.2vw, 10px); letter-spacing: 1.5px; color: #e9dfc6; text-shadow: 0 0 10px rgba(233, 223, 198, .45); }
+  .warning .warn-code {
+    font-family: var(--font-display); font-size: clamp(34px, 6vw, 64px); line-height: 1; letter-spacing: 6px;
+    color: #f6efdd; text-shadow: 0 0 22px rgba(246, 239, 221, .65), 0 3px 0 #000;
+  }
+  .warning .warn-sub { font-family: var(--font-pixel); font-size: clamp(6px, .95vw, 8px); letter-spacing: 1px; color: #cfc5ad; line-height: 1.7; }
+  #staticCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .lens {
+    position: absolute; left: 26%; top: 30%; width: 120px; height: 120px; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none; z-index: 6;
+    border: 2.5px solid rgba(230, 225, 245, .9);
+    box-shadow: 0 0 0 3px rgba(20, 17, 30, .75), 0 0 0 5px rgba(230, 225, 245, .35), 0 0 26px rgba(200, 190, 240, .45), inset 0 0 22px rgba(200, 190, 240, .25);
+  }
+  .lens::before, .lens::after {
+    content: ""; position: absolute; background: rgba(230, 225, 245, .55);
+  }
+  .lens::before { left: 50%; top: -12px; bottom: -12px; width: 1.5px; transform: translateX(-50%); }
+  .lens::after { top: 50%; left: -12px; right: -12px; height: 1.5px; transform: translateY(-50%); }
+  .lens.locked { border-color: #f3ead6; box-shadow: 0 0 0 3px rgba(20, 17, 30, .75), 0 0 0 5px rgba(243, 234, 214, .55), 0 0 34px rgba(243, 234, 214, .65), inset 0 0 26px rgba(243, 234, 214, .3); }
+  .scope-tag {
+    position: absolute; z-index: 8; left: 10px; top: 8px; pointer-events: none;
+    font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #e4dcc6;
+    padding: 5px 8px; border-radius: 3px; background: rgba(13, 11, 20, .72); border: 1px solid rgba(190, 180, 220, .35);
+  }
+  .scope-status {
+    position: absolute; z-index: 8; right: 10px; top: 8px; pointer-events: none;
+    font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #cfc7e2;
+    padding: 5px 8px; border-radius: 3px; background: rgba(13, 11, 20, .72); border: 1px solid rgba(190, 180, 220, .35);
+  }
+  .scope-status.tuned { color: #f3ead6; border-color: #f3ead6; box-shadow: 0 0 12px rgba(243, 234, 214, .35); }
+  .scope-status.locked { color: #1b1728; background: #f3ead6; border-color: #f3ead6; }
+
+  /* Control panel */
+  .panel {
+    flex: 0 0 auto; width: clamp(250px, 31vw, 330px); min-height: 0; overflow: auto;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 10px 12px 12px;
+    background: linear-gradient(180deg, #272235 0%, #17141f 100%);
+    border: 2px solid #6f6788; border-radius: 10px;
+    box-shadow: 0 6px 0 #0b0912, 0 16px 28px rgba(0, 0, 0, .5), inset 0 0 24px rgba(0, 0, 0, .5);
+  }
+  .dial-row { display: flex; gap: 8px; }
+  .dial-box {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 8px 4px 7px; border-radius: 8px;
+    background: rgba(216, 211, 227, .05); border: 1px solid rgba(184, 177, 201, .3);
+  }
+  .dial-label { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .4px; color: #c9c1dd; text-align: center; line-height: 1.5; }
+  .knob-shell {
+    position: relative; width: 68px; height: 68px; border-radius: 50%;
+    background: repeating-conic-gradient(#9b92b8 0 1.6deg, transparent 1.6deg 24deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 60%, #000 61% 76%, transparent 77%);
+    mask: radial-gradient(circle, transparent 0 60%, #000 61% 76%, transparent 77%);
+    pointer-events: none; position: absolute; inset: -8px;
+  }
+  .knob-wrap { position: relative; width: 68px; height: 68px; }
+  .knob {
+    position: absolute; inset: 0; border-radius: 50%; cursor: grab; touch-action: none;
+    background:
+      radial-gradient(circle at 34% 30%, #e6e1f1 0%, #a79ec4 22%, #5d5478 58%, #2a243a 100%);
+    border: 2px solid #14111c;
+    box-shadow: 0 5px 0 #0c0a12, 0 8px 14px rgba(0, 0, 0, .55), inset 0 0 0 3px rgba(255, 255, 255, .08);
+  }
+  .knob i {
+    position: absolute; left: 50%; top: 9%; width: 4px; height: 34%; margin-left: -2px; border-radius: 2px;
+    background: linear-gradient(180deg, #f3ead6, #cbb489); box-shadow: 0 0 8px rgba(243, 234, 214, .7);
+  }
+  .knob:active { cursor: grabbing; }
+  .dial-step { display: flex; align-items: center; gap: 8px; }
+  .dial-step b { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1; color: var(--sepia-50); min-width: 36px; text-align: center; }
+  .mini {
+    width: 24px; height: 24px; border-radius: 5px; border: 1.5px solid #8d84aa; background: #221e2e; color: #d8d3e3;
+    font-weight: 900; font-size: 15px; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .mini:hover { background: #322c44; }
+  .mini:active { transform: translateY(1px); }
+
+  .signal { display: flex; align-items: center; gap: 8px; padding: 2px 2px 0; }
+  .sig-label { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .5px; color: #b8b1c9; flex: 0 0 auto; }
+  .sig-bar { flex: 1 1 auto; height: 9px; border-radius: 99px; background: rgba(216, 211, 227, .12); border: 1px solid rgba(184, 177, 201, .35); overflow: hidden; }
+  .sig-bar i { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #5a5274, #b8b1c9); transition: width .15s linear; }
+  .sig-bar.tuned i { background: linear-gradient(90deg, #d8c6a2, #f3ead6); box-shadow: 0 0 10px rgba(243, 234, 214, .7); }
+  #sigPct { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--sepia-50); flex: 0 0 auto; min-width: 42px; text-align: right; }
+
+  .seal {
+    display: flex; flex-direction: column; gap: 6px; padding: 8px 9px 9px; border-radius: 8px;
+    background: rgba(216, 198, 162, .07); border: 1px solid rgba(216, 198, 162, .35);
+  }
+  .seal.shake { animation: sealShake .38s ease; }
+  @keyframes sealShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); } 40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+  }
+  .seal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .seal-head span:first-child { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .8px; color: #d8c6a2; white-space: nowrap; }
+  .code-display {
+    font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: 4px; line-height: 1;
+    color: var(--sepia-50); padding: 3px 10px 4px; border-radius: 5px; background: #0f0d16;
+    border: 1.5px solid rgba(216, 198, 162, .5); text-shadow: 0 0 10px rgba(243, 234, 214, .5); min-width: 92px; text-align: center;
+  }
+  .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .key {
+    height: 30px; border-radius: 6px; border: 1.5px solid #6f6788; cursor: pointer; padding: 0;
+    font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1; color: #1b1728;
+    background: linear-gradient(180deg, #ece4d0, #c9b58c);
+    box-shadow: 0 3px 0 #3a2d1c;
+    transition: transform .08s ease, box-shadow .08s ease, filter .08s ease;
+  }
+  .key:hover { filter: brightness(1.06); }
+  .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #3a2d1c; }
+  .key.fn { background: linear-gradient(180deg, #8f87ab, #625a7d); color: #f3ead6; font-size: 13px; letter-spacing: .5px; }
+  .key.ok { background: linear-gradient(180deg, #f3dfae, #d9a441); color: #2e2417; font-size: 13px; letter-spacing: .5px; }
+
+  .feedback {
+    position: relative; z-index: 12; flex: 0 0 auto;
+    width: max-content; max-width: 94%; margin: 5px auto 7px; text-align: center; pointer-events: none;
+    padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.5vw, 13.5px); line-height: 1.3;
+    color: #e9dfc6; background: rgba(16, 14, 23, .9); border: 1.5px solid rgba(184, 177, 201, .55);
+    box-shadow: 0 0 16px rgba(160, 150, 200, .2);
+  }
+  .feedback.warn { color: #ffd9d0; border-color: #d98a7a; background: rgba(52, 18, 14, .92); }
+  .feedback.good { color: #1b1728; border-color: #f3ead6; background: #f3ead6; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 8, 15, .78); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .4s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(470px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; color: var(--sepia-900); border-radius: 6px; border: 3px solid #5c4a30;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 235, .55) 0%, rgba(255, 250, 235, 0) 70%),
+      linear-gradient(180deg, #f1e7d1 0%, #dccaa6 100%);
+    box-shadow: 0 8px 0 #241c11, 0 26px 44px rgba(0, 0, 0, .65), inset 0 0 40px rgba(110, 80, 40, .3);
+    transform: translateY(16px) scale(.96); transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .end-stamp {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px;
+    color: var(--sepia-50); background: #4a4060; padding: 6px 10px 5px; border-radius: 3px; margin-bottom: 8px;
+    border: 1px solid #8d84aa;
+  }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 4.2vw, 34px); letter-spacing: 1.5px; color: #2e2417; line-height: 1.04; }
+  .end-card p { margin: 0 auto 12px; max-width: 380px; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #43351f; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 88px; max-width: 140px; padding: 8px 10px; border-radius: 6px; background: rgba(74, 46, 20, .12); border: 1.5px solid rgba(92, 74, 48, .4); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; color: #2e2417; }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #6b5a3e; line-height: 1.6; }
+  .end-card .btn { min-width: 150px; }
+  .win-maro { height: 76px; width: auto; margin: 0 auto 4px; display: block; filter: grayscale(1) sepia(.55) drop-shadow(0 0 10px rgba(255, 250, 235, .6)); }
+
+  @media (max-width: 760px) {
+    .tower-main { flex-direction: column; gap: 8px; padding: 8px 10px 2px; }
+    .panel { width: auto; overflow: visible; flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 6px 10px; padding: 8px 10px 9px; }
+    .dial-row { flex: 1 1 100%; gap: 6px; }
+    .dial-box { flex-direction: row; justify-content: center; gap: 8px; padding: 6px 6px; flex-wrap: wrap; }
+    .dial-label { flex: 1 1 100%; }
+    .knob-wrap { width: 48px; height: 48px; }
+    .knob-shell { inset: -5px; }
+    .dial-step b { font-size: 17px; min-width: 28px; }
+    .signal { flex: 1 1 100%; }
+    .seal { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .seal-head { flex: 1 1 100%; }
+    .keypad { flex: 1 1 100%; }
+    .key { height: 27px; font-size: 15px; }
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .ghost-layer { gap: 4px 10px; padding: 8px; }
+    .ghost-layer img { height: clamp(58px, 15vh, 110px); }
+    .warning .warn-code { font-size: clamp(28px, 9vw, 44px); }
+  }
+  @media (max-height: 540px) and (min-width: 761px) {
+    .tower-main { padding: 6px 12px 2px; }
+    .panel { gap: 5px; padding: 7px 10px 8px; }
+    .dial-box { padding: 5px 4px; }
+    .knob-wrap { width: 50px; height: 50px; }
+    .knob-shell { inset: -5px; }
+    .dial-step b { font-size: 16px; }
+    .key { height: 25px; font-size: 14px; }
+    .seal { padding: 6px 8px; gap: 4px; }
+    .code-display { font-size: 20px; padding: 2px 8px 3px; }
+    .seal-head { gap: 4px; }
+    .seal-head span:first-child { font-size: 5.5px; letter-spacing: .2px; }
+    .feedback { margin: 3px auto 5px; padding: 5px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="orb" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 8</span>
+      <small>PAGE 08 · TUNE THE SILPH SCOPE</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · LAVENDER TOWN</span>
+    <span class="page-chip">TOWER 08</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="tower intro-tower">
+      <div class="mist m1" aria-hidden="true"></div>
+      <div class="mist m2" aria-hidden="true"></div>
+
+      <div class="tower-sign">
+        <h1>POKÉMON TOWER · TUNE THE SILPH SCOPE</h1>
+        <small>LAVENDER TOWN · SPECTRAL FREQUENCY 529</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-maro"><img src="assets/marowak.gif" alt="Marowak spirit" draggable="false"><figcaption>MAROWAK</figcaption></figure>
+      </div>
+
+      <div class="sepia-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+
+      <div class="scanlines" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: TUNE THE SILPH SCOPE ============ -->
+  <section id="scene-game" class="scene">
+    <div id="tower" class="tower game-tower">
+      <div class="mist m1" aria-hidden="true"></div>
+      <div class="mist m2" aria-hidden="true"></div>
+
+      <div class="tower-main">
+        <!-- Scope viewport -->
+        <div class="scope-wrap">
+          <div class="scope-title">
+            <b>SILPH SCOPE · LIVE FEED</b>
+            <span>DRAG THE LENS OVER THE SPIRIT</span>
+          </div>
+          <div id="scope" class="scope" aria-label="Silph Scope view. Drag the lens over the spirit.">
+            <div id="ghostLayer" class="ghost-layer">
+              <img src="assets/marowak.gif" alt="Marowak spirit" draggable="false">
+              <div class="warning">
+                <span class="warn-top">MR. FUJI'S SEAL CODE</span>
+                <span class="warn-code">5 2 9</span>
+                <span class="warn-sub">ENTER IT IN THE TOWER SEAL</span>
+              </div>
+            </div>
+            <canvas id="staticCanvas" aria-hidden="true"></canvas>
+            <div id="lens" class="lens" aria-hidden="true"></div>
+            <div class="scope-tag">CH 03 · TOWER</div>
+            <div id="scopeStatus" class="scope-status">STATIC</div>
+          </div>
+        </div>
+
+        <!-- Control panel -->
+        <div id="panel" class="panel">
+          <div class="dial-row">
+            <div class="dial-box">
+              <span class="dial-label">WAVELENGTH</span>
+              <div class="knob-wrap">
+                <div class="knob-shell" aria-hidden="true"></div>
+                <div id="wlKnob" class="knob" role="slider" aria-label="Wavelength dial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" tabindex="0"><i></i></div>
+              </div>
+              <div class="dial-step">
+                <button class="mini" id="wlMinus" type="button" aria-label="Lower wavelength">−</button>
+                <b id="wlVal">12</b>
+                <button class="mini" id="wlPlus" type="button" aria-label="Raise wavelength">+</button>
+              </div>
+            </div>
+            <div class="dial-box">
+              <span class="dial-label">PHASE GAIN</span>
+              <div class="knob-wrap">
+                <div class="knob-shell" aria-hidden="true"></div>
+                <div id="gainKnob" class="knob" role="slider" aria-label="Phase gain dial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" tabindex="0"><i></i></div>
+              </div>
+              <div class="dial-step">
+                <button class="mini" id="gainMinus" type="button" aria-label="Lower phase gain">−</button>
+                <b id="gainVal">86</b>
+                <button class="mini" id="gainPlus" type="button" aria-label="Raise phase gain">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="signal">
+            <span class="sig-label">SIGNAL</span>
+            <div class="sig-bar" id="sigBarWrap"><i id="sigBar"></i></div>
+            <b id="sigPct">0%</b>
+          </div>
+
+          <div class="seal" id="seal">
+            <div class="seal-head">
+              <span>TOWER SEAL · 3 DIGITS</span>
+              <span class="code-display" id="codeDisplay">_ _ _</span>
+            </div>
+            <div class="keypad" id="keypad">
+              <button class="key" type="button" data-key="1">1</button>
+              <button class="key" type="button" data-key="2">2</button>
+              <button class="key" type="button" data-key="3">3</button>
+              <button class="key fn" type="button" data-key="C">CLR</button>
+              <button class="key" type="button" data-key="4">4</button>
+              <button class="key" type="button" data-key="5">5</button>
+              <button class="key" type="button" data-key="6">6</button>
+              <button class="key" type="button" data-key="0">0</button>
+              <button class="key" type="button" data-key="7">7</button>
+              <button class="key" type="button" data-key="8">8</button>
+              <button class="key" type="button" data-key="9">9</button>
+              <button class="key ok" type="button" data-key="OK">OPEN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="end-stamp">TOWER SEAL OPEN</span>
+          <img class="win-maro" src="assets/marowak.gif" alt="Marowak at rest" draggable="false">
+          <h3>THE SPIRIT RESTS!</h3>
+          <p>The seal opens and Mr. Fuji walks free. Marowak gives Ash one last nod, then fades into the lavender mist. The road to Celadon City is clear!</p>
+          <div class="end-stats">
+            <div><b>529</b><span>SEAL CODE</span></div>
+            <div><b>100%</b><span>SIGNAL</span></div>
+          </div>
+          <a class="btn" href="page9.html">Next Page ▶</a>
+        </div>
+      </div>
+      <div class="scanlines" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 8 — Tune the Silph Scope
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'Lavender Town... The Pokémon Tower is full of fog, and something is blocking the stairs.' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika... Pii...' },
+    { who: 'ghost', name: 'MAROWAK', text: '...Who disturbs this tower? Team Rocket took Mr. Fuji, and no one can pass without the tower seal code.' },
+    { who: 'ash',   name: 'ASH',     text: 'Then I will read the code myself. I have the Silph Scope, but the screen is all static.' },
+    { who: 'ghost', name: 'MAROWAK', text: 'Tune the WAVELENGTH and PHASE GAIN dials, and drag the lens over me. When the static clears, Mr. Fuji\'s passcode will show.' },
+    { who: 'ash',   name: 'ASH',     text: 'Okay, scope: tune the dials, find the spirit, read the code, and open the tower seal!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Open the Silph Scope ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const scope       = $('#scope');
+  const ghostLayer  = $('#ghostLayer');
+  const canvas      = $('#staticCanvas');
+  const ctx         = canvas.getContext('2d');
+  const lensEl      = $('#lens');
+  const scopeStatus = $('#scopeStatus');
+  const feedback    = $('#feedback');
+  const wlKnob      = $('#wlKnob');
+  const gainKnob    = $('#gainKnob');
+  const wlValEl     = $('#wlVal');
+  const gainValEl   = $('#gainVal');
+  const sigBar      = $('#sigBar');
+  const sigBarWrap  = $('#sigBarWrap');
+  const sigPct      = $('#sigPct');
+  const seal        = $('#seal');
+  const codeDisplay = $('#codeDisplay');
+  const keypad      = $('#keypad');
+  const resetBtn     = null; /* no reset button in the panel; the game never locks up */
+  const winScreen   = $('#winScreen');
+
+  /* ---------- Constants ---------- */
+  const WL_TARGET   = 65;    // Wavelength sweet spot
+  const GAIN_TARGET = 35;    // Phase Gain sweet spot
+  const TOL         = 6;     // +/- range around each sweet spot
+  const CODE        = '529'; // Mr. Fuji's seal code
+  const REVEAL_TIME = 0.6;   // seconds the lens must hold on the spirit once tuned
+
+  /* ---------- State ---------- */
+  let wl = 12;
+  let gain = 86;
+  let code = '';
+  let lensX = 0.26;
+  let lensY = 0.30;
+  let lensR = 70;
+  let revealed = false;
+  let won = false;
+  let revealTimer = 0;
+  let dragging = false;
+  let dragDial = null;
+  let dialStartX = 0;
+  let dialStartVal = 0;
+  let lastDraw = 0;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let roundId = 0;
+  let imgData = null;
+
+  const DEFAULT_HINT = 'Drag the WAVELENGTH and PHASE GAIN dials until the SIGNAL is 100%, then drag the lens onto the spirit.';
+
+  /* ---------- Helpers ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 2600);
+  }
+
+  function isTuned() {
+    return Math.abs(wl - WL_TARGET) <= TOL && Math.abs(gain - GAIN_TARGET) <= TOL;
+  }
+
+  function nearAmount() {
+    const err = Math.abs(wl - WL_TARGET) + Math.abs(gain - GAIN_TARGET);
+    return Math.max(0, 1 - err / 110);
+  }
+
+  /* Clarity of the ghost layer: 0 = blurry sepia fog, 1 = sharp picture. */
+  function clarity() {
+    if (revealed) return 1;
+    if (isTuned()) return 1;
+    return Math.min(0.5, nearAmount() * 0.5);
+  }
+
+  /* ---------- Layout / sizing ---------- */
+  function layout() {
+    const w = scope.clientWidth || 1;
+    const h = scope.clientHeight || 1;
+    canvas.width = 168;
+    canvas.height = clamp(Math.round(168 * h / w), 84, 210);
+    imgData = null;
+    lensR = clamp(Math.min(w, h) * 0.2, 46, 96);
+    lensEl.style.width = (lensR * 2) + 'px';
+    lensEl.style.height = (lensR * 2) + 'px';
+    placeLens();
+  }
+
+  function placeLens() {
+    lensEl.style.left = (lensX * 100) + '%';
+    lensEl.style.top = (lensY * 100) + '%';
+  }
+
+  /* ---------- Dials ---------- */
+  function setDial(name, value) {
+    const v = clamp(Math.round(value), 0, 100);
+    if (name === 'wl') wl = v; else gain = v;
+    updateDialUI();
+    updateSignalUI();
+    updateGhostUI();
+  }
+
+  function updateDialUI() {
+    wlValEl.textContent = wl;
+    gainValEl.textContent = gain;
+    wlKnob.style.transform = 'rotate(' + (-135 + wl * 2.7) + 'deg)';
+    gainKnob.style.transform = 'rotate(' + (-135 + gain * 2.7) + 'deg)';
+    wlKnob.setAttribute('aria-valuenow', wl);
+    gainKnob.setAttribute('aria-valuenow', gain);
+  }
+
+  function updateSignalUI() {
+    const tuned = isTuned() || revealed;
+    const pct = tuned ? 100 : Math.round(nearAmount() * 55);
+    sigBar.style.width = pct + '%';
+    sigBarWrap.classList.toggle('tuned', tuned);
+    sigPct.textContent = pct + '%';
+    if (revealed) {
+      scopeStatus.textContent = 'SIGNAL LOCKED';
+      scopeStatus.className = 'scope-status locked';
+      lensEl.classList.add('locked');
+    } else if (isTuned()) {
+      scopeStatus.textContent = 'FREQUENCY TUNED';
+      scopeStatus.className = 'scope-status tuned';
+    } else {
+      scopeStatus.textContent = 'STATIC';
+      scopeStatus.className = 'scope-status';
+    }
+  }
+
+  function updateGhostUI() {
+    const c = clarity();
+    ghostLayer.style.opacity = (0.2 + 0.8 * c).toFixed(3);
+    ghostLayer.style.filter = 'blur(' + ((1 - c) * 6.5).toFixed(2) + 'px) sepia(' + (0.9 - 0.72 * c).toFixed(2) + ') contrast(' + (1 + 0.28 * c).toFixed(2) + ')';
+  }
+
+  function bindDial(knob, name) {
+    knob.addEventListener('pointerdown', (e) => {
+      if (won) return;
+      e.preventDefault();
+      dragDial = name;
+      dialStartX = e.clientX;
+      dialStartVal = name === 'wl' ? wl : gain;
+      try { knob.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    knob.addEventListener('pointermove', (e) => {
+      if (dragDial !== name) return;
+      e.preventDefault();
+      const dx = e.clientX - dialStartX;
+      setDial(name, dialStartVal + (dx / 150) * 100);
+    });
+    const end = () => { if (dragDial === name) dragDial = null; };
+    knob.addEventListener('pointerup', end);
+    knob.addEventListener('pointercancel', end);
+    knob.addEventListener('keydown', (e) => {
+      const cur = name === 'wl' ? wl : gain;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setDial(name, cur + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setDial(name, cur - 1); }
+    });
+  }
+
+  bindDial(wlKnob, 'wl');
+  bindDial(gainKnob, 'gain');
+  $('#wlMinus').addEventListener('click', () => setDial('wl', wl - 2));
+  $('#wlPlus').addEventListener('click', () => setDial('wl', wl + 2));
+  $('#gainMinus').addEventListener('click', () => setDial('gain', gain - 2));
+  $('#gainPlus').addEventListener('click', () => setDial('gain', gain + 2));
+
+  /* ---------- Lens drag ---------- */
+  function setLensFromEvent(e) {
+    const r = scope.getBoundingClientRect();
+    lensX = clamp((e.clientX - r.left) / Math.max(1, r.width), 0.03, 0.97);
+    lensY = clamp((e.clientY - r.top) / Math.max(1, r.height), 0.04, 0.96);
+    placeLens();
+  }
+
+  scope.addEventListener('pointerdown', (e) => {
+    if (won) return;
+    e.preventDefault();
+    dragging = true;
+    try { scope.setPointerCapture(e.pointerId); } catch (err) {}
+    setLensFromEvent(e);
+  });
+  scope.addEventListener('pointermove', (e) => {
+    if (!dragging || won) return;
+    e.preventDefault();
+    setLensFromEvent(e);
+  });
+  const endLens = () => { dragging = false; };
+  scope.addEventListener('pointerup', endLens);
+  scope.addEventListener('pointercancel', endLens);
+
+  /* ---------- Tower seal keypad ---------- */
+  function updateCodeDisplay() {
+    const chars = code.split('');
+    codeDisplay.textContent = [chars[0] || '_', chars[1] || '_', chars[2] || '_'].join(' ');
+  }
+
+  function rejectCode() {
+    seal.classList.remove('shake');
+    void seal.offsetWidth;
+    seal.classList.add('shake');
+    setFeedback('The tower seal rejects that code. Read the spirit\'s message in the scope.', 'warn');
+  }
+
+  function onKey(key) {
+    if (won) return;
+    if (key === 'C') {
+      code = '';
+      updateCodeDisplay();
+      setFeedback('Code cleared.', '');
+      return;
+    }
+    if (key === 'OK') {
+      if (code.length < 3) {
+        setFeedback('Enter all 3 digits first.', 'warn');
+        return;
+      }
+      if (code === CODE) {
+        winRound();
+      } else {
+        rejectCode();
+      }
+      return;
+    }
+    if (/^[0-9]$/.test(key) && code.length < 3) {
+      code += key;
+      updateCodeDisplay();
+    }
+  }
+
+  keypad.addEventListener('click', (e) => {
+    const btn = e.target.closest('.key');
+    if (!btn) return;
+    onKey(btn.dataset.key);
+  });
+
+  /* ---------- Static canvas ---------- */
+  function drawStatic(now) {
+    if (now - lastDraw < 33) return; /* about 30 fps */
+    lastDraw = now;
+    const cw = canvas.width, ch = canvas.height;
+    if (!cw || !ch) return;
+    if (!imgData || imgData.width !== cw || imgData.height !== ch) {
+      imgData = ctx.createImageData(cw, ch);
+    }
+    const d = imgData.data;
+    const dens = revealed ? 0.24 : 0.94;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = 84 + Math.random() * 156;
+      d[i]     = v * 0.88;
+      d[i + 1] = v * 0.85;
+      d[i + 2] = v * 1.0;
+      d[i + 3] = 235 * dens * (0.5 + Math.random() * 0.5);
+    }
+    ctx.putImageData(imgData, 0, 0);
+
+    /* Cut a clear hole around the lens. */
+    const sw = scope.clientWidth || 1;
+    const lx = lensX * cw;
+    const ly = lensY * ch;
+    const lr = lensR * (cw / sw);
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    const g = ctx.createRadialGradient(lx, ly, lr * 0.76, lx, ly, lr * 1.02);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.82, 'rgba(0,0,0,0.94)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(lx, ly, lr * 1.03, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------- Reveal / win ---------- */
+  function checkReveal(dt) {
+    const sw = scope.clientWidth || 1, sh = scope.clientHeight || 1;
+    const dx = (lensX - 0.5) * sw;
+    const dy = (lensY - 0.5) * sh;
+    const dist = Math.hypot(dx, dy);
+    if (!revealed && isTuned() && dist <= lensR * 0.55) {
+      revealTimer += dt;
+      if (revealTimer >= REVEAL_TIME) {
+        revealed = true;
+        updateSignalUI();
+        updateGhostUI();
+        setFeedback('The static clears! Mr. Fuji\'s passcode is 5 2 9. Enter it in the TOWER SEAL.', 'good');
+      }
+    } else if (!revealed) {
+      revealTimer = 0;
+    }
+  }
+
+  function winRound() {
+    if (won) return;
+    won = true;
+    dragging = false;
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      winScreen.classList.add('show');
+    }, 500);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    won = false;
+    revealed = false;
+    revealTimer = 0;
+    dragging = false;
+    dragDial = null;
+    wl = 12;
+    gain = 86;
+    code = '';
+    lensX = 0.26;
+    lensY = 0.30;
+    winScreen.classList.remove('show');
+    lensEl.classList.remove('locked');
+    updateCodeDisplay();
+    updateDialUI();
+    updateSignalUI();
+    updateGhostUI();
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+    layout();
+    placeLens();
+  }
+
+  /* ---------- Main loop ---------- */
+  let lastTs = 0;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000 || 0));
+    lastTs = ts;
+    const gameActive = $('#scene-game').classList.contains('active');
+    if (!gameActive) return;
+    if (!won) checkReveal(dt);
+    drawStatic(ts);
+  }
+
+  /* ---------- Wiring ---------- */
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(scope);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) layout(); });
+
+  renderIntro();
+  updateDialUI();
+  updateSignalUI();
+  updateGhostUI();
+  requestAnimationFrame(frame);
+  console.log('Pokémon Escape · Page 8 — Tune the Silph Scope loaded.');
+})();
+</script>
+</body>
+</html>

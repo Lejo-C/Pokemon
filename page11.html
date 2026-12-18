@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 11 — Break Sabrina's Focus</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — surreal op-art illusion palette
+     ============================================================ */
+  :root {
+    --mag: #ff2fd0;
+    --mag-deep: #b3008a;
+    --ink: #0a0a0c;
+    --paper: #f7f2ff;
+    --acid: #ffe600;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--paper);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — black slab with a checker trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 70; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background: linear-gradient(90deg, #0a0a0c 0%, #16051a 50%, #0a0a0c 100%);
+    border-bottom: 4px solid var(--mag);
+    box-shadow: 0 3px 0 #0a0a0c, 0 10px 24px rgba(0, 0, 0, .55);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, #ff2fd0 0 12px, #0a0a0c 12px 24px);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .eye-mark {
+    width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; position: relative;
+    background: radial-gradient(circle, var(--ink) 0 22%, var(--mag) 23% 48%, var(--paper) 49% 62%, var(--ink) 63% 100%);
+    border: 2px solid var(--paper); box-shadow: 0 0 16px rgba(255, 47, 208, .7), 0 2px 0 #000;
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: #fff; text-shadow: 3px 3px 0 var(--mag), 0 2px 0 #000;
+  }
+  .brand-name em { font-style: normal; color: var(--mag); text-shadow: 2px 2px 0 #fff; }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: #ffb8ef; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--ink);
+    background: var(--paper); padding: 5px 12px; border-radius: 999px;
+    border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--mag);
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: var(--ink); letter-spacing: .5px;
+    background: var(--mag); border: 2px solid var(--paper); border-radius: 4px; padding: 7px 10px;
+    box-shadow: 3px 3px 0 var(--paper);
+  }
+
+  /* ============================================================
+     SCENES
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .4s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: 1px;
+    color: var(--ink); background: var(--mag);
+    border: 3px solid var(--ink); border-radius: 8px; padding: 10px 22px; cursor: pointer;
+    box-shadow: 5px 5px 0 var(--paper);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none; text-transform: uppercase;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translate(-1px, -1px); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--paper); }
+  .btn.small { font-size: 14px; padding: 8px 14px; }
+
+  /* ============================================================
+     OP-ART BACKDROP
+     ============================================================ */
+  .mind {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; overflow: clip;
+    display: flex; flex-direction: column; background: var(--mag);
+  }
+  .mind.inv { background: var(--ink); }
+  .op-bg {
+    position: absolute; inset: -30%; pointer-events: none;
+    background: repeating-conic-gradient(var(--ink) 0 25%, var(--mag) 0 50%) 0 0 / 96px 96px;
+    transform: rotate(9deg) scale(1.06);
+    animation: opShift 11s ease-in-out infinite alternate;
+  }
+  .op-bg::after {
+    content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease;
+    background: repeating-conic-gradient(var(--mag) 0 25%, var(--ink) 0 50%) 0 0 / 96px 96px;
+    background-position: 48px 48px;
+  }
+  .mind.inv .op-bg::after { opacity: 1; }
+  .mind:has(.screen.show) .op-bg { animation-play-state: paused; }
+  @keyframes opShift {
+    from { transform: rotate(9deg) translate(-2%, -1%) scale(1.06); }
+    to   { transform: rotate(9deg) translate(2%, 1%) scale(1.1); }
+  }
+  .mind::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(70% 60% at 50% 46%, rgba(10, 10, 12, .1) 0%, rgba(10, 10, 12, .62) 100%);
+  }
+  .mind.glitch { animation: glitchShake .34s steps(2, end); }
+  @keyframes glitchShake {
+    0% { filter: hue-rotate(0) contrast(1); transform: translate(0, 0); }
+    25% { filter: invert(1) contrast(1.4); transform: translate(-4px, 3px); }
+    50% { filter: hue-rotate(90deg); transform: translate(4px, -3px); }
+    75% { filter: invert(1); transform: translate(-2px, 2px); }
+    100% { filter: none; transform: none; }
+  }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-mind { align-items: center; }
+  .op-sign {
+    position: relative; z-index: 4; margin-top: 14px; text-align: center;
+    padding: 9px 34px 11px; border-radius: 8px; background: var(--ink); color: #fff;
+    border: 3px solid #fff; box-shadow: 8px 8px 0 var(--mag); transform: rotate(-1.4deg);
+  }
+  .op-sign h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3.3vw, 35px); letter-spacing: 1.8px; line-height: 1; color: #fff; text-shadow: 3px 3px 0 var(--mag); }
+  .op-sign small { display: block; margin-top: 7px; font-family: var(--font-pixel); font-size: clamp(6.5px, .95vw, 9px); letter-spacing: 1.3px; color: #ffb8ef; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.35) drop-shadow(4px 4px 0 rgba(10, 10, 12, .8)); }
+  .cast figcaption { margin-top: 3px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: var(--ink); background: var(--paper); display: inline-block; padding: 2px 6px; transform: rotate(-2deg); }
+  .cast .c-ash    { left: 8%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika   { left: 26%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 2.2s ease-in-out infinite alternate; }
+  .cast .c-sabrina{ right: 21%; bottom: 9%; width: clamp(78px, 11vw, 134px); }
+  .cast .c-haunter{ right: 6%;  bottom: 14%; width: clamp(62px, 8vw, 98px); animation: hauntFloat 2.8s ease-in-out infinite alternate; }
+  .cast .c-haunter img { filter: grayscale(1) contrast(1.4) drop-shadow(0 0 12px rgba(255, 47, 208, .8)); }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  @keyframes hauntFloat { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-16px) rotate(5deg); } }
+
+  .trap-card {
+    position: relative; z-index: 5; width: min(660px, 94%); margin: 0 auto 16px; padding: 14px 22px 18px; text-align: center;
+    background: #0d0d12; color: var(--paper); border: 4px solid var(--paper); border-radius: 10px;
+    box-shadow: 10px 10px 0 var(--ink), 0 0 0 3px var(--mag);
+    transform: rotate(-1.4deg);
+    min-height: 122px; display: flex; flex-direction: column; gap: 7px; align-items: center;
+  }
+  .intro-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; max-width: 560px; flex: 1 1 auto; }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px 5px; border-radius: 3px; color: var(--ink); background: var(--mag);
+  }
+  .who.pika    { background: var(--acid); }
+  .who.sabrina { background: var(--paper); }
+  .who.haunter { background: #b9b2c9; }
+  .intro-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE
+     ============================================================ */
+  .hud {
+    position: relative; z-index: 20; flex: 0 0 auto;
+    display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap;
+    padding: 9px 10px 4px;
+  }
+  .hud-card {
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 104px;
+    padding: 6px 13px 7px; background: #0d0d12; color: #fff; border: 2px solid #fff; border-radius: 6px;
+    box-shadow: 4px 4px 0 var(--mag); transition: background .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .mind.inv .hud-card { background: #fff; color: var(--ink); border-color: var(--ink); }
+  .hud-label { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .4px; color: var(--mag); }
+  .mind.inv .hud-label { color: var(--mag-deep); }
+  .hud-big { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; display: flex; align-items: baseline; gap: 4px; }
+  .hud-big small { font-family: var(--font-pixel); font-size: 7px; opacity: .7; }
+  .pips { display: flex; gap: 4px; margin-top: 1px; }
+  .pips i { width: 14px; height: 8px; border-radius: 2px; background: rgba(128, 128, 140, .35); border: 1.5px solid currentColor; }
+  .pips i.on { background: var(--mag); border-color: var(--mag); }
+
+  .mind-main {
+    position: relative; z-index: 5; flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch;
+  }
+  .sabrina-side {
+    flex: 0 0 clamp(116px, 15vw, 190px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 8px 10px 14px;
+  }
+  .sabrina-side img { width: 100%; max-width: 112px; filter: grayscale(1) contrast(1.35) drop-shadow(5px 5px 0 var(--ink)); }
+  .sabrina-quip {
+    font-weight: 900; font-size: clamp(11.5px, 1.35vw, 14px); line-height: 1.3; text-align: center;
+    background: #0d0d12; color: #fff; border: 2px solid #fff; border-radius: 8px; padding: 7px 10px;
+    transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--mag);
+  }
+  .mind.inv .sabrina-quip { background: #fff; color: var(--ink); border-color: var(--ink); }
+
+  .trap-stage {
+    flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center;
+    padding: 10px 18px 10px 6px;
+  }
+  .trap-stage .trap-card { margin: 0; width: min(640px, 100%); max-height: 100%; overflow: auto; transform: rotate(-1.6deg); animation: cardIn .32s cubic-bezier(.2, 1.2, .4, 1) both; }
+  .trap-stage .trap-card.tilt-r { transform: rotate(1.6deg); }
+  @keyframes cardIn { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+  .trap-card.flip { animation: cardFlip .34s ease both; }
+  @keyframes cardFlip { to { transform: rotate(-1.6deg) scaleX(.04) rotate(4deg); opacity: .2; } }
+  .trap-stage .trap-card {
+    padding: 14px 22px 20px; border: 4px solid #fff; border-radius: 12px;
+    background: #0d0d12; color: var(--paper);
+    box-shadow: 11px 11px 0 var(--ink), 0 0 0 3px var(--mag);
+  }
+  .mind.inv .trap-stage .trap-card { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: 11px 11px 0 var(--mag), 0 0 0 3px #fff; }
+  .trap-num {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px; color: var(--ink);
+    background: var(--mag); padding: 6px 10px 5px; border-radius: 3px; transform: skewX(-8deg);
+  }
+  .trap-card h2 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 3.6vw, 34px); letter-spacing: 1.6px; line-height: 1; }
+  .trap-inst { margin: 0; font-weight: 900; font-size: clamp(14px, 1.7vw, 18px); line-height: 1.38; max-width: 540px; }
+  .trap-body { margin-top: 14px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: center; align-items: center; width: 100%; }
+
+  .mind-btn {
+    font-family: var(--font-display); font-weight: 400; font-size: clamp(16px, 2.2vw, 23px); letter-spacing: 1.2px; line-height: 1;
+    padding: 14px 24px; min-height: 52px; border-radius: 8px; cursor: pointer; border: 3px solid var(--ink);
+    background: var(--mag); color: var(--ink); box-shadow: 5px 5px 0 var(--paper);
+    transition: transform .15s ease, box-shadow .12s ease, filter .12s ease, background .3s ease, color .3s ease;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .mind-btn:hover { filter: brightness(1.07); }
+  .mind-btn:active { transform: translate(3px, 3px) !important; box-shadow: 2px 2px 0 var(--paper); }
+  .mind.inv .mind-btn { background: #0d0d12; color: var(--paper); border-color: var(--ink); box-shadow: 5px 5px 0 var(--mag); }
+  .mind-btn.chosen { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+  .mind-btn.wrong { animation: wrongShake .3s ease; background: #ff4040 !important; color: #fff !important; }
+  @keyframes wrongShake { 0%, 100% { translate: 0; } 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+  .dodges { will-change: transform; }
+
+  /* Trap 2: fake popup */
+  .fake-popup {
+    width: min(400px, 100%); text-align: left; background: #fff; color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 10px; box-shadow: 7px 7px 0 var(--mag); overflow: hidden;
+  }
+  .popup-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--ink); color: #fff; padding: 6px 8px 6px 12px;
+    font-family: 'Cascadia Mono', Consolas, monospace; font-weight: 700; font-size: 11px; letter-spacing: .5px;
+  }
+  .popup-close {
+    width: 30px; height: 30px; flex: 0 0 auto; border-radius: 6px; border: 2px solid #fff; cursor: pointer;
+    background: var(--mag); color: var(--ink); font-weight: 900; font-size: 19px; line-height: 1; padding: 0;
+    transition: transform .1s ease, filter .1s ease;
+  }
+  .popup-close:hover { filter: brightness(1.1); transform: scale(1.06); }
+  .popup-body { padding: 12px 16px 16px; text-align: center; }
+  .popup-title { margin: 0 0 4px; font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: 1px; }
+  .popup-text { margin: 0 0 12px; font-weight: 800; font-size: 14px; line-height: 1.35; }
+  .fake-popup .mind-btn { box-shadow: 4px 4px 0 var(--ink); }
+
+  /* Trap 3: colour words */
+  .words { gap: 12px; }
+  .word-card {
+    font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3vw, 32px); letter-spacing: 3px; line-height: 1;
+    padding: 16px 22px; border-radius: 10px; border: 3px solid var(--paper); background: #0d0d12;
+    cursor: pointer; box-shadow: 5px 5px 0 rgba(0, 0, 0, .45);
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .word-card:hover { filter: brightness(1.15); }
+  .word-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 rgba(0, 0, 0, .45); }
+  .word-card.ink-magenta { color: var(--mag); }
+  .word-card.ink-yellow { color: var(--acid); }
+  .word-card.ink-white { color: #fff; }
+  .word-card.chosen { background: var(--acid); }
+  .word-card.wrong { background: #ff4040; }
+
+  /* Trap 4: Haunter over a button */
+  .haunter-row { position: relative; padding-top: 66px; width: min(380px, 100%); margin: 0 auto; }
+  .haunter-row .opt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .haunter-row .mind-btn { width: 100%; padding: 14px 10px; }
+  .haunter-img {
+    position: absolute; top: 0; width: 62px; height: auto; pointer-events: none; z-index: 3;
+    filter: grayscale(1) contrast(1.4) drop-shadow(0 0 10px rgba(255, 47, 208, .8));
+    animation: hauntWiggle 1s ease-in-out infinite alternate;
+  }
+  .haunter-row.over-0 .haunter-img { left: calc(25% - 31px); }
+  .haunter-row.over-1 .haunter-img { left: calc(75% - 31px); }
+  @keyframes hauntWiggle { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(9px) rotate(6deg); } }
+
+  .feedback {
+    position: relative; z-index: 15; flex: 0 0 auto;
+    width: max-content; max-width: 94%; margin: 5px auto 8px; text-align: center; pointer-events: none;
+    padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.5vw, 13.5px); line-height: 1.3;
+    color: #fff; background: #0d0d12; border: 2px solid #fff; box-shadow: 3px 3px 0 var(--mag);
+  }
+  .feedback.warn { background: #7a0030; border-color: #ffd0e9; }
+  .feedback.good { background: var(--acid); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 #fff; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 10, 12, .86);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(480px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; background: #fff; color: var(--ink); border-radius: 12px;
+    border: 4px solid var(--ink); box-shadow: 12px 12px 0 var(--mag), 0 26px 44px rgba(0, 0, 0, .6);
+    transform: translateY(16px) scale(.95) rotate(-1deg); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: rotate(-1deg); }
+  .end-kicker {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px; color: var(--ink);
+    background: var(--acid); padding: 6px 11px 5px; border-radius: 3px; transform: skewX(-8deg); margin-bottom: 6px;
+  }
+  .win-haunter { height: 72px; width: auto; display: block; margin: 0 auto 4px; filter: grayscale(1) contrast(1.4) drop-shadow(0 0 10px rgba(255, 47, 208, .7)); animation: hauntWiggle 1s ease-in-out infinite alternate; }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 4.4vw, 36px); letter-spacing: 1.4px; line-height: 1.04; color: var(--ink); }
+  .end-card p { margin: 0 auto 12px; max-width: 390px; font-weight: 800; font-size: 14.5px; line-height: 1.4; color: #2a2235; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 96px; max-width: 160px; padding: 8px 10px; border-radius: 6px; background: #f1ebfa; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--mag); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--ink); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #5a4d70; line-height: 1.6; }
+  .end-card .btn { min-width: 150px; }
+
+  @media (max-width: 760px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .mind-main { flex-direction: column; }
+    .sabrina-side { flex: 0 0 auto; flex-direction: row; justify-content: center; gap: 10px; padding: 4px 12px 0; }
+    .sabrina-side img { width: 52px; max-width: 52px; }
+    .sabrina-quip { text-align: left; transform: rotate(-1deg); padding: 5px 9px; }
+    .trap-stage { padding: 8px 12px 4px; }
+    .trap-stage .trap-card { padding: 11px 13px 15px; }
+    .trap-inst { font-size: 13.5px; }
+    .mind-btn { padding: 12px 16px; min-height: 46px; }
+    .word-card { padding: 12px 14px; }
+    .hud { gap: 6px; padding: 6px 6px 2px; }
+    .hud-card { min-width: 82px; padding: 5px 9px 6px; }
+    .hud-big { font-size: 20px; }
+    .intro-card { padding: 12px 14px 14px; }
+    .cast .c-sabrina { right: 6%; bottom: auto; top: 6%; }
+    .cast .c-haunter { right: 25%; bottom: auto; top: 12%; }
+    .feedback { margin: 4px auto 6px; padding: 5px 12px; }
+  }
+  @media (max-height: 560px) {
+    .topbar { padding: 6px 14px 7px; }
+    .hud { padding: 5px 8px 1px; }
+    .hud-card { padding: 4px 10px 5px; }
+    .hud-big { font-size: 19px; }
+    .sabrina-side { display: none; }
+    .trap-stage { padding: 6px 12px 4px; }
+    .trap-stage .trap-card { padding: 8px 14px 10px; gap: 4px; }
+    .trap-num { font-size: 6.5px; padding: 3px 7px; }
+    .trap-card h2 { font-size: 21px; }
+    .trap-inst { font-size: 12.5px; line-height: 1.3; }
+    .trap-body { margin-top: 8px; gap: 8px; }
+    .mind-btn { padding: 9px 16px; min-height: 40px; font-size: 17px; }
+    .word-card { padding: 9px 16px; font-size: 22px; }
+    .haunter-row { padding-top: 46px; width: min(320px, 100%); }
+    .haunter-img { width: 44px; }
+    .fake-popup { width: min(360px, 100%); }
+    .popup-bar { padding: 3px 6px 3px 10px; font-size: 10px; }
+    .popup-close { width: 24px; height: 24px; font-size: 16px; }
+    .popup-body { padding: 6px 10px 8px; }
+    .popup-title { font-size: 17px; margin-bottom: 1px; }
+    .popup-text { font-size: 12px; margin-bottom: 6px; }
+    .fake-popup .mind-btn { min-height: 36px; padding: 7px 14px; font-size: 16px; }
+    .feedback { margin: 3px auto 5px; padding: 5px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="eye-mark" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 11</span>
+      <small>PAGE 11 · BREAK SABRINA'S FOCUS</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · SAFFRON GYM</span>
+    <span class="page-chip">MIND 11</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="mind intro-mind">
+      <div class="op-bg" aria-hidden="true"></div>
+
+      <div class="op-sign">
+        <h1>SAFFRON GYM · BREAK SABRINA'S FOCUS</h1>
+        <small>MIND GAMES · 5 UI TRAPS · READ LITERALLY</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-sabrina"><img src="assets/sabrina.png" alt="Sabrina" draggable="false"><figcaption>SABRINA</figcaption></figure>
+        <figure class="c-haunter"><img src="assets/haunter.gif" alt="Haunter" draggable="false"><figcaption>HAUNTER</figcaption></figure>
+      </div>
+
+      <div class="trap-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: BREAK SABRINA'S FOCUS ============ -->
+  <section id="scene-game" class="scene">
+    <div id="mind" class="mind">
+      <div class="op-bg" aria-hidden="true"></div>
+
+      <div id="hud" class="hud">
+        <div class="hud-card">
+          <span class="hud-label">MIND-BENDERS</span>
+          <span class="hud-big"><b id="trapCount">0</b><small>/ 5</small></span>
+          <div class="pips" id="trapPips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">DECOYS CLICKED</span>
+          <span class="hud-big"><b id="decoyCount">0</b></span>
+        </div>
+        <button id="resetBtn" class="btn small" type="button">↻ Reset Mind</button>
+      </div>
+
+      <div class="mind-main">
+        <div class="sabrina-side">
+          <img src="assets/sabrina.png" alt="Sabrina" draggable="false">
+          <div class="sabrina-quip" id="sabrinaQuip">Sabrina: "Your mind is easy to bend."</div>
+        </div>
+        <div class="trap-stage" id="trapStage"></div>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="end-kicker">FOCUS BROKEN</span>
+          <img class="win-haunter" src="assets/haunter.gif" alt="Haunter laughing" draggable="false">
+          <h3>MARSH BADGE WON!</h3>
+          <p>Haunter bursts out laughing, and Sabrina's illusions shatter. She smiles and hands over the Marsh Badge. The road to Cinnabar Island is open!</p>
+          <div class="end-stats">
+            <div><b>5 / 5</b><span>MIND-BENDERS</span></div>
+            <div><b id="winDecoys">0</b><span>DECOYS CLICKED</span></div>
+          </div>
+          <a class="btn" href="page12.html">Next Page ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 11 — Break Sabrina's Focus
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',     name: 'ASH',     text: 'Sabrina! I am here for the Marsh Badge. Your gym is... upside down?' },
+    { who: 'sabrina', name: 'SABRINA', text: 'My mind shapes this room, Ash. Your eyes will lie to you, and so will every button on this page.' },
+    { who: 'pika',    name: 'PIKACHU', text: 'Pika? Pika-pi!' },
+    { who: 'haunter', name: 'HAUNTER', text: 'Heh heh heh... five little tricks. One wrong click and you start over!' },
+    { who: 'ash',     name: 'ASH',     text: 'Then I will read every prompt literally. No chasing buttons, no fake popups, no colour tricks. I click only what the words tell me to click.' },
+    { who: 'sabrina', name: 'SABRINA', text: 'Clear all 5 mind-benders without clicking a decoy, and Haunter laughs for you. Fail, and you begin again at Trick 1.' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Enter the Mind Room ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const mind        = $('#mind');
+  const stage       = $('#trapStage');
+  const sabrinaQuip = $('#sabrinaQuip');
+  const trapCount   = $('#trapCount');
+  const trapPips    = $$('#trapPips i');
+  const decoyCount  = $('#decoyCount');
+  const feedback    = $('#feedback');
+  const resetBtn    = $('#resetBtn');
+  const winScreen   = $('#winScreen');
+
+  /* ---------- Trap definitions (5 escalating UI mind-benders) ---------- */
+  const traps = [
+    {
+      title: 'THE SHY BUTTON',
+      quip: 'Buttons are easier to catch than badges.',
+      instruction: 'Sabrina\'s buttons run from your cursor. Click the button that does NOT run away.',
+      html:
+        '<div class="opt-row">' +
+          '<button class="mind-btn dodges" type="button" data-role="decoy">RUN AWAY</button>' +
+          '<button class="mind-btn" type="button" data-role="correct">HOLD STILL</button>' +
+        '</div>'
+    },
+    {
+      title: 'THE FAKE POPUP',
+      quip: 'One little click and you are back at the start.',
+      instruction: 'A fake "Back to Lobby" popup is trying to scare you off. Do NOT click BACK TO LOBBY. Close the popup with its X.',
+      html:
+        '<div class="fake-popup">' +
+          '<div class="popup-bar"><span>saffron-gym.html says...</span>' +
+            '<button class="popup-close" type="button" data-role="correct" aria-label="Close popup">×</button>' +
+          '</div>' +
+          '<div class="popup-body">' +
+            '<p class="popup-title">Are you sure?</p>' +
+            '<p class="popup-text">Click BACK TO LOBBY to give up your badge run!</p>' +
+            '<button class="mind-btn" type="button" data-role="decoy">BACK TO LOBBY</button>' +
+          '</div>' +
+        '</div>'
+    },
+    {
+      title: 'THE COLOUR TRAP',
+      quip: 'Never trust the word. Trust the ink.',
+      instruction: 'Click the WORD printed in YELLOW ink. Do NOT click the button that says YELLOW.',
+      html:
+        '<div class="opt-row words">' +
+          '<button class="word-card ink-magenta" type="button" data-role="decoy">YELLOW</button>' +
+          '<button class="word-card ink-yellow" type="button" data-role="correct">RED</button>' +
+          '<button class="word-card ink-white" type="button" data-role="decoy">BLUE</button>' +
+        '</div>' +
+        '<div class="opt-row">' +
+          '<button class="mind-btn" type="button" data-role="decoy">YELLOW</button>' +
+        '</div>'
+    },
+    {
+      title: 'HAUNTER\'S HIDING SPOT',
+      quip: 'Haunter loves a good lie.',
+      instruction: 'Haunter floats over one of these buttons. Click the button Haunter is NOT over.',
+      html: '' /* built by buildTrap4() so Haunter's spot is random */
+    },
+    {
+      title: 'THE LAST TRICK',
+      quip: 'Everything you need is right in front of you.',
+      instruction: 'Ignore every button that says QUIT, GIVE UP or BACK TO LOBBY. Click the ONLY button that says STAY.',
+      html:
+        '<div class="opt-row">' +
+          '<button class="mind-btn" type="button" data-role="decoy">QUIT</button>' +
+          '<button class="mind-btn dodges" type="button" data-role="decoy">BACK TO LOBBY</button>' +
+          '<button class="mind-btn" type="button" data-role="decoy">GIVE UP</button>' +
+          '<button class="mind-btn" type="button" data-role="correct">STAY</button>' +
+        '</div>'
+    }
+  ];
+
+  function buildTrap4() {
+    const over = Math.random() < 0.5 ? 0 : 1; /* index of the button Haunter floats over (decoy) */
+    const roles = over === 0 ? ['decoy', 'correct'] : ['correct', 'decoy'];
+    return '<div class="haunter-row over-' + over + '">' +
+      '<img class="haunter-img" src="assets/haunter.gif" alt="Haunter" draggable="false">' +
+      '<div class="opt-row">' +
+        '<button class="mind-btn" type="button" data-role="' + roles[0] + '">THIS ONE</button>' +
+        '<button class="mind-btn" type="button" data-role="' + roles[1] + '">THAT ONE</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- State ---------- */
+  let trapIndex = 0;
+  let decoys = 0;
+  let won = false;
+  let busy = false;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let stepTimer = 0;
+  let roundId = 0;
+
+  const DEFAULT_HINT = 'Read each prompt literally. Click only what it asks for — a decoy sends you back to Trick 1.';
+
+  /* ---------- Feedback / HUD ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 3000);
+  }
+
+  function updateHud() {
+    trapCount.textContent = trapIndex;
+    trapPips.forEach((p, i) => p.classList.toggle('on', i < trapIndex));
+    decoyCount.textContent = decoys;
+  }
+
+  /* ---------- Dodging decoy buttons ---------- */
+  function wireDodges(root) {
+    $$('.dodges', root).forEach(btn => {
+      let k = 0;
+      const offsets = [[58, -26], [-54, 22], [46, 28], [-62, -18], [36, -30]];
+      btn.addEventListener('pointerenter', () => {
+        if (busy || won) return;
+        const o = offsets[k++ % offsets.length];
+        btn.style.transform = 'translate(' + o[0] + 'px, ' + o[1] + 'px) rotate(' + (k % 2 ? -5 : 5) + 'deg)';
+      });
+    });
+  }
+
+  /* ---------- Render ---------- */
+  function renderTrap() {
+    busy = false;
+    const t = traps[trapIndex];
+    const html = trapIndex === 3 ? buildTrap4() : t.html;
+    mind.classList.toggle('inv', trapIndex % 2 === 1);
+    sabrinaQuip.textContent = 'Sabrina: "' + t.quip + '"';
+    stage.innerHTML =
+      '<div class="trap-card' + (trapIndex % 2 === 1 ? ' tilt-r' : '') + '">' +
+        '<span class="trap-num">MIND-BENDER ' + (trapIndex + 1) + ' / 5</span>' +
+        '<h2>' + t.title + '</h2>' +
+        '<p class="trap-inst">' + t.instruction + '</p>' +
+        '<div class="trap-body">' + html + '</div>' +
+      '</div>';
+    wireDodges(stage);
+    updateHud();
+  }
+
+  /* ---------- Clicks on options ---------- */
+  stage.addEventListener('click', (e) => {
+    const u = e.target.closest('[data-role]');
+    if (!u || !stage.contains(u) || busy || won) return;
+    if (u.dataset.role === 'decoy') decoyFail(u);
+    else trapPass(u);
+  });
+
+  function trapPass(u) {
+    if (busy || won) return;
+    busy = true;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    u.classList.add('chosen');
+    const card = u.closest('.trap-card');
+    if (card) {
+      card.classList.add('flip');
+      $$('[data-role]', card).forEach(b => { if (b !== u) b.style.opacity = '.35'; });
+    }
+    const id = roundId;
+    const nextIndex = trapIndex + 1;
+    stepTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      if (nextIndex >= traps.length) {
+        winRound();
+        return;
+      }
+      trapIndex = nextIndex;
+      renderTrap();
+      setFeedback('Focus broken! Next mind-bender...', 'good');
+    }, 360);
+  }
+
+  function decoyFail(u) {
+    if (busy || won) return;
+    busy = true;
+    decoys++;
+    updateHud();
+    u.classList.add('wrong');
+    mind.classList.add('glitch');
+    setFeedback('DECOY! Sabrina\'s focus holds. Back to mind-bender 1...', 'warn');
+    const id = roundId;
+    stepTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      mind.classList.remove('glitch');
+      trapIndex = 0;
+      renderTrap();
+      setFeedback('Start again. Read each prompt literally, word by word.', '');
+    }, 680);
+  }
+
+  /* ---------- Win / reset ---------- */
+  function winRound() {
+    if (won) return;
+    won = true;
+    busy = true;
+    trapIndex = traps.length;
+    updateHud();
+    clearTimeout(fbTimer);
+    feedback.textContent = 'Haunter bursts out laughing! Sabrina\'s focus is broken!';
+    feedback.className = 'feedback good';
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winDecoys').textContent = decoys;
+      winScreen.classList.add('show');
+    }, 850);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    clearTimeout(stepTimer);
+    trapIndex = 0;
+    decoys = 0;
+    won = false;
+    busy = false;
+    winScreen.classList.remove('show');
+    mind.classList.remove('glitch');
+    updateHud();
+    renderTrap();
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+  /* Keep the op-art room from ever being scrolled by focus changes. */
+  mind.addEventListener('scroll', () => { mind.scrollLeft = 0; mind.scrollTop = 0; });
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 11 — Break Sabrina\'s Focus loaded.');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 6 — Save the Cargo</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — vintage nautical logbook palette
+     ============================================================ */
+  :root {
+    --navy-950: #07131f;
+    --navy-900: #0b2238;
+    --navy-800: #12314e;
+    --navy-700: #1b4468;
+    --teak-900: #2c1a0e;
+    --teak-700: #4e2f18;
+    --teak-500: #7a4a26;
+    --teak-300: #b07a45;
+    --teak-100: #e3c08e;
+    --brass: #d9a441;
+    --brass-hi: #ffe08a;
+    --brass-lo: #8a5a1c;
+    --cream: #f6e8cc;
+    --ink: #2a1a0d;
+    --red: #d8392b;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--cream);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--navy-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — navy leather logbook spine with brass rivets
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 60; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      radial-gradient(60% 140% at 12% 0%, rgba(255, 224, 138, .16) 0%, rgba(255, 224, 138, 0) 70%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, rgba(0, 0, 0, 0) 2px 7px),
+      linear-gradient(180deg, #1a3d5c 0%, #0f2a44 55%, #0a1e33 100%);
+    border-bottom: 5px solid var(--brass);
+    box-shadow: 0 4px 0 var(--brass-lo), 0 10px 22px rgba(0, 0, 0, .5);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px;
+    background: repeating-linear-gradient(90deg, var(--brass-hi) 0 6px, transparent 6px 30px);
+    opacity: .55; pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .ball {
+    width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: linear-gradient(180deg, #e04a36 0 45%, #1c1208 45% 55%, #f6e8cc 55% 100%);
+    border: 3px solid #1c1208;
+    box-shadow: 0 0 0 2px var(--brass), 0 3px 0 rgba(0, 0, 0, .45);
+  }
+  .brand .ball::after {
+    content: ""; position: absolute; inset: 0; margin: auto;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--cream); border: 3px solid #1c1208;
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .7px; color: var(--cream);
+    text-shadow: 0 2px 0 #04101c, 0 0 14px rgba(255, 224, 138, .25);
+  }
+  .brand-name em { font-style: normal; color: var(--brass-hi); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: var(--brass); line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--navy-900);
+    background: linear-gradient(180deg, #ffe9b0, #d9a441);
+    border: 2px solid #5d3a10; padding: 5px 12px; border-radius: 4px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25), 0 2px 0 #5d3a10;
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: var(--navy-950); letter-spacing: .5px;
+    background: linear-gradient(180deg, #ffe08a, #d9a441);
+    border: 2px solid #5d3a10; border-radius: 6px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #5d3a10;
+  }
+
+  /* ============================================================
+     SCENES
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .5s ease both; }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 900; font-size: 15px; letter-spacing: .5px;
+    border-radius: 8px; padding: 11px 20px; cursor: pointer; border: 2px solid var(--teak-900);
+    color: var(--teak-900); background: linear-gradient(180deg, #ffe7a8, #d9a441);
+    box-shadow: 0 4px 0 #6a4312, 0 8px 14px rgba(0, 0, 0, .35);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none;
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6a4312; }
+  .btn.small { font-size: 13px; padding: 9px 14px; }
+
+  /* ============================================================
+     HARBOR BACKDROP — stormy sea with a tilting horizon
+     ============================================================ */
+  .harbor {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    background: linear-gradient(180deg, #0d2236 0%, #143453 42%, #0b2238 42.2%, #07131f 100%);
+  }
+  .tilt-sea {
+    position: absolute; left: -14%; right: -14%; top: -14%; bottom: -14%;
+    transform-origin: 50% 46%;
+    animation: seaTilt 6.5s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes seaTilt {
+    0%   { transform: rotate(-2.6deg) translateY(-6px); }
+    100% { transform: rotate(2.6deg) translateY(8px); }
+  }
+  .tilt-sea .sky {
+    position: absolute; left: 0; right: 0; top: 0; height: 46%;
+    background:
+      radial-gradient(40% 70% at 78% 20%, rgba(255, 224, 138, .28) 0%, rgba(255, 224, 138, 0) 70%),
+      radial-gradient(60% 50% at 20% 10%, rgba(90, 140, 190, .3) 0%, rgba(90, 140, 190, 0) 70%),
+      linear-gradient(180deg, #081826 0%, #13324f 60%, #2a567a 100%);
+  }
+  .tilt-sea .horizon {
+    position: absolute; left: 0; right: 0; top: 46%; height: 6px; margin-top: -3px;
+    background: linear-gradient(90deg, transparent, rgba(255, 224, 138, .65) 20%, rgba(255, 240, 200, .9) 50%, rgba(255, 224, 138, .65) 80%, transparent);
+    box-shadow: 0 0 24px rgba(255, 224, 138, .35);
+  }
+  .tilt-sea .waves {
+    position: absolute; left: 0; right: 0; top: 46%; bottom: 0;
+    background:
+      repeating-linear-gradient(176deg, rgba(160, 210, 240, .10) 0 3px, transparent 3px 26px),
+      repeating-linear-gradient(184deg, rgba(0, 0, 0, .25) 0 4px, transparent 4px 34px),
+      linear-gradient(180deg, #1b4568 0%, #0d2a44 45%, #061321 100%);
+  }
+  .tilt-sea .rain {
+    position: absolute; inset: 0; opacity: .35;
+    background: repeating-linear-gradient(104deg, rgba(190, 225, 255, .28) 0 1px, transparent 1px 22px);
+    background-size: 200% 200%;
+    animation: rainFall 0.9s linear infinite;
+  }
+  @keyframes rainFall { from { background-position: 0 0; } to { background-position: -60px 160px; } }
+
+  /* riveted brass portholes */
+  .porthole {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    background:
+      radial-gradient(circle at 38% 32%, rgba(180, 225, 255, .5) 0%, rgba(60, 120, 170, .35) 30%, rgba(6, 22, 38, .85) 68%),
+      #0a1c2e;
+    border: 7px solid var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-lo), inset 0 0 0 4px #3a240c, 0 8px 18px rgba(0, 0, 0, .5);
+  }
+  .porthole::after {
+    content: ""; position: absolute; inset: -13px; border-radius: 50%;
+    background: radial-gradient(circle, transparent 0 62%, var(--brass-hi) 62% 70%, transparent 71%);
+    opacity: .55;
+  }
+  .porthole.p1 { width: 84px; height: 84px; left: 5%; top: 9%; }
+  .porthole.p2 { width: 62px; height: 62px; right: 7%; top: 14%; }
+  .porthole.p3 { width: 70px; height: 70px; right: 14%; bottom: 8%; }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-harbor { display: flex; flex-direction: column; align-items: center; }
+  .intro-harbor .tilt-sea { top: -20%; bottom: -20%; }
+  .sign {
+    position: relative; z-index: 3; margin-top: 14px;
+    font-family: var(--font-display); font-size: clamp(20px, 3.2vw, 34px); letter-spacing: 2px;
+    color: var(--teak-100); text-align: center; line-height: 1.05;
+    padding: 10px 34px 12px; border-radius: 6px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 16px),
+      linear-gradient(180deg, #7a4a26, #4e2f18);
+    border: 3px solid var(--brass); box-shadow: 0 5px 0 #23130a, 0 12px 20px rgba(0, 0, 0, .45);
+    text-shadow: 0 2px 0 #23130a;
+  }
+  .sign small { display: block; margin-top: 6px; font-family: var(--font-pixel); font-size: clamp(7px, 1vw, 10px); letter-spacing: 1.5px; color: var(--brass-hi); }
+  .sign::before, .sign::after {
+    content: ""; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass-lo)); box-shadow: 0 1px 0 #23130a;
+  }
+  .sign::before { left: 10px; } .sign::after { right: 10px; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)); }
+  .cast figcaption {
+    margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: var(--brass-hi);
+    text-shadow: 0 1px 0 #000;
+  }
+  .cast .c-ash   { left: 6%;  bottom: 8%;  width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika  { left: 24%; bottom: 6%;  width: clamp(70px, 10vw, 120px); }
+  .cast .c-grunt { right: 22%; bottom: 8%; width: clamp(78px, 11vw, 134px); }
+  .cast .c-gruntf{ right: 5%;  bottom: 8%; width: clamp(78px, 11vw, 134px); }
+  .cast .c-ash img, .cast .c-pika img { animation: bob 2.6s ease-in-out infinite alternate; }
+  .cast .c-pika img { animation-delay: -1.2s; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+
+  .log-card {
+    position: relative; z-index: 5; width: min(860px, 94%);
+    margin: 0 auto 16px; padding: 14px 20px 16px;
+    color: var(--ink);
+    background:
+      linear-gradient(90deg, rgba(190, 60, 40, .28) 0 2px, transparent 2px 22px),
+      repeating-linear-gradient(180deg, rgba(120, 85, 40, .14) 0 1px, transparent 1px 27px),
+      linear-gradient(180deg, #fbf1da 0%, #efdcb6 100%);
+    border: 3px solid #6b4a26; border-radius: 8px;
+    box-shadow: 0 8px 0 #2a1a0d, 0 18px 30px rgba(0, 0, 0, .5), inset 0 0 34px rgba(140, 95, 40, .25);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .log-card::before {
+    content: ""; position: absolute; right: 14px; top: -10px; width: 42px; height: 18px;
+    background: linear-gradient(180deg, #e9c985, #b98a45); border: 2px solid #5d3a10; border-radius: 4px;
+    transform: rotate(4deg); box-shadow: 0 3px 5px rgba(0, 0, 0, .35);
+  }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px; border-radius: 4px; color: var(--cream);
+    background: var(--navy-800); box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  }
+  .who.pika  { background: #a77a12; }
+  .who.rocket{ background: #8c2a22; }
+  .log-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.38; flex: 1 1 auto; }
+  .log-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE
+     ============================================================ */
+  .game-harbor { background: linear-gradient(180deg, #0d2236 0%, #0b2238 40%, #061321 100%); }
+  .game-harbor .tilt-sea { opacity: .8; }
+
+  .hud {
+    position: absolute; z-index: 50; left: 10px; right: 10px; top: 8px;
+    display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .hud-card {
+    pointer-events: auto; position: relative;
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    padding: 6px 14px 7px; min-width: 112px;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fbf1da 0%, #e7d2a8 100%);
+    border: 2px solid #5d3a10; border-radius: 7px;
+    box-shadow: 0 4px 0 #2a1a0d, 0 8px 14px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .35);
+  }
+  .hud-label { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .5px; color: #6b4318; }
+  .hud-big { font-family: var(--font-display); font-size: 25px; line-height: 1; color: #2a1a0d; display: flex; align-items: baseline; gap: 4px; }
+  .hud-big small { font-family: var(--font-body); font-weight: 900; font-size: 13px; color: #6b4318; }
+  .hud-big.warn { color: var(--red); animation: blinkWarn .5s steps(2, end) infinite; }
+  @keyframes blinkWarn { 50% { opacity: .45; } }
+  .bar { height: 7px; border-radius: 99px; background: rgba(60, 35, 12, .25); overflow: hidden; border: 1px solid rgba(60, 35, 12, .35); }
+  .bar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f8f5b, #6fd08c); transition: width .15s linear, background .3s ease; }
+  .bar.low i { background: linear-gradient(90deg, #c22e22, #f06a4a); }
+  .pips { display: flex; gap: 3px; margin-top: 1px; }
+  .pips i { width: 9px; height: 9px; border-radius: 50%; background: rgba(60, 35, 12, .2); border: 1.5px solid rgba(60, 35, 12, .45); transition: background .2s ease, box-shadow .2s ease; }
+  .pips i.on { background: radial-gradient(circle at 35% 35%, #ff8f7a, #d8392b 60%, #7c1a12); border-color: #4a0f0a; box-shadow: 0 0 6px rgba(216, 57, 43, .7); }
+  .btn.reset-btn { pointer-events: auto; align-self: center; }
+
+  .deck {
+    position: absolute; z-index: 5; left: clamp(8px, 2.4vw, 26px); right: clamp(8px, 2.4vw, 26px);
+    top: 96px; bottom: 54px;
+    border-radius: 14px; overflow: visible;
+    background:
+      repeating-linear-gradient(180deg,
+        #8a562c 0 26px, #6a3f1e 26px 29px, #7c4b25 29px 54px, #5b3618 54px 57px,
+        #93603a 57px 84px, #6a3f1e 84px 87px, #81502a 87px 112px, #5b3618 112px 115px),
+      #7a4a26;
+    border: 5px solid #3a2210;
+    box-shadow: 0 12px 0 #1d1008, 0 22px 36px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 214, 150, .14), inset 0 0 70px rgba(10, 5, 0, .55);
+  }
+  .deck::before {
+    content: ""; position: absolute; inset: 0; border-radius: 9px; pointer-events: none;
+    background:
+      radial-gradient(circle at 8% 10%, rgba(0, 0, 0, .35) 0 3px, transparent 4px),
+      radial-gradient(circle at 92% 10%, rgba(0, 0, 0, .35) 0 3px, transparent 4px),
+      radial-gradient(circle at 8% 90%, rgba(0, 0, 0, .35) 0 3px, transparent 4px),
+      radial-gradient(circle at 92% 90%, rgba(0, 0, 0, .35) 0 3px, transparent 4px);
+    z-index: 1;
+  }
+  .deck::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: 9px; pointer-events: none; z-index: 2;
+    background: linear-gradient(100deg, rgba(255, 230, 190, .10) 0%, rgba(255, 230, 190, 0) 26%, rgba(0, 0, 0, .18) 70%, rgba(0, 0, 0, .05) 100%);
+    animation: deckRock 4.8s ease-in-out infinite alternate;
+  }
+  @keyframes deckRock { from { opacity: .55; } to { opacity: 1; } }
+  .deck.hit { animation: deckShake .35s ease; }
+  @keyframes deckShake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-6px, 2px) rotate(-.4deg); }
+    55% { transform: translate(5px, -2px) rotate(.35deg); }
+    80% { transform: translate(-3px, 1px); }
+  }
+  .deck.good { animation: deckGood .4s ease; }
+  @keyframes deckGood {
+    0%, 100% { box-shadow: 0 12px 0 #1d1008, 0 22px 36px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 214, 150, .14), inset 0 0 70px rgba(10, 5, 0, .55); }
+    50% { box-shadow: 0 12px 0 #1d1008, 0 22px 36px rgba(0, 0, 0, .6), inset 0 0 0 3px var(--brass-hi), inset 0 0 80px rgba(255, 224, 138, .5); }
+  }
+
+  .sea-zone, .safe-zone { position: absolute; top: 0; bottom: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+  .sea-zone { left: 0; width: 21%; border-radius: 9px 0 0 9px; background: linear-gradient(180deg, #0c2a45, #071826 70%, #04101a); box-shadow: inset -10px 0 18px rgba(0, 0, 0, .6); border-right: 4px solid #2c1a0e; }
+  .safe-zone { right: 0; width: 25%; border-radius: 0 9px 9px 0; background: linear-gradient(180deg, #2b333c, #1b2128 60%, #10151a); box-shadow: inset 10px 0 18px rgba(0, 0, 0, .6); border-left: 4px solid #2c1a0e; }
+  .zone-tag {
+    position: absolute; z-index: 3; left: 6px; right: 6px; top: 6px; text-align: center;
+    font-family: var(--font-display); font-size: clamp(9px, 1.7vw, 16px); letter-spacing: .6px; line-height: 1;
+    color: var(--brass-hi); text-shadow: 0 2px 0 #000; pointer-events: none; white-space: nowrap;
+  }
+  .zone-tag small { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: clamp(5px, .65vw, 7px); letter-spacing: .3px; color: var(--cream); line-height: 1.5; }
+  .sea-gap { position: absolute; left: 8%; right: 8%; top: 28%; bottom: 8%; border-radius: 10px; background:
+      repeating-linear-gradient(172deg, rgba(170, 220, 250, .22) 0 3px, transparent 3px 18px),
+      linear-gradient(180deg, #1c4b72 0%, #0d2f4e 55%, #071c30 100%);
+    border: 3px solid #3a2210; box-shadow: inset 0 0 22px rgba(0, 0, 0, .65); overflow: hidden; animation: seaPulse 2.4s ease-in-out infinite alternate; }
+  @keyframes seaPulse { from { filter: brightness(.9); } to { filter: brightness(1.15); } }
+  .sea-gap i { position: absolute; left: 10%; right: 10%; height: 10px; border-radius: 50%; border-top: 3px solid rgba(226, 244, 255, .6); animation: foamDrift 2.6s ease-in-out infinite alternate; }
+  .sea-gap i:nth-child(1) { top: 16%; animation-delay: -.4s; }
+  .sea-gap i:nth-child(2) { top: 44%; left: 4%; right: 24%; animation-delay: -1.2s; }
+  .sea-gap i:nth-child(3) { top: 70%; left: 26%; right: 6%; animation-delay: -2s; }
+  @keyframes foamDrift { from { transform: translateX(-8%); opacity: .5; } to { transform: translateX(8%); opacity: 1; } }
+
+  .safe-box {
+    position: absolute; left: 12%; right: 12%; top: 28%; bottom: 8%;
+    border-radius: 14px; border: 4px solid #0b0f13;
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 40%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 6px),
+      linear-gradient(135deg, #7b8794 0%, #4a5560 45%, #2c343d 100%);
+    box-shadow: inset 0 0 0 4px #1a2027, inset 0 0 24px rgba(0, 0, 0, .6), 0 8px 16px rgba(0, 0, 0, .5);
+  }
+  .safe-box::before, .safe-box::after {
+    content: ""; position: absolute; left: 8px; right: 8px; height: 7px;
+    background: radial-gradient(circle at 10% 50%, var(--brass-hi) 0 2px, transparent 2.5px) 0 0 / 25% 100% repeat-x;
+    opacity: .9;
+  }
+  .safe-box::before { top: 7px; } .safe-box::after { bottom: 7px; }
+  .safe-box .slot {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 34%; height: 46%; border-radius: 10px; border: 3px solid #10151a;
+    background: linear-gradient(180deg, #0a0e12, #1c232b 50%, #0a0e12);
+    box-shadow: inset 0 0 14px #000, 0 0 0 3px rgba(217, 164, 65, .55);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-pixel); font-size: 6px; color: var(--brass-hi); text-align: center; line-height: 1.6; letter-spacing: .5px;
+  }
+  .safe-box .dial {
+    position: absolute; right: 10%; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass) 45%, var(--brass-lo));
+    border: 2px solid #3a240c; box-shadow: 0 2px 0 rgba(0, 0, 0, .5); animation: dialSpin 5s linear infinite;
+  }
+  @keyframes dialSpin { to { transform: rotate(360deg); } }
+
+  .playfield { position: absolute; left: 21%; right: 25%; top: 0; bottom: 0; z-index: 4; }
+
+  /* Crates */
+  .crate {
+    position: absolute; width: clamp(46px, 10.5vmin, 86px); aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 7px; border: 3px solid #3a2110; cursor: grab; touch-action: none; user-select: none;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .28) 0 5%, transparent 5% 95%, rgba(0, 0, 0, .28) 95% 100%),
+      repeating-linear-gradient(0deg,
+        #b0763f 0 20%, #6a3f1e 20% 25%, #a56a36 25% 45%, #6a3f1e 45% 50%,
+        #96602f 50% 70%, #6a3f1e 70% 75%, #ab7038 75% 95%, #6a3f1e 95% 100%);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .38), inset 0 0 0 3px rgba(255, 220, 160, .18);
+    display: flex; align-items: center; justify-content: center;
+    animation: cratePop .22s ease both;
+    will-change: left, top;
+  }
+  @keyframes cratePop { from { opacity: 0; filter: brightness(2); } to { opacity: 1; filter: none; } }
+  .crate::before, .crate::after {
+    content: ""; position: absolute; top: 3px; bottom: 3px; width: 11%; background: linear-gradient(180deg, #c98f56, #7a4a22);
+    border-left: 2px solid #3a2110; border-right: 2px solid #3a2110; opacity: .85; pointer-events: none;
+  }
+  .crate::before { left: 8%; } .crate::after { right: 8%; }
+  .crate .icon {
+    position: relative; z-index: 2; width: 58%; height: 58%; border-radius: 8px;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 240, 210, .28), rgba(24, 12, 4, .55) 80%);
+    box-shadow: inset 0 0 0 2px rgba(40, 22, 8, .6);
+    display: flex; align-items: center; justify-content: center; padding: 7%; pointer-events: none;
+  }
+  .crate .icon img, .crate .icon svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .crate.dragging {
+    cursor: grabbing; z-index: 40; animation: none;
+    transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+    box-shadow: 0 18px 24px rgba(0, 0, 0, .55), 0 0 0 3px var(--brass-hi), 0 0 22px rgba(255, 224, 138, .5);
+  }
+  .crate.gone { animation: crateGone .3s ease forwards; pointer-events: none; }
+  @keyframes crateGone { to { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(18deg); } }
+
+  .float {
+    position: absolute; z-index: 45; transform: translate(-50%, -50%); pointer-events: none;
+    font-family: var(--font-display); font-size: clamp(17px, 2.6vw, 30px); letter-spacing: 1px; white-space: nowrap;
+    color: var(--brass-hi); text-shadow: 0 3px 0 #2a1a0d, 0 0 16px rgba(255, 224, 138, .6);
+    animation: floatUp 1.05s ease-out forwards;
+  }
+  .float.bad { color: #ff8a70; text-shadow: 0 3px 0 #3a0d08, 0 0 16px rgba(255, 90, 60, .6); }
+  .float.good { color: #9df0b4; text-shadow: 0 3px 0 #0b2a16, 0 0 16px rgba(110, 240, 150, .6); }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -20%) scale(.7); }
+    18% { opacity: 1; transform: translate(-50%, -70%) scale(1.08); }
+    100% { opacity: 0; transform: translate(-50%, -210%) scale(1); }
+  }
+
+  .feedback {
+    position: absolute; z-index: 48; left: 50%; bottom: 9px; transform: translateX(-50%);
+    width: max-content; max-width: 94%; text-align: center; pointer-events: none;
+    padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.5vw, 14px); line-height: 1.3;
+    color: var(--cream); background: rgba(7, 19, 31, .86);
+    border: 2px solid var(--brass); box-shadow: 0 3px 0 rgba(0, 0, 0, .5), 0 0 16px rgba(255, 224, 138, .2);
+    transition: opacity .2s ease;
+  }
+  .harbor.holding .feedback { opacity: 0; }
+  .feedback.warn { background: rgba(92, 20, 14, .92); border-color: #ff8a70; color: #ffe1d6; }
+  .feedback.good { background: rgba(12, 54, 36, .92); border-color: #8fe6a8; color: #e2ffe9; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(4, 12, 22, .72); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(480px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; color: var(--ink); border-radius: 10px; border: 3px solid #5d3a10;
+    background:
+      repeating-linear-gradient(180deg, rgba(120, 85, 40, .12) 0 1px, transparent 1px 27px),
+      linear-gradient(180deg, #fbf1da 0%, #ecd8b0 100%);
+    box-shadow: 0 10px 0 #2a1a0d, 0 24px 44px rgba(0, 0, 0, .65), inset 0 0 40px rgba(140, 95, 40, .25);
+    transform: translateY(16px) scale(.96); transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .stamp {
+    display: inline-block; font-family: var(--font-display); letter-spacing: 2px; font-size: 15px;
+    color: #a3271b; border: 3px solid #a3271b; border-radius: 6px; padding: 5px 12px; transform: rotate(-4deg);
+    box-shadow: inset 0 0 0 2px rgba(163, 39, 27, .35); margin-bottom: 6px; opacity: .9;
+  }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-size: clamp(24px, 4vw, 34px); letter-spacing: 1px; color: #2a1a0d; line-height: 1.05; }
+  .end-card p { margin: 0 auto 12px; max-width: 380px; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #3d2712; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 90px; max-width: 140px; padding: 8px 10px; border-radius: 8px; background: rgba(74, 46, 20, .12); border: 2px solid rgba(93, 58, 16, .35); }
+  .end-stats b { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1; color: #2a1a0d; }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #6b4318; line-height: 1.5; }
+  .end-card .btn { min-width: 150px; }
+  .end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 620px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .hud { gap: 6px; left: 6px; right: 6px; }
+    .hud-card { min-width: 92px; padding: 5px 10px 6px; }
+    .hud-big { font-size: 21px; }
+    .pips i { width: 7px; height: 7px; }
+    .log-card { padding: 12px 14px 14px; }
+    .cast .c-grunt { right: 6%; bottom: auto; top: 4%; }
+    .cast .c-gruntf { right: 26%; bottom: auto; top: 12%; }
+    .porthole.p3 { display: none; }
+    .zone-tag { font-size: 10px; letter-spacing: .3px; left: 3px; right: 3px; }
+    .zone-tag small { font-size: 5px; letter-spacing: 0; }
+    .safe-box .slot { font-size: 5px; width: 44%; letter-spacing: 0; }
+    .safe-box .dial { width: 13px; height: 13px; margin-top: -6.5px; right: 5%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="ball" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 6</span>
+      <small>PAGE 06 · SAVE THE CARGO</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · VERMILION HARBOR</span>
+    <span class="page-chip">LOG 06</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="harbor intro-harbor">
+      <div class="tilt-sea" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="horizon"></div>
+        <div class="waves"></div>
+        <div class="rain"></div>
+      </div>
+      <div class="porthole p1" aria-hidden="true"></div>
+      <div class="porthole p2" aria-hidden="true"></div>
+      <div class="porthole p3" aria-hidden="true"></div>
+
+      <div class="sign">S.S. ANNE DECK · SAVE THE CARGO<small>VERMILION HARBOR · STORM WATCH</small></div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-grunt"><img src="assets/rocketgrunt.png" alt="Team Rocket grunt" draggable="false"><figcaption>ROCKET</figcaption></figure>
+        <figure class="c-gruntf"><img src="assets/rocketgruntf.png" alt="Team Rocket grunt" draggable="false"><figcaption>ROCKET</figcaption></figure>
+      </div>
+
+      <div class="log-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: SAVE THE CARGO ============ -->
+  <section id="scene-game" class="scene">
+    <div id="harbor" class="harbor game-harbor">
+      <div class="tilt-sea" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="horizon"></div>
+        <div class="waves"></div>
+        <div class="rain"></div>
+      </div>
+
+      <div id="hud" class="hud">
+        <div class="hud-card">
+          <span class="hud-label">REAL POKÉ BALLS</span>
+          <span class="hud-big"><b id="ballCount">0</b><small>/ 12</small></span>
+          <div class="pips" id="ballPips" aria-hidden="true"></div>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">DECK FLOOD TIMER</span>
+          <span class="hud-big"><b id="timeLeft">45</b><small>s</small></span>
+          <div class="bar" id="timeBarWrap"><i id="timeBar"></i></div>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">MISSORTS</span>
+          <span class="hud-big"><b id="missortCount">0</b></span>
+        </div>
+        <button id="resetBtn" class="btn small reset-btn" type="button">↻ Reset Round</button>
+      </div>
+
+      <div id="deck" class="deck">
+        <div class="sea-zone" id="seaZone" aria-hidden="true">
+          <span class="zone-tag">OVERBOARD<small>TOSS VOLTORB CRATES</small></span>
+          <div class="sea-gap"><i></i><i></i><i></i></div>
+        </div>
+        <div class="safe-zone" id="safeZone" aria-hidden="true">
+          <span class="zone-tag">STEEL SAFE<small>DROP REAL POKÉ BALLS</small></span>
+          <div class="safe-box">
+            <span class="slot">DROP<br>HERE</span>
+            <i class="dial"></i>
+          </div>
+        </div>
+        <div class="playfield" id="playfield"></div>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="stamp">CARGO SECURED</span>
+          <h3>CARGO SECURED!</h3>
+          <p>Twelve real Poké Balls are locked in the steel safe. The Voltorb decoys are in the sea, and the S.S. Anne sails on through the storm!</p>
+          <div class="end-stats">
+            <div><b>12 / 12</b><span>REAL POKÉ BALLS</span></div>
+            <div><b id="winTime">0</b><span>SECONDS LEFT</span></div>
+            <div><b id="winMiss">0</b><span>MISSORTS</span></div>
+          </div>
+          <a class="btn" href="page7.html">Next Page ▶</a>
+        </div>
+      </div>
+
+      <!-- Lose screen -->
+      <div id="loseScreen" class="screen">
+        <div class="end-card">
+          <span class="stamp">DECK FLOODED</span>
+          <h3>THE DECK IS FLOODED!</h3>
+          <p>The storm broke through before all 12 real Poké Balls reached the safe. Drop real Poké Balls in the steel safe, and toss Voltorb crates overboard. Each wrong drop costs 5 seconds.</p>
+          <div class="end-stats">
+            <div><b id="loseBalls">0</b><span>REAL BALLS / 12</span></div>
+            <div><b id="loseMiss">0</b><span>MISSORTS</span></div>
+          </div>
+          <button id="retryBtn" class="btn" type="button">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 6 — Save the Cargo
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',    name: 'ASH',     text: 'The S.S. Anne is packed with passengers\' Poké Balls. We have to cross the deck before the storm gets worse.' },
+    { who: 'rocket', name: 'ROCKET',  text: 'Heh! Team Rocket swapped half these crates for Voltorb decoys. Good luck finding the real ones!' },
+    { who: 'pika',   name: 'PIKACHU', text: 'Pika-pi! Pika!' },
+    { who: 'ash',    name: 'ASH',     text: 'Some crates slide back and forth across the rocking deck. I will drag the real Poké Balls into the steel safe and toss the Voltorb crates overboard.' },
+    { who: 'rocket', name: 'ROCKET',  text: 'Careful, kid! A Voltorb locked in the safe, or a real ball thrown into the sea, costs you 5 seconds. And the deck floods in 45 seconds!' },
+    { who: 'ash',    name: 'ASH',     text: 'Then I have to be quick. Twelve real Poké Balls into the safe, and we save the cargo!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Board the Deck ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      layout();
+      resetRound();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const harbor     = $('#harbor');
+  const hud        = $('#hud');
+  const deck       = $('#deck');
+  const playfield  = $('#playfield');
+  const seaZone    = $('#seaZone');
+  const safeZone   = $('#safeZone');
+  const ballCount  = $('#ballCount');
+  const ballPips   = $('#ballPips');
+  const timeLeftEl = $('#timeLeft');
+  const timeBar    = $('#timeBar');
+  const timeBarWrap= $('#timeBarWrap');
+  const missortEl  = $('#missortCount');
+  const feedback   = $('#feedback');
+  const winScreen  = $('#winScreen');
+  const loseScreen = $('#loseScreen');
+  const resetBtn   = $('#resetBtn');
+  const retryBtn   = $('#retryBtn');
+
+  /* ---------- Constants ---------- */
+  const START_MS   = 45000;   // deck flood timer
+  const NEED       = 12;      // real Poké Balls needed
+  const PENALTY_MS = 5000;    // cost of a wrong drop
+  const SPAWN_MS   = 900;     // time between crates
+  const MAX_CRATES = 6;       // crates on deck at once
+  const LANE_Y     = [0.30, 0.55, 0.80];
+  const BALL_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="45" fill="#f6e8cc" stroke="#1c1208" stroke-width="7"/>' +
+    '<path d="M6 50 A44 44 0 0 1 94 50 Z" fill="#e23b2e"/>' +
+    '<line x1="7" y1="50" x2="93" y2="50" stroke="#1c1208" stroke-width="8"/>' +
+    '<circle cx="50" cy="50" r="14" fill="#f6e8cc" stroke="#1c1208" stroke-width="7"/>' +
+    '<circle cx="50" cy="50" r="5" fill="#d9a441"/></svg>';
+
+  /* ---------- Mutable state ---------- */
+  let running = false;
+  let timeLeft = START_MS;
+  let recovered = 0;
+  let missorts = 0;
+  let crates = [];
+  let spawnTimer = 0;
+  let spawnCount = 0;
+  let lastLane = -1;
+  let bag = [];
+  let clock = 0;
+  let lastTs = 0;
+  let raf = 0;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let roundId = 0;
+
+  const DEFAULT_HINT = 'Drag a crate to the STEEL SAFE or OVERBOARD. Poké Ball = safe, Voltorb = sea!';
+
+  for (let i = 0; i < NEED; i++) {
+    const pip = document.createElement('i');
+    ballPips.appendChild(pip);
+  }
+
+  /* ---------- Layout ---------- */
+  function layout() {
+    const top = hud.offsetHeight + 12;
+    deck.style.top = top + 'px';
+  }
+
+  /* ---------- Feedback, HUD, timers ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 2400);
+  }
+
+  function updateHud() {
+    ballCount.textContent = recovered;
+    missortEl.textContent = missorts;
+    Array.from(ballPips.children).forEach((p, i) => p.classList.toggle('on', i < recovered));
+    updateTimeHud();
+  }
+
+  function updateTimeHud() {
+    const secs = Math.max(0, Math.ceil(timeLeft / 1000));
+    timeLeftEl.textContent = secs;
+    const pct = Math.max(0, Math.min(100, (timeLeft / START_MS) * 100));
+    timeBar.style.width = pct + '%';
+    timeBarWrap.classList.toggle('low', secs <= 12);
+    timeLeftEl.classList.toggle('warn', secs <= 10 && running);
+  }
+
+  function clearTimers() {
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+  }
+
+  /* ---------- Floats ---------- */
+  function addFloat(text, tone, xPct, yPct) {
+    const el = document.createElement('span');
+    el.className = 'float' + (tone ? ' ' + tone : '');
+    el.textContent = text;
+    el.style.left = xPct + '%';
+    el.style.top = yPct + '%';
+    deck.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  /* ---------- Crates ---------- */
+  function refillBag() {
+    /* Each block of 5 crates holds 3 real Poké Balls and 2 Voltorb decoys. */
+    bag = [];
+    for (let b = 0; b < 4; b++) {
+      const block = ['real', 'real', 'real', 'decoy', 'decoy'];
+      for (let i = block.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [block[i], block[j]] = [block[j], block[i]];
+      }
+      bag.push(...block);
+    }
+    bag.push('real', 'real');
+  }
+
+  function nextKind() {
+    if (!bag.length) refillBag();
+    return bag.shift();
+  }
+
+  function spawnCrate() {
+    if (crates.length >= MAX_CRATES) return;
+    /* Pick the lane with the fewest crates, rotating on ties. */
+    const counts = [0, 0, 0];
+    crates.forEach(c => counts[c.lane]++);
+    let lane = spawnCount % 3;
+    for (let i = 0; i < 3; i++) {
+      const L = (spawnCount + i) % 3;
+      if (counts[L] < counts[lane]) lane = L;
+    }
+    spawnCount++;
+
+    const kind = nextKind();
+    const el = document.createElement('div');
+    el.className = 'crate';
+    el.dataset.kind = kind;
+    const icon = document.createElement('span');
+    icon.className = 'icon';
+    if (kind === 'real') {
+      icon.innerHTML = BALL_SVG;
+    } else {
+      const img = document.createElement('img');
+      img.src = 'assets/voltorb.gif';
+      img.alt = 'Voltorb decoy';
+      img.draggable = false;
+      icon.appendChild(img);
+    }
+    el.appendChild(icon);
+
+    const crate = {
+      el, kind, lane,
+      yJit: (Math.random() - 0.5) * 0.07,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.9 + Math.random() * 0.7,
+      amp: 30 + Math.random() * 10,
+      dragging: false,
+      dead: false
+    };
+    el.style.top = ((LANE_Y[lane] + crate.yJit) * 100) + '%';
+    el.style.left = (50 + crate.amp * Math.sin(crate.phase)) + '%';
+
+    el.addEventListener('pointerdown', (e) => beginDrag(e, crate));
+    el.addEventListener('pointermove', (e) => moveDrag(e, crate));
+    el.addEventListener('pointerup', (e) => endDrag(e, crate));
+    el.addEventListener('pointercancel', (e) => endDrag(e, crate));
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+
+    crates.push(crate);
+    playfield.appendChild(el);
+  }
+
+  function placeDragged(crate, clientX, clientY) {
+    const pf = playfield.getBoundingClientRect();
+    crate.el.style.left = (clientX - pf.left) + 'px';
+    crate.el.style.top  = (clientY - pf.top) + 'px';
+  }
+
+  function beginDrag(e, crate) {
+    if (!running || crate.dead) return;
+    e.preventDefault();
+    crate.dragging = true;
+    try { crate.el.setPointerCapture(e.pointerId); } catch (err) {}
+    crate.el.classList.add('dragging');
+    harbor.classList.add('holding');
+    placeDragged(crate, e.clientX, e.clientY);
+  }
+
+  function moveDrag(e, crate) {
+    if (!crate.dragging || crate.dead) return;
+    e.preventDefault();
+    placeDragged(crate, e.clientX, e.clientY);
+  }
+
+  function endDrag(e, crate) {
+    if (!crate.dragging || crate.dead) return;
+    crate.dragging = false;
+    crate.el.classList.remove('dragging');
+    harbor.classList.remove('holding');
+
+    if (!running) return;
+
+    const x = e.clientX, y = e.clientY;
+    const s = safeZone.getBoundingClientRect();
+    const o = seaZone.getBoundingClientRect();
+    const inSafe = x >= s.left && x <= s.right && y >= s.top && y <= s.bottom;
+    const inSea  = x >= o.left && x <= o.right && y >= o.top && y <= o.bottom;
+
+    if (inSafe) {
+      if (crate.kind === 'real') dropSafeReal(crate);
+      else dropWrong(crate, 'safe');
+    } else if (inSea) {
+      if (crate.kind === 'decoy') dropSeaDecoy(crate);
+      else dropWrong(crate, 'sea');
+    } else {
+      /* Not over a zone: the crate slips back into its lane. */
+      crate.phase = clock * crate.speed + crate.phase;
+      setFeedback('Drop crates in the STEEL SAFE or OVERBOARD.', '');
+    }
+  }
+
+  function removeCrate(crate) {
+    crate.dead = true;
+    crate.dragging = false;
+    crate.el.classList.remove('dragging');
+    crate.el.classList.add('gone');
+    const el = crate.el;
+    setTimeout(() => el.remove(), 320);
+    crates = crates.filter(c => c !== crate);
+  }
+
+  function dropSafeReal(crate) {
+    removeCrate(crate);
+    recovered++;
+    updateHud();
+    addFloat('+1 BALL', 'good', 88, 46);
+    deck.classList.remove('good'); void deck.offsetWidth; deck.classList.add('good');
+    setFeedback('Real Poké Ball locked in the safe! ' + recovered + ' / ' + NEED, 'good');
+    if (recovered >= NEED) winRound();
+  }
+
+  function dropSeaDecoy(crate) {
+    removeCrate(crate);
+    addFloat('DECOY OVERBOARD!', 'good', 10, 46);
+    setFeedback('Voltorb tossed overboard. Good call!', 'good');
+  }
+
+  function dropWrong(crate, where) {
+    const kind = crate.kind;
+    removeCrate(crate);
+    missorts++;
+    timeLeft = Math.max(0, timeLeft - PENALTY_MS);
+    updateHud();
+    addFloat('-5s', 'bad', where === 'safe' ? 88 : 10, 46);
+    deck.classList.remove('hit'); void deck.offsetWidth; deck.classList.add('hit');
+    if (where === 'safe') {
+      setFeedback('DECOY! A Voltorb was locked in the safe. −5 seconds!', 'warn');
+    } else {
+      setFeedback('You threw a real Poké Ball overboard! −5 seconds!', 'warn');
+    }
+    if (timeLeft <= 0) loseRound();
+  }
+
+  /* ---------- Round flow ---------- */
+  function resetRound() {
+    roundId++;
+    clearTimers();
+    running = false;
+    crates.forEach(c => c.el.remove());
+    crates = [];
+    $$('.float', deck).forEach(f => f.remove());
+    winScreen.classList.remove('show');
+    loseScreen.classList.remove('show');
+    deck.classList.remove('hit', 'good');
+    harbor.classList.remove('holding');
+
+    timeLeft = START_MS;
+    recovered = 0;
+    missorts = 0;
+    spawnTimer = 350;
+    spawnCount = 0;
+    lastLane = -1;
+    clock = 0;
+    bag = [];
+    refillBag();
+    /* The first crate is always a real Poké Ball. */
+    if (bag[0] !== 'real') {
+      const r = bag.indexOf('real');
+      bag[r] = bag[0];
+      bag[0] = 'real';
+    }
+
+    layout();
+    updateHud();
+    clearTimeout(fbTimer);
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+    running = true;
+  }
+
+  function stopRound() {
+    running = false;
+    harbor.classList.remove('holding');
+  }
+
+  function winRound() {
+    stopRound();
+    $$('.crate').forEach(c => { c.style.pointerEvents = 'none'; });
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winTime').textContent = Math.max(0, Math.ceil(timeLeft / 1000));
+      $('#winMiss').textContent = missorts;
+      winScreen.classList.add('show');
+    }, 550);
+  }
+
+  function loseRound() {
+    if (!running) return;
+    stopRound();
+    timeLeft = 0;
+    updateTimeHud();
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#loseBalls').textContent = recovered;
+      $('#loseMiss').textContent = missorts;
+      loseScreen.classList.add('show');
+    }, 350);
+  }
+
+  /* ---------- Main loop ---------- */
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    if (!running) { lastTs = ts; return; }
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+    lastTs = ts;
+    clock += dt;
+
+    timeLeft -= dt * 1000;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateTimeHud();
+      loseRound();
+      return;
+    }
+
+    spawnTimer -= dt * 1000;
+    if (spawnTimer <= 0) {
+      spawnCrate();
+      spawnTimer = SPAWN_MS;
+    }
+
+    for (const c of crates) {
+      if (c.dragging || c.dead) continue;
+      const osc = Math.sin(clock * c.speed + c.phase);
+      c.el.style.left = (50 + c.amp * osc) + '%';
+      c.el.style.top = ((LANE_Y[c.lane] + c.yJit) * 100) + '%';
+    }
+
+    updateTimeHud();
+  }
+
+  /* ---------- Wiring ---------- */
+  resetBtn.addEventListener('click', resetRound);
+  retryBtn.addEventListener('click', resetRound);
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(hud);
+
+  renderIntro();
+  layout();
+  raf = requestAnimationFrame(frame);
+  console.log('Pokémon Escape · Page 6 — Save the Cargo loaded.');
+})();
+</script>
+</body>
+</html>

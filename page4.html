@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 4 — Light the Altar</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — bioluminescent underground cavern palette
+     ============================================================ */
+  :root {
+    --obsidian-950: #030408;
+    --obsidian-900: #070912;
+    --obsidian-800: #0e1120;
+    --obsidian-700: #171b30;
+    --cyan: #5ff5e0;
+    --cyan-bright: #b9fff6;
+    --cyan-deep: #1c9ab3;
+    --cyan-dark: #0b3c52;
+    --purple: #6a4f96;
+    --purple-deep: #35264f;
+    --purple-soft: #b79bd8;
+    --pale: #e8fffb;
+    --pale-dim: rgba(232, 255, 251, .7);
+    --warm: #ffc98a;
+    --ink: #01030a;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--pale);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--obsidian-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — obsidian slab with crystal trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 60; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 10px 24px;
+    background:
+      radial-gradient(60% 140% at 18% 0%, rgba(95, 245, 224, .16) 0%, rgba(95, 245, 224, 0) 70%),
+      radial-gradient(40% 120% at 82% 100%, rgba(106, 79, 150, .3) 0%, rgba(106, 79, 150, 0) 70%),
+      linear-gradient(180deg, #12152a 0%, #0a0d1b 55%, #060811 100%);
+    border-bottom: 3px solid var(--cyan);
+    box-shadow: 0 0 0 1px rgba(95, 245, 224, .25), 0 0 22px rgba(95, 245, 224, .35), 0 4px 0 var(--ink), 0 12px 26px rgba(0, 0, 0, .6);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .ball {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: linear-gradient(180deg, #ff4b36 0 45%, #141a2a 45% 55%, #f2fffd 55% 100%);
+    border: 3px solid var(--pale);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .45), 0 0 14px rgba(95, 245, 224, .55), inset 0 -4px 6px rgba(0, 0, 0, .18);
+  }
+  .brand .ball::before {
+    content: ""; position: absolute; left: 4px; top: 4px; width: 10px; height: 6px;
+    border-radius: 50%; background: rgba(255, 255, 255, .65); transform: rotate(-25deg);
+  }
+  .brand .ball::after {
+    content: ""; position: absolute; inset: 0; margin: auto;
+    width: 11px; height: 11px; border-radius: 50%; background: #f2fffd; border: 3px solid #141a2a;
+    box-shadow: 0 0 6px var(--cyan);
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 25px; line-height: 1;
+    letter-spacing: .8px; color: var(--pale);
+    text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 0 16px rgba(95, 245, 224, .45);
+  }
+  .brand-name em { font-style: normal; color: var(--cyan); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: var(--purple-soft); line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--pale);
+    background: rgba(5, 8, 16, .55); border: 2px solid rgba(95, 245, 224, .55);
+    padding: 6px 12px; border-radius: 999px;
+    box-shadow: inset 0 0 10px rgba(95, 245, 224, .15);
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #03202a; letter-spacing: .5px;
+    background: linear-gradient(180deg, #c9fff8, #4fe0d0);
+    border: 2px solid var(--ink); border-radius: 8px; padding: 7px 10px;
+    box-shadow: 0 3px 0 var(--ink), 0 0 14px rgba(95, 245, 224, .5);
+  }
+
+  /* ============================================================
+     SCENES + CAVERN BACKDROP
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .5s ease both; }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .cavern {
+    position: relative; flex: 1 1 0%; min-height: 0; overflow: hidden;
+    background:
+      radial-gradient(80% 60% at 50% 104%, rgba(30, 130, 150, .3) 0%, rgba(30, 130, 150, 0) 62%),
+      radial-gradient(52% 44% at 10% 38%, rgba(95, 245, 224, .16) 0%, rgba(95, 245, 224, 0) 72%),
+      radial-gradient(48% 42% at 90% 30%, rgba(120, 80, 180, .26) 0%, rgba(120, 80, 180, 0) 72%),
+      radial-gradient(40% 36% at 70% 78%, rgba(95, 245, 224, .1) 0%, rgba(95, 245, 224, 0) 72%),
+      linear-gradient(180deg, #0d0b1c 0%, #070912 46%, #060a11 100%);
+    user-select: none; -webkit-user-select: none;
+  }
+  .cavern.game { --ring: clamp(138px, 24vmin, 224px); cursor: none; }
+  .cavern.game:not(.playing) { cursor: default; }
+  .cave-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* dusty purple stalactites and stalagmites */
+  .stalactites { position: absolute; left: 0; width: 100%; height: 22%; z-index: 1; pointer-events: none; }
+  .stalactites polygon { fill: #3a2a5a; }
+  .stalactites.top { top: 0; opacity: .92; }
+  .stalactites.bottom { bottom: 0; transform: scaleY(-1); opacity: .8; }
+  .stalactites polygon.layer2 { fill: #241a3d; }
+
+  /* glowing crystal clusters */
+  .cluster { position: absolute; width: calc(78px * var(--s, 1)); height: calc(122px * var(--s, 1)); z-index: 2; }
+  .crystal {
+    position: absolute; bottom: 0; width: 34%; height: 72%;
+    clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%);
+    background: linear-gradient(160deg, #e4fffc 0%, #7df5e8 28%, #1f9db6 66%, #0a4a62 100%);
+    opacity: .82; filter: drop-shadow(0 0 10px rgba(95, 245, 224, .55));
+    animation: crystalGlow 3.8s ease-in-out infinite;
+  }
+  .crystal.c1 { left: 2%; height: 62%; transform: rotate(-15deg); transform-origin: 50% 100%; animation-delay: -.6s; }
+  .crystal.c2 { left: 34%; height: 97%; transform: rotate(4deg); transform-origin: 50% 100%; }
+  .crystal.c3 { left: 64%; height: 68%; transform: rotate(19deg); transform-origin: 50% 100%; animation-delay: -1.4s; }
+  @keyframes crystalGlow {
+    0%, 100% { opacity: .74; filter: drop-shadow(0 0 8px rgba(95, 245, 224, .45)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(120, 250, 238, .85)); }
+  }
+
+  /* tunnel to Cerulean (shown after the altar flashes) */
+  .tunnel {
+    position: absolute; left: 50%; top: 12%; width: clamp(120px, 18vmin, 190px); aspect-ratio: .78;
+    transform: translateX(-50%); z-index: 3; opacity: 0; border-radius: 50% 50% 8% 8% / 62% 62% 8% 8%;
+    background: radial-gradient(ellipse at 50% 72%, #ffffff 0%, #c4fff8 24%, #52d8dc 50%, #1c8aa6 72%, #0c3550 94%);
+    box-shadow: 0 0 46px 12px rgba(120, 248, 238, .6), inset 0 0 34px rgba(255, 255, 255, .7);
+    border: 4px solid #171029; transition: opacity 1.1s ease .25s;
+  }
+  .tunnel span {
+    position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); white-space: nowrap;
+    font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #05242f;
+  }
+  .cavern.reveal .tunnel { opacity: 1; animation: tunnelPulse 2.6s ease-in-out infinite; }
+  @keyframes tunnelPulse {
+    0%, 100% { box-shadow: 0 0 42px 10px rgba(120, 248, 238, .6), inset 0 0 30px rgba(255, 255, 255, .65); }
+    50% { box-shadow: 0 0 68px 20px rgba(170, 255, 248, .9), inset 0 0 40px rgba(255, 255, 255, .9); }
+  }
+
+  /* ============================================================
+     CARDS, TAGS, BUTTONS
+     ============================================================ */
+  .cave-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(17, 22, 44, .95) 0%, rgba(7, 10, 22, .95) 100%);
+    border: 2px solid rgba(190, 255, 250, .72); border-radius: 14px;
+    box-shadow: 0 5px 0 var(--ink), 0 18px 38px rgba(0, 0, 0, .55), 0 0 26px rgba(95, 245, 224, .18), inset 0 0 0 1px rgba(183, 155, 216, .22);
+    color: var(--pale);
+  }
+  .cave-card::before {
+    content: ""; position: absolute; inset: 5px; border: 1.5px dashed rgba(183, 155, 216, .32);
+    border-radius: 8px; pointer-events: none;
+  }
+  .cave-label {
+    display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.5;
+    letter-spacing: .7px; color: var(--cyan); text-transform: uppercase;
+  }
+  .who {
+    position: absolute; top: -17px; left: 22px; z-index: 2;
+    font-family: var(--font-display); font-size: 17px; letter-spacing: 1px; line-height: 1;
+    padding: 7px 16px 8px; border-radius: 8px; border: 2px solid var(--ink);
+    color: #fff; background: #c9581f; box-shadow: 0 4px 0 var(--ink);
+  }
+  .who.pika { background: linear-gradient(180deg, #ffe97a, #f2b90d); color: #2a2200; }
+  .who.clef { background: linear-gradient(180deg, #ffd0e8, #e56aa8); color: #3b0c26; }
+  .who.zubat { background: linear-gradient(180deg, #9a82d6, #5a4296); color: #f4efff; }
+
+  .btn {
+    cursor: pointer; font-family: var(--font-display); font-size: 19px; letter-spacing: .7px;
+    border-radius: 10px; padding: 10px 22px 12px; border: 2px solid rgba(190, 255, 250, .85);
+    background: rgba(5, 9, 18, .65); color: var(--pale); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; line-height: 1.1;
+    box-shadow: 0 5px 0 var(--ink);
+    transition: transform .1s ease, box-shadow .1s ease, filter .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); filter: brightness(1.08); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--cyan-bright); outline-offset: 3px; }
+  .btn.primary {
+    background: linear-gradient(180deg, #c9fff8 0%, #58e4d6 52%, #22a4b8 100%);
+    color: #03202a; border-color: var(--ink);
+    box-shadow: 0 5px 0 var(--ink), 0 0 18px rgba(95, 245, 224, .4);
+  }
+  .btn.small { font-size: 14px; padding: 8px 13px 10px; border-radius: 9px; white-space: nowrap; flex: 0 0 auto; }
+
+  /* ============================================================
+     SCENE 1 — INTRO IN THE CAVERN
+     ============================================================ */
+  .cave-sign {
+    position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 10;
+    text-align: center; padding: 10px 36px 12px;
+    background: linear-gradient(180deg, rgba(14, 20, 40, .94), rgba(6, 9, 20, .94));
+    border: 2px solid rgba(95, 245, 224, .78); border-radius: 10px; white-space: nowrap;
+    box-shadow: 0 5px 0 var(--ink), 0 0 30px rgba(95, 245, 224, .35), inset 0 0 0 4px rgba(183, 155, 216, .12), inset 0 0 0 5px rgba(95, 245, 224, .28);
+  }
+  .cave-sign::before, .cave-sign::after {
+    content: ""; position: absolute; top: 50%; width: 13px; height: 13px;
+    background: linear-gradient(135deg, #c9fff8, #2fb8c9);
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 10px rgba(95, 245, 224, .8); border: 2px solid #0a2a36;
+  }
+  .cave-sign::before { left: -18px; }
+  .cave-sign::after { right: -18px; }
+  .sign-top {
+    display: block; font-family: var(--font-display); font-size: clamp(24px, 4.2vw, 44px); line-height: 1;
+    letter-spacing: 1.5px; color: var(--pale); text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 18px rgba(95, 245, 224, .6);
+  }
+  .sign-sub {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: clamp(7px, 1vw, 9px);
+    letter-spacing: 2px; color: var(--purple-soft); text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
+  }
+
+  .intro-ash, .intro-clef, .intro-pika, .intro-zubat {
+    position: absolute; z-index: 6; image-rendering: pixelated;
+    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .6));
+  }
+  .intro-ash { left: 18%; bottom: 32%; width: clamp(92px, 13vh, 142px); }
+  .intro-pika {
+    left: 30%; bottom: 31%; width: clamp(80px, 11vh, 122px);
+    animation: pikaBob 1.6s ease-in-out infinite;
+  }
+  .intro-clef {
+    right: 21%; bottom: 32%; width: clamp(84px, 12vh, 130px);
+    animation: clefBob 1.5s ease-in-out infinite;
+  }
+  .intro-zubat {
+    right: 8%; top: 25%; width: clamp(64px, 10vh, 100px);
+    animation: zubatFlit 2.4s ease-in-out infinite;
+  }
+  @keyframes pikaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes clefBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+  @keyframes zubatFlit {
+    0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+    50% { transform: translate(-8px, -10px) rotate(5deg); }
+  }
+
+  .intro-card {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    width: min(900px, calc(100% - 24px)); z-index: 12; padding: 24px 26px 18px;
+  }
+  .intro-card p {
+    margin: 8px 0 0; font-size: clamp(16px, 2.2vh, 20px); line-height: 1.5; font-weight: 800;
+    color: var(--pale); min-height: 3em;
+  }
+  .intro-card .btn { margin-top: 12px; }
+
+  /* ============================================================
+     SCENE 2 — LIGHT THE ALTAR (flashlight hidden-object game)
+     ============================================================ */
+  .items { position: absolute; inset: 0; z-index: 5; }
+  .item { position: absolute; transform: translate(-50%, -50%); }
+  .item .art { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+  /* ---- Moon Stones ---- */
+  .stone {
+    width: clamp(42px, 6.6vmin, 64px); aspect-ratio: 1; cursor: grab; touch-action: none;
+  }
+  .stone .stone-art {
+    filter: drop-shadow(0 0 6px rgba(95, 245, 224, .9)) drop-shadow(0 0 16px rgba(95, 245, 224, .5));
+    animation: stonePulse 2s ease-in-out infinite;
+  }
+  .stone::before {
+    content: ""; position: absolute; inset: -26%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(circle, rgba(95, 245, 224, .42) 0%, rgba(95, 245, 224, .12) 45%, rgba(95, 245, 224, 0) 70%);
+    animation: haloPulse 2s ease-in-out infinite;
+  }
+  @keyframes stonePulse {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(95, 245, 224, .85)) drop-shadow(0 0 13px rgba(95, 245, 224, .45)); }
+    50% { filter: drop-shadow(0 0 9px rgba(150, 255, 246, 1)) drop-shadow(0 0 22px rgba(95, 245, 224, .7)); }
+  }
+  @keyframes haloPulse { 0%, 100% { opacity: .7; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+  .stone.dragging { opacity: .3; }
+  .stone.placed { display: none; }
+
+  /* ---- Decoys ---- */
+  .decoy-fossil { width: clamp(44px, 6.6vmin, 64px); aspect-ratio: 1; }
+  .fossil-art { opacity: .92; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .65)); }
+  .decoy-zubat { width: clamp(48px, 7.2vmin, 70px); aspect-ratio: 1; }
+  .zubat-art { image-rendering: pixelated; animation: zubatFloat 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .65)); }
+  @keyframes zubatFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-7px) rotate(3deg); }
+  }
+  .decoy-crate { width: clamp(46px, 7vmin, 68px); aspect-ratio: 1; }
+  .crate-art {
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    border-radius: 6px; border: 3px solid #26150f;
+    background: linear-gradient(180deg, #74513f 0%, #4c3127 100%);
+    box-shadow: inset 0 0 0 2px rgba(255, 220, 180, .12), 0 4px 0 rgba(0, 0, 0, .5);
+  }
+  .crate-art::before {
+    content: ""; position: absolute; inset: 0; opacity: .75;
+    background:
+      linear-gradient(45deg, transparent 42%, #26150f 42% 58%, transparent 58%),
+      linear-gradient(-45deg, transparent 42%, #26150f 42% 58%, transparent 58%);
+  }
+  .crate-inner {
+    position: relative; font-family: var(--font-display); font-size: clamp(18px, 2.9vmin, 26px);
+    line-height: 1; color: #ffd9a8; text-shadow: 0 2px 0 #26150f;
+  }
+  .decoy.bump .art { animation: decoyBump .42s ease; }
+  @keyframes decoyBump {
+    0% { transform: rotate(0) translateY(0); }
+    25% { transform: rotate(-9deg) translateY(-5px); }
+    55% { transform: rotate(8deg) translateY(-2px); }
+    80% { transform: rotate(-4deg) translateY(0); }
+    100% { transform: rotate(0) translateY(0); }
+  }
+
+  /* ---- Flashlight beam + darkness ---- */
+  .beam {
+    position: absolute; inset: 0; z-index: 14; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(circle calc(var(--r, 120px) * 1.15) at var(--fx, 50%) var(--fy, 45%),
+      rgba(130, 248, 238, .16) 0%, rgba(130, 248, 238, .06) 45%, rgba(130, 248, 238, 0) 72%);
+  }
+  .dark {
+    position: absolute; inset: 0; z-index: 20; pointer-events: none;
+    transition: opacity .95s ease;
+    background: radial-gradient(circle var(--r, 120px) at var(--fx, 50%) var(--fy, 45%),
+      rgba(3, 4, 8, 0) 0%, rgba(3, 4, 8, 0) 52%, rgba(3, 5, 10, .62) 76%, rgba(3, 4, 8, .92) 92%, #030408 100%);
+  }
+  .cavern.reveal .dark { opacity: 0; }
+
+  /* ---- Clefairy ritual ring (sits above the dark so it always glows faintly) ---- */
+  .altar {
+    position: absolute; left: 50%; top: 64%; width: var(--ring); aspect-ratio: 1; z-index: 26;
+    transform: translate(-50%, -50%); pointer-events: none; opacity: .6;
+    transition: opacity .25s ease, filter .25s ease;
+  }
+  .altar.near { opacity: 1; filter: brightness(1.16); }
+  .altar-glow {
+    position: absolute; inset: -46%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(95, 245, 224, .28) 0%, rgba(95, 245, 224, .11) 38%, rgba(95, 245, 224, 0) 70%);
+    animation: altarBreath 2.8s ease-in-out infinite;
+  }
+  @keyframes altarBreath { 0%, 100% { transform: scale(.95); opacity: .8; } 50% { transform: scale(1.06); opacity: 1; } }
+  .altar-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 3px solid rgba(95, 245, 224, .8);
+    background: radial-gradient(circle, rgba(12, 40, 54, .6) 0%, rgba(6, 14, 24, .42) 70%, rgba(3, 6, 12, .12) 100%);
+    box-shadow: 0 0 18px rgba(95, 245, 224, .45), inset 0 0 22px rgba(95, 245, 224, .28), 0 0 0 8px rgba(95, 245, 224, .07);
+  }
+  .altar-ring::before {
+    content: ""; position: absolute; inset: 15%; border-radius: 50%;
+    border: 2px dashed rgba(183, 155, 216, .65);
+    animation: ringSpin 30s linear infinite;
+  }
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+  .altar-ring.pulse { animation: ringPulse .55s ease; }
+  @keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(95, 245, 224, .45), inset 0 0 22px rgba(95, 245, 224, .28), 0 0 0 8px rgba(95, 245, 224, .07); }
+    40% { box-shadow: 0 0 48px rgba(170, 255, 248, .95), inset 0 0 36px rgba(170, 255, 248, .65), 0 0 0 14px rgba(95, 245, 224, .16); }
+  }
+  .altar-mark {
+    position: absolute; left: 50%; top: 50%; width: 32%; height: 32%;
+    transform: translate(-50%, -50%); opacity: .72;
+    filter: drop-shadow(0 0 8px rgba(95, 245, 224, .8));
+  }
+  .socket {
+    position: absolute; width: 23%; height: 23%; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px dashed rgba(95, 245, 224, .55); background: rgba(4, 12, 20, .8);
+    box-shadow: inset 0 0 10px rgba(95, 245, 224, .18);
+  }
+  .socket .stone-art {
+    width: 100%; height: 100%; opacity: 0; transform: scale(.4);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .socket.filled {
+    border-style: solid; border-color: rgba(170, 255, 248, .95);
+    background: radial-gradient(circle, rgba(95, 245, 224, .4) 0%, rgba(6, 20, 30, .85) 75%);
+    box-shadow: 0 0 18px rgba(95, 245, 224, .75), inset 0 0 10px rgba(95, 245, 224, .45);
+  }
+  .socket.filled .stone-art {
+    opacity: 1; transform: scale(.92);
+    filter: drop-shadow(0 0 5px rgba(170, 255, 248, .95));
+    animation: none;
+  }
+  .socket.pop { animation: sockPop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes sockPop {
+    0% { transform: translate(-50%, -50%) scale(.6); }
+    60% { transform: translate(-50%, -50%) scale(1.32); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+  }
+  .altar-clefairy {
+    position: absolute; right: -38%; bottom: -12%; width: 60%; height: auto;
+    image-rendering: pixelated; transform-origin: 50% 100%;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .65)) drop-shadow(0 0 10px rgba(183, 155, 216, .4));
+    animation: clefIdle 1.7s ease-in-out infinite;
+  }
+  @keyframes clefIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .altar.hop .altar-clefairy { animation: clefHop .55s ease; }
+  @keyframes clefHop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-18px) scale(1.08) rotate(-6deg); }
+    65% { transform: translateY(0) scale(.95); }
+  }
+
+  /* ---- HUD ---- */
+  .hud {
+    position: absolute; top: 12px; left: 0; right: 0; z-index: 40;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding: 0 18px; pointer-events: none;
+  }
+  .hud-card {
+    background: linear-gradient(180deg, rgba(15, 21, 42, .93) 0%, rgba(7, 10, 21, .93) 100%);
+    border: 2px solid rgba(95, 245, 224, .5); border-radius: 12px; padding: 9px 14px 11px;
+    box-shadow: 0 4px 0 var(--ink), 0 0 18px rgba(95, 245, 224, .16), inset 0 0 0 1px rgba(183, 155, 216, .2);
+  }
+  .hud-label {
+    display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.5;
+    letter-spacing: .6px; color: var(--cyan); text-transform: uppercase; margin-bottom: 5px;
+  }
+  .hud-big { display: block; font-family: var(--font-display); font-size: 27px; line-height: 1; color: var(--pale); }
+  .hud-big b { font-weight: 400; color: var(--cyan-bright); }
+  .hud-big small { font-family: var(--font-display); font-size: 16px; color: var(--pale-dim); margin-left: 2px; }
+  .gems { display: flex; gap: 7px; margin: 2px 0 7px 2px; }
+  .gem {
+    width: 15px; height: 15px; border-radius: 3px; transform: rotate(45deg);
+    background: rgba(8, 20, 30, .85); border: 2px solid rgba(95, 245, 224, .4);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7);
+    transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .gem.on {
+    border-color: #c9fff8;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #7ff6e9 45%, #1f9fb3 100%);
+    box-shadow: 0 0 12px 2px rgba(95, 245, 224, .85);
+  }
+  .hud-right { display: flex; align-items: center; gap: 10px; }
+  .hud .btn { pointer-events: auto; }
+
+  /* ---- Feedback pill ---- */
+  .feedback {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 42;
+    max-width: min(680px, calc(100% - 20px)); text-align: center;
+    padding: 9px 18px 10px; border-radius: 999px;
+    font-weight: 800; font-size: 13.5px; line-height: 1.35;
+    background: rgba(5, 9, 19, .86); border: 1.5px solid rgba(95, 245, 224, .42);
+    color: var(--pale); box-shadow: 0 3px 0 rgba(0, 0, 0, .5), 0 0 16px rgba(95, 245, 224, .14);
+    pointer-events: none;
+  }
+  .feedback.good { border-color: rgba(170, 255, 248, .9); color: var(--cyan-bright); box-shadow: 0 3px 0 rgba(0, 0, 0, .5), 0 0 18px rgba(95, 245, 224, .4); }
+  .feedback.warn { border-color: rgba(183, 155, 216, .8); color: #e2d0ff; }
+  .feedback.pop { animation: fbPop .28s ease; }
+  @keyframes fbPop { 0% { transform: translateX(-50%) scale(.92); opacity: .5; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
+
+  /* ---- Win flash ---- */
+  .burst {
+    position: absolute; inset: 0; z-index: 46; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 64%, #ffffff 0%, #dcfffb 24%, rgba(130, 250, 240, .78) 48%, rgba(130, 250, 240, 0) 80%);
+  }
+  .cavern.flash .burst { animation: burstFlash 1.3s ease-out forwards; }
+  @keyframes burstFlash {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    55% { opacity: .55; }
+    100% { opacity: 0; }
+  }
+
+  /* ---- End screen ---- */
+  .screen {
+    position: absolute; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+    padding: 18px; background: radial-gradient(circle at 50% 42%, rgba(12, 24, 42, .5), rgba(2, 4, 9, .88));
+    backdrop-filter: blur(3px);
+  }
+  .screen.show { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .end-card {
+    width: 100%; max-width: 500px; text-align: center; padding: 22px 24px 24px;
+    animation: popIn .34s cubic-bezier(.3, 1.5, .5, 1) both;
+  }
+  @keyframes popIn { from { transform: scale(.78); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .altar-icon { position: relative; width: 128px; height: 128px; margin: 8px auto 4px; }
+  .altar-icon-glow {
+    position: absolute; inset: -22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(95, 245, 224, .45) 0%, rgba(95, 245, 224, 0) 68%);
+    animation: crystalGlow 2.6s ease-in-out infinite;
+  }
+  .altar-icon svg {
+    position: relative; z-index: 2; width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 5px 0 rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(95, 245, 224, .6));
+    animation: iconFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes iconFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .end-card h3 {
+    margin: 6px 0 6px; font-family: var(--font-display); font-size: clamp(28px, 5vw, 38px);
+    letter-spacing: 1.2px; line-height: 1.02; color: var(--cyan-bright);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .5), 0 0 20px rgba(95, 245, 224, .55);
+  }
+  .end-card p {
+    margin: 0 auto 14px; max-width: 390px; font-size: 15.5px; line-height: 1.45;
+    font-weight: 800; color: rgba(232, 255, 251, .86);
+  }
+  .end-stats { display: flex; justify-content: center; gap: 9px; margin: 0 0 18px; }
+  .end-stats > div {
+    flex: 1 1 0; max-width: 170px; padding: 8px 8px 9px; border-radius: 8px;
+    background: rgba(4, 8, 16, .5); border: 1.5px dashed rgba(183, 155, 216, .4);
+  }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.1; color: var(--cyan-bright); }
+  .end-stats span { display: block; margin-top: 3px; font-family: var(--font-pixel); font-size: 6px; letter-spacing: .4px; color: var(--pale-dim); }
+  .end-card .btn { font-size: 21px; padding: 12px 26px 14px; }
+
+  /* ---- Dragged stone ghost ---- */
+  .ghost {
+    position: fixed; left: 0; top: 0; width: clamp(46px, 7vmin, 68px); aspect-ratio: 1; z-index: 90;
+    pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(1.06);
+    transition: opacity .12s ease;
+    filter: drop-shadow(0 0 14px rgba(140, 255, 246, .95));
+  }
+  .ghost.show { opacity: 1; }
+  .ghost svg { width: 100%; height: 100%; display: block; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 640px) {
+    .topbar { padding: 9px 14px; gap: 8px; }
+    .brand .ball { width: 30px; height: 30px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 20px; }
+    .brand small { font-size: 6px; }
+    .region-chip { display: none; }
+
+    .cave-sign { top: 10px; padding: 8px 18px 9px; }
+    .cave-sign::before { left: -12px; width: 10px; height: 10px; }
+    .cave-sign::after { right: -12px; width: 10px; height: 10px; }
+    .intro-ash { left: 4%; bottom: 39%; width: 74px; }
+    .intro-pika { left: 21%; bottom: 38%; width: 64px; }
+    .intro-clef { right: 20%; bottom: 39%; width: 68px; }
+    .intro-zubat { right: 4%; top: 21%; width: 56px; }
+    .intro-card { bottom: 12px; padding: 20px 16px 14px; border-radius: 12px; }
+    .intro-card p { font-size: 16px; min-height: 5em; }
+    .who { left: 14px; font-size: 15px; padding: 6px 12px 7px; }
+
+    .hud { top: 8px; padding: 0 8px; gap: 6px; }
+    .hud-card { padding: 6px 9px 8px; border-radius: 10px; }
+    .hud-label { font-size: 6px; margin-bottom: 4px; }
+    .hud-big { font-size: 20px; }
+    .hud-big small { font-size: 13px; }
+    .gems { gap: 5px; margin: 1px 0 5px 1px; }
+    .gem { width: 11px; height: 11px; }
+    .hud-right { gap: 6px; }
+    .decoy-card { display: none; }
+    .btn.small { font-size: 12px; padding: 6px 9px 8px; }
+    .feedback { bottom: 10px; font-size: 12px; padding: 7px 13px 8px; }
+    .end-card { padding: 20px 16px 18px; }
+    .altar-icon { width: 104px; height: 104px; }
+    .end-card p { font-size: 14.5px; }
+    .end-stats span { font-size: 5.5px; }
+  }
+
+  /* short landscape screens (phones on their side) */
+  @media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+    .topbar { padding: 5px 16px; gap: 8px; }
+    .brand .ball { width: 28px; height: 28px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 19px; }
+    .brand small { font-size: 5.5px; margin-top: 3px; }
+    .region-chip { font-size: 10px; padding: 4px 9px; }
+    .page-chip { font-size: 8px; padding: 5px 7px; }
+
+    .cave-sign { top: 8px; padding: 6px 22px 8px; }
+    .sign-top { font-size: 26px; }
+    .sign-sub { font-size: 7px; margin-top: 3px; }
+    .intro-ash, .intro-clef { width: 72px; bottom: 37%; }
+    .intro-ash { left: 17%; }
+    .intro-clef { right: 12%; }
+    .intro-pika { width: 62px; bottom: 36%; left: 28%; }
+    .intro-zubat { width: 56px; top: 18%; right: 6%; }
+    .intro-card { bottom: 8px; width: min(700px, calc(100% - 20px)); padding: 16px 18px 10px; }
+    .intro-card p { font-size: 13.5px; min-height: 2.8em; margin-top: 4px; line-height: 1.4; }
+    .intro-card .btn { margin-top: 6px; font-size: 15px; padding: 6px 16px 8px; }
+    .who { top: -13px; left: 16px; font-size: 13px; padding: 5px 10px 6px; }
+
+    .cavern.game { --ring: clamp(100px, 30vh, 140px); }
+    .altar { top: 63%; }
+    .hud { top: 6px; padding: 0 12px; }
+    .hud-card { padding: 5px 10px 6px; }
+    .hud-label { font-size: 5.5px; margin-bottom: 3px; }
+    .hud-big { font-size: 18px; }
+    .gems { gap: 4px; margin: 0 0 4px 1px; }
+    .gem { width: 10px; height: 10px; }
+    .decoy-card { display: none; }
+    .feedback { bottom: 6px; font-size: 11px; padding: 5px 13px 6px; }
+    .altar-clefairy { width: 56%; right: -34%; bottom: -8%; }
+    .end-card { padding: 16px 20px 16px; max-width: 440px; }
+    .altar-icon { width: 76px; height: 76px; margin: 4px auto 2px; }
+    .end-card h3 { font-size: 26px; }
+    .end-card p { font-size: 13px; margin-bottom: 10px; }
+    .end-stats { margin-bottom: 12px; }
+    .end-stats > div { padding: 5px 6px 6px; }
+    .end-stats b { font-size: 20px; }
+    .end-card .btn { font-size: 17px; padding: 8px 20px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene.active, .screen.show, .end-card { animation: none; }
+    .crystal, .stone .stone-art, .stone::before, .zubat-art, .altar-glow, .altar-ring::before,
+    .altar-clefairy, .intro-pika, .intro-clef, .intro-zubat, .tunnel, .altar-icon-glow, .altar-icon svg { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG art (moon stone, crescent mark, fossil) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="stoneGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fffe"/>
+      <stop offset=".45" stop-color="#8df7ea"/>
+      <stop offset="1" stop-color="#1f93ad"/>
+    </linearGradient>
+    <symbol id="moonStone" viewBox="0 0 64 64">
+      <polygon points="32,5 50,15 59,34 50,55 30,60 11,50 5,30 15,13" fill="url(#stoneGrad)" stroke="#0b3c4d" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="32,5 50,15 37,31 15,13" fill="rgba(255,255,255,.4)"/>
+      <polygon points="59,34 50,55 37,31" fill="rgba(8,60,80,.28)"/>
+      <polygon points="5,30 15,13 28,30 11,50" fill="rgba(255,255,255,.16)"/>
+      <path d="M40 20 a12 12 0 1 0 7 20 a10 10 0 1 1 -7 -20 z" fill="#f6fffe" stroke="#0b3c4d" stroke-width="1.5"/>
+      <circle cx="19" cy="43" r="2" fill="#f6fffe" opacity=".85"/>
+      <circle cx="24" cy="49" r="1.3" fill="#f6fffe" opacity=".7"/>
+    </symbol>
+    <symbol id="moonMark" viewBox="0 0 64 64">
+      <path d="M38 8 A25 25 0 1 0 56 46 A20 20 0 1 1 38 8 Z" fill="#d6fffa"/>
+      <circle cx="46" cy="18" r="3" fill="#d6fffa"/>
+      <circle cx="54" cy="28" r="1.8" fill="#d6fffa" opacity=".8"/>
+    </symbol>
+    <symbol id="fossilArt" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26" fill="#3b3247" stroke="#978aae" stroke-width="3"/>
+      <path d="M32 32 C32 28 37 28 38 32 C40 39 30 43 26 35 C21 24 35 17 44 26 C54 37 42 55 26 51 C10 47 8 24 24 14" fill="none" stroke="#d9d2ea" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 6 v8 M50 14 l-6 6 M58 32 h-8 M50 50 l-6 -6 M14 50 l6 -6 M6 32 h8 M14 14 l6 6" stroke="#978aae" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ball" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name">POKéMON <em>ESCAPE</em></span>
+      <small>PAGE 04 · LIGHT THE ALTAR</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · MT. MOON</span>
+    <span class="page-chip">04 / 15</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO IN THE CAVERN ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="cavern intro">
+      <div class="cave-bg" aria-hidden="true">
+        <svg class="stalactites top" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <polygon points="0,0 1200,0 1200,34 1160,40 1120,132 1076,38 1020,30 980,104 944,32 880,30 840,150 796,36 730,30 690,118 652,34 590,26 548,142 510,30 440,28 396,110 360,34 290,26 250,134 210,32 140,28 104,108 64,34 0,28"/>
+          <polygon class="layer2" points="0,0 1200,0 1200,18 1140,22 1100,72 1060,20 990,16 950,56 910,22 820,18 780,84 740,22 660,16 620,54 580,20 480,16 430,76 390,22 300,18 260,70 220,24 130,18 90,58 50,22 0,18" opacity=".7"/>
+        </svg>
+        <svg class="stalactites bottom" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <polygon points="0,0 1200,0 1200,34 1150,40 1110,124 1070,36 1000,30 960,96 920,32 850,28 800,140 760,36 690,30 650,112 610,34 540,26 490,132 450,30 380,28 340,104 300,34 230,26 190,126 150,32 80,28 40,100 0,30"/>
+        </svg>
+        <div class="cluster" style="left:4%; top:32%; --s:.85">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="right:5%; top:16%; --s:.8">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="left:67%; top:58%; --s:.6">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="left:9%; bottom:26%; --s:.55">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+      </div>
+
+      <div class="cave-sign">
+        <span class="sign-top">MT. MOON CAVERN</span>
+        <span class="sign-sub">LIGHT THE ALTAR</span>
+      </div>
+
+      <img src="assets/ash.png" alt="Ash" class="intro-ash" draggable="false">
+      <img src="assets/pikachu.gif" alt="Pikachu" class="intro-pika" draggable="false">
+      <img src="assets/clefairy.gif" alt="Clefairy" class="intro-clef" draggable="false">
+      <img src="assets/zubat.gif" alt="Zubat" class="intro-zubat" draggable="false">
+
+      <div class="cave-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn primary" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: LIGHT THE ALTAR ============ -->
+  <section id="scene-game" class="scene">
+    <div id="cavern" class="cavern game">
+      <div class="cave-bg" aria-hidden="true">
+        <svg class="stalactites top" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <polygon points="0,0 1200,0 1200,34 1160,40 1120,132 1076,38 1020,30 980,104 944,32 880,30 840,150 796,36 730,30 690,118 652,34 590,26 548,142 510,30 440,28 396,110 360,34 290,26 250,134 210,32 140,28 104,108 64,34 0,28"/>
+          <polygon class="layer2" points="0,0 1200,0 1200,18 1140,22 1100,72 1060,20 990,16 950,56 910,22 820,18 780,84 740,22 660,16 620,54 580,20 480,16 430,76 390,22 300,18 260,70 220,24 130,18 90,58 50,22 0,18" opacity=".7"/>
+        </svg>
+        <svg class="stalactites bottom" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <polygon points="0,0 1200,0 1200,34 1150,40 1110,124 1070,36 1000,30 960,96 920,32 850,28 800,140 760,36 690,30 650,112 610,34 540,26 490,132 450,30 380,28 340,104 300,34 230,26 190,126 150,32 80,28 40,100 0,30"/>
+        </svg>
+        <div class="tunnel"><span>TO CERULEAN →</span></div>
+        <div class="cluster" style="left:4%; top:30%; --s:.85">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="right:6%; top:14%; --s:.8">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="left:71%; top:56%; --s:.5">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="left:18%; top:58%; --s:.55">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+        <div class="cluster" style="right:8%; top:58%; --s:.95">
+          <i class="crystal c1"></i><i class="crystal c2"></i><i class="crystal c3"></i>
+        </div>
+      </div>
+
+      <div id="items" class="items"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="dark" aria-hidden="true"></div>
+
+      <!-- Clefairy ritual ring -->
+      <div id="altar" class="altar">
+        <div class="altar-glow" aria-hidden="true"></div>
+        <div id="altarRing" class="altar-ring">
+          <svg class="altar-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#moonMark"/></svg>
+        </div>
+        <img src="assets/clefairy.gif" alt="" class="altar-clefairy" draggable="false" aria-hidden="true">
+      </div>
+
+      <!-- HUD -->
+      <div class="hud">
+        <div class="hud-card stones-card">
+          <span class="hud-label">MOON STONES</span>
+          <div class="gems" id="gemRow" aria-hidden="true">
+            <i class="gem"></i><i class="gem"></i><i class="gem"></i><i class="gem"></i><i class="gem"></i>
+          </div>
+          <span class="hud-big"><b id="stoneCount">0</b><small>/ 5</small></span>
+        </div>
+        <div class="hud-right">
+          <div class="hud-card decoy-card">
+            <span class="hud-label">DECOYS TAPPED</span>
+            <span class="hud-big"><b id="decoyCount">0</b></span>
+          </div>
+          <button id="resetBtn" class="btn small" type="button">↻ Reset Hunt</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="burst" aria-hidden="true"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="cave-card end-card">
+          <span class="cave-label">RITUAL COMPLETE</span>
+          <div class="altar-icon" aria-hidden="true">
+            <div class="altar-icon-glow"></div>
+            <svg viewBox="0 0 120 120">
+              <use href="#moonMark" x="30" y="44" width="60" height="60"/>
+              <use href="#moonStone" x="8" y="34" width="24" height="24"/>
+              <use href="#moonStone" x="24" y="14" width="24" height="24"/>
+              <use href="#moonStone" x="48" y="4" width="24" height="24"/>
+              <use href="#moonStone" x="72" y="14" width="24" height="24"/>
+              <use href="#moonStone" x="88" y="34" width="24" height="24"/>
+            </svg>
+          </div>
+          <h3>THE ALTAR AWAKENS!</h3>
+          <p>Five Moon Stones shine on the Clefairy ring. The cavern flashes bright and the tunnel to Cerulean opens!</p>
+          <div class="end-stats">
+            <div><b>5 / 5</b><span>MOON STONES</span></div>
+            <div><b id="winDecoys">0</b><span>DECOYS TAPPED</span></div>
+          </div>
+          <a class="btn primary" id="nextLink" href="page5.html">Next Page ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="ghost" class="ghost" aria-hidden="true">
+  <svg viewBox="0 0 64 64"><use href="#moonStone"/></svg>
+</div>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 4 — Light the Altar
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'Mt. Moon... The tunnel to Cerulean is hidden somewhere in these caves.' },
+    { who: 'clef',  name: 'CLEFAIRY', text: 'Clefairy! Clef! Our five Moon Stones are lost in the dark.' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika... pii...' },
+    { who: 'ash',   name: 'ASH',     text: 'It is okay, Pikachu. This flashlight is our only light. I will sweep the cavern and find all five Moon Stones.' },
+    { who: 'clef',  name: 'CLEFAIRY', text: 'Clef! Beware of old fossils, sleeping Zubats and Team Rocket crates. Drag every stone you find onto our ritual ring.' },
+    { who: 'ash',   name: 'ASH',     text: 'Five Moon Stones on the ring... then we light the altar and open the tunnel to Cerulean!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Take the Flashlight ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetHunt();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const cavern      = $('#cavern');
+  const itemsLayer  = $('#items');
+  const altar       = $('#altar');
+  const altarRing   = $('#altarRing');
+  const ghost       = $('#ghost');
+  const feedbackEl  = $('#feedback');
+  const stoneCount  = $('#stoneCount');
+  const decoyCount  = $('#decoyCount');
+  const winScreen   = $('#winScreen');
+  const winDecoys   = $('#winDecoys');
+  const resetBtn    = $('#resetBtn');
+  const gems        = $$('#gemRow .gem');
+
+  const TOUCH = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  const DEFAULT_HINT = TOUCH
+    ? 'Drag your finger to sweep the light. Find 5 Moon Stones and drag each one onto the Clefairy ring.'
+    : 'Move the mouse to sweep the light. Find 5 Moon Stones and drag each one onto the Clefairy ring.';
+
+  /* ---------- Object layout (percent of cavern) ---------- */
+  const STONE_SPOTS = [
+    { x: 12, y: 22 }, { x: 76, y: 18 }, { x: 90, y: 48 }, { x: 9, y: 52 }, { x: 64, y: 40 }
+  ];
+  const DECOYS = [
+    { type: 'fossil', x: 28, y: 16, rot: -14,  label: 'An old ammonite fossil. It does not glow.' },
+    { type: 'fossil', x: 46, y: 36, rot: 20,   label: 'A fossil shell. Nothing but stone.' },
+    { type: 'fossil', x: 84, y: 72, rot: 28,   label: 'More old bones. Keep sweeping.' },
+    { type: 'fossil', x: 24, y: 90, rot: -6,   label: 'A cracked fossil. No Moon Stone here.' },
+    { type: 'zubat',  x: 42, y: 11, delay: -0.4, label: 'A sleeping Zubat. It does not want company.' },
+    { type: 'zubat',  x: 58, y: 26, delay: -1.1, label: 'Zubat! It hides its face from the light.' },
+    { type: 'zubat',  x: 90, y: 84, delay: -1.8, label: 'Another Zubat. Still not a Moon Stone.' },
+    { type: 'zubat',  x: 13, y: 78, delay: -2.4, label: 'A Zubat hangs upside down. Leave it be.' },
+    { type: 'crate',  x: 4,  y: 88, label: 'An empty Team Rocket crate. Nothing inside.' },
+    { type: 'crate',  x: 76, y: 92, label: 'Team Rocket junk. No Moon Stone in here.' },
+    { type: 'crate',  x: 92, y: 28, label: 'A Rocket crate, cracked open and empty.' }
+  ];
+  const SOCKET_ANGLES = [-90, -18, 54, 126, 198];
+
+  const stones = [];
+  const sockets = [];
+
+  function buildItems() {
+    DECOYS.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'item decoy decoy-' + d.type;
+      el.dataset.label = d.label;
+      el.style.left = d.x + '%';
+      el.style.top = d.y + '%';
+      el.setAttribute('aria-hidden', 'true');
+      if (d.type === 'fossil') {
+        el.innerHTML = '<svg class="art fossil-art" style="transform:rotate(' + d.rot + 'deg)" viewBox="0 0 64 64"><use href="#fossilArt"/></svg>';
+      } else if (d.type === 'zubat') {
+        el.innerHTML = '<img class="art zubat-art" src="assets/zubat.gif" alt="" draggable="false" style="animation-delay:' + d.delay + 's">';
+      } else {
+        el.innerHTML = '<span class="art crate-art"><i class="crate-inner">R</i></span>';
+      }
+      itemsLayer.appendChild(el);
+    });
+
+    STONE_SPOTS.forEach((spot, i) => {
+      const el = document.createElement('div');
+      el.className = 'item stone';
+      el.dataset.index = i;
+      el.style.left = spot.x + '%';
+      el.style.top = spot.y + '%';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<svg class="art stone-art" viewBox="0 0 64 64"><use href="#moonStone"/></svg>';
+      itemsLayer.appendChild(el);
+      stones.push(el);
+    });
+  }
+
+  function buildAltar() {
+    SOCKET_ANGLES.forEach((deg, i) => {
+      const a = deg * Math.PI / 180;
+      const sock = document.createElement('span');
+      sock.className = 'socket';
+      sock.style.left = (50 + 35 * Math.cos(a)) + '%';
+      sock.style.top = (50 + 35 * Math.sin(a)) + '%';
+      sock.innerHTML = '<svg class="stone-art" viewBox="0 0 64 64" aria-hidden="true"><use href="#moonStone"/></svg>';
+      altarRing.appendChild(sock);
+      sockets.push(sock);
+    });
+  }
+
+  /* ---------- State ---------- */
+  let phase = 'idle';
+  let placed = 0;
+  let decoyTaps = 0;
+  let drag = null;
+  let timers = [];
+  let lightMoved = false;
+
+  function feedback(text, tone) {
+    feedbackEl.textContent = text;
+    feedbackEl.className = 'feedback ' + (tone || 'info');
+    void feedbackEl.offsetWidth;
+    feedbackEl.classList.add('pop');
+  }
+
+  function updateHud() {
+    stoneCount.textContent = placed;
+    decoyCount.textContent = decoyTaps;
+    gems.forEach((g, i) => g.classList.toggle('on', i < placed));
+  }
+
+  /* ---------- Flashlight ---------- */
+  function setLight(clientX, clientY) {
+    const r = cavern.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    const x = Math.max(0, Math.min(r.width, clientX - r.left));
+    const y = Math.max(0, Math.min(r.height, clientY - r.top));
+    cavern.style.setProperty('--fx', x + 'px');
+    cavern.style.setProperty('--fy', y + 'px');
+    lightMoved = true;
+
+    const rb = altarRing.getBoundingClientRect();
+    const rcx = rb.left - r.left + rb.width / 2;
+    const rcy = rb.top - r.top + rb.height / 2;
+    const rad = parseFloat(getComputedStyle(cavern).getPropertyValue('--r')) || 110;
+    const near = Math.hypot(x - rcx, y - rcy) < rad + rb.width * 0.55;
+    altar.classList.toggle('near', near);
+  }
+
+  function sizeLight() {
+    const r = cavern.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    const rad = Math.max(84, Math.min(148, Math.min(r.width, r.height) * 0.17));
+    cavern.style.setProperty('--r', rad + 'px');
+    if (!lightMoved) {
+      cavern.style.setProperty('--fx', (r.width * 0.5) + 'px');
+      cavern.style.setProperty('--fy', (r.height * 0.43) + 'px');
+    }
+  }
+
+  /* ---------- Dragging a Moon Stone ---------- */
+  function startDrag(stone, e) {
+    e.preventDefault();
+    drag = { stone, id: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
+    stone.classList.add('dragging');
+    ghost.style.left = e.clientX + 'px';
+    ghost.style.top = e.clientY + 'px';
+    ghost.classList.add('show');
+    cavern.classList.add('dragging');
+  }
+
+  function clearDrag() {
+    if (drag && drag.stone) drag.stone.classList.remove('dragging');
+    drag = null;
+    ghost.classList.remove('show');
+    cavern.classList.remove('dragging');
+  }
+
+  function endDrag(clientX, clientY) {
+    if (!drag) return;
+    const d = drag;
+    clearDrag();
+    if (phase !== 'play') return;
+    if (!d.moved) {
+      feedback('Found a Moon Stone! Drag it onto the Clefairy ring.', 'good');
+      return;
+    }
+    const rb = altarRing.getBoundingClientRect();
+    const dx = clientX - (rb.left + rb.width / 2);
+    const dy = clientY - (rb.top + rb.height / 2);
+    if (Math.hypot(dx, dy) <= rb.width * 0.5 * 1.25) {
+      placeStone(d.stone);
+    } else {
+      feedback('Drop the stone on the glowing Clefairy ring.', 'warn');
+    }
+  }
+
+  function placeStone(stone) {
+    if (phase !== 'play' || stone.classList.contains('placed')) return;
+    if (placed >= sockets.length) return;
+    stone.classList.add('placed');
+    const sock = sockets[placed];
+    sock.classList.add('filled', 'pop');
+    placed++;
+    updateHud();
+
+    altar.classList.remove('hop');
+    void altar.offsetWidth;
+    altar.classList.add('hop');
+    altarRing.classList.remove('pulse');
+    void altarRing.offsetWidth;
+    altarRing.classList.add('pulse');
+
+    if (placed >= 5) {
+      feedback('All five Moon Stones are on the ring!', 'good');
+      winHunt();
+    } else {
+      feedback('Moon Stone ' + placed + ' of 5 shines on the ring. ' + (5 - placed) + ' to find.', 'good');
+    }
+  }
+
+  function tapDecoy(el) {
+    decoyTaps++;
+    updateHud();
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+    feedback(el.dataset.label, 'warn');
+  }
+
+  /* ---------- Pointer events ---------- */
+  cavern.addEventListener('pointerdown', e => {
+    if (phase !== 'play') return;
+    if (e.target.closest('.hud')) return;
+    setLight(e.clientX, e.clientY);
+    const stone = e.target.closest('.stone:not(.placed)');
+    if (stone) { startDrag(stone, e); return; }
+    const decoy = e.target.closest('.decoy');
+    if (decoy) tapDecoy(decoy);
+  });
+
+  cavern.addEventListener('pointermove', e => {
+    if (phase !== 'play' || drag) return;
+    setLight(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 6) drag.moved = true;
+    ghost.style.left = e.clientX + 'px';
+    ghost.style.top = e.clientY + 'px';
+    setLight(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointerup', e => {
+    if (drag && e.pointerId === drag.id) endDrag(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointercancel', () => { clearDrag(); });
+
+  window.addEventListener('resize', () => { sizeLight(); });
+
+  resetBtn.addEventListener('click', () => { resetHunt(); });
+
+  /* ---------- Win ---------- */
+  function winHunt() {
+    if (phase !== 'play') return;
+    phase = 'win';
+    clearDrag();
+    cavern.classList.remove('playing');
+    altar.classList.remove('near');
+    cavern.classList.add('flash');
+    winDecoys.textContent = decoyTaps;
+
+    timers.push(setTimeout(() => { cavern.classList.add('reveal'); }, 380));
+    timers.push(setTimeout(() => {
+      if (phase === 'win') winScreen.classList.add('show');
+    }, 1900));
+  }
+
+  /* ---------- Reset / start ---------- */
+  function resetHunt() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    clearDrag();
+    phase = 'play';
+    placed = 0;
+    decoyTaps = 0;
+
+    cavern.classList.remove('flash', 'reveal');
+    cavern.classList.add('playing');
+    winScreen.classList.remove('show');
+    altar.classList.remove('hop', 'near');
+    altarRing.classList.remove('pulse');
+
+    stones.forEach(s => s.classList.remove('placed', 'dragging'));
+    sockets.forEach(s => s.classList.remove('filled', 'pop'));
+    $$('.decoy', itemsLayer).forEach(d => d.classList.remove('bump'));
+
+    updateHud();
+    lightMoved = false;
+    sizeLight();
+    feedback(DEFAULT_HINT, 'info');
+  }
+
+  buildItems();
+  buildAltar();
+  updateHud();
+  renderIntro();
+  console.log(
+    '%c💎 POKéMON ESCAPE %c Page 4 loaded ',
+    'background:#5ff5e0;color:#03202a;font-weight:900;padding:3px 6px;border-radius:4px 0 0 4px;',
+    'background:#1b1436;color:#e8fffb;padding:3px 6px;border-radius:0 4px 4px 0;'
+  );
+})();
+</script>
+</body>
+</html>

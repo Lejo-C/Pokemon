@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 15 — Stabilize Mewtwo</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — minimalist bio-lab terminal palette
+     ============================================================ */
+  :root {
+    --void: #05040a;
+    --void-2: #0b0916;
+    --panel: #0e0b1c;
+    --line: rgba(180, 140, 255, .32);
+    --line-soft: rgba(180, 140, 255, .14);
+    --violet: #b46bff;
+    --violet-soft: #d9b8ff;
+    --cyan: #5ff2ff;
+    --magenta: #ff5fd2;
+    --ice: #ece9ff;
+    --ok: #7dffd2;
+    --bad: #ff4d6d;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-mono: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ice);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--void);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — void black with wireframe violet trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 70; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background: linear-gradient(180deg, #0d0a1a 0%, #05040a 100%);
+    border-bottom: 1px solid var(--violet);
+    box-shadow: 0 0 22px rgba(180, 107, 255, .28);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--violet) 0 2px, transparent 2px 26px);
+    opacity: .55;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .lab-mark {
+    width: 34px; height: 34px; flex: 0 0 auto; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--violet); background: radial-gradient(circle at 50% 50%, rgba(180, 107, 255, .28), rgba(180, 107, 255, .04) 70%);
+    box-shadow: 0 0 14px rgba(180, 107, 255, .45), inset 0 0 10px rgba(180, 107, 255, .25);
+  }
+  .brand .lab-mark svg { width: 22px; height: 22px; display: block; }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: var(--ice); text-shadow: 0 0 16px rgba(180, 107, 255, .55);
+  }
+  .brand-name em { font-style: normal; color: var(--violet); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-mono); font-size: 7px;
+    letter-spacing: .6px; color: var(--violet-soft); line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-family: var(--font-mono); font-size: 8px; letter-spacing: .5px; color: var(--violet-soft);
+    background: rgba(180, 107, 255, .08); border: 1px solid var(--line); padding: 6px 10px; border-radius: 4px;
+  }
+  .page-chip {
+    font-family: var(--font-mono); font-size: 9px; color: #0b0916; letter-spacing: .5px;
+    background: linear-gradient(180deg, #d9b8ff, #b46bff); border: 1px solid #6d3bb0; border-radius: 4px; padding: 7px 10px;
+    box-shadow: 0 0 14px rgba(180, 107, 255, .55);
+  }
+
+  /* ============================================================
+     SCENES + BUTTONS
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .4s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: .5px; line-height: 1.4;
+    color: var(--ice); background: rgba(180, 107, 255, .1);
+    border: 1.5px solid var(--violet); border-radius: 6px; padding: 10px 16px; cursor: pointer;
+    box-shadow: 0 0 14px rgba(180, 107, 255, .22), inset 0 0 12px rgba(180, 107, 255, .1);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+    text-decoration: none; user-select: none; text-transform: uppercase;
+  }
+  .btn:hover { background: rgba(180, 107, 255, .22); box-shadow: 0 0 22px rgba(180, 107, 255, .45); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .btn.primary { color: #0b0916; background: linear-gradient(180deg, #d9b8ff, #b46bff); border-color: #e6d2ff; box-shadow: 0 0 22px rgba(180, 107, 255, .6); }
+  .btn.primary:hover { background: linear-gradient(180deg, #e9dcff, #c88bff); }
+  .btn.small { font-size: 8px; padding: 8px 12px; }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-lab {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px;
+    background:
+      radial-gradient(60% 50% at 50% 34%, rgba(180, 107, 255, .16) 0%, rgba(180, 107, 255, 0) 70%),
+      linear-gradient(rgba(180, 107, 255, .07) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(180, 107, 255, .07) 1px, transparent 1px) 0 0 / 44px 44px,
+      var(--void);
+  }
+  .intro-lab::before {
+    content: ""; position: absolute; inset: 14px; border: 1px solid var(--line-soft); pointer-events: none;
+    clip-path: polygon(0 0, 26px 0, 26px 1px, 1px 1px, 1px 26px, 0 26px, 0 0, 100% 0, 100% 26px, calc(100% - 1px) 26px, calc(100% - 1px) 1px, calc(100% - 26px) 1px, calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 26px) 100%, calc(100% - 26px) calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) calc(100% - 26px), 100% calc(100% - 26px), 100% 100%, 0 100%, 0 calc(100% - 26px), 1px calc(100% - 26px), 1px calc(100% - 1px), 26px calc(100% - 1px), 26px 100%, 0 100%);
+  }
+  .intro-stage {
+    position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 4vw, 46px);
+    width: min(900px, 94%); flex: 1 1 auto; min-height: 0; max-height: 46%;
+  }
+  .intro-helix { height: 100%; max-height: 300px; aspect-ratio: 200 / 420; opacity: .85; }
+  .intro-helix svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .intro-mewtwo-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+  .intro-mewtwo-wrap::before {
+    content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%;
+    border: 1px dashed rgba(180, 107, 255, .55); animation: spinSlow 14s linear infinite;
+  }
+  .intro-mewtwo-wrap::after {
+    content: ""; position: absolute; width: 112%; aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid rgba(95, 242, 255, .35); animation: spinSlow 9s linear infinite reverse;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .intro-mewtwo { position: relative; z-index: 2; width: clamp(84px, 15vmin, 150px); height: auto; display: block; filter: drop-shadow(0 0 18px rgba(180, 107, 255, .85)); animation: floaty 3.2s ease-in-out infinite alternate; }
+  @keyframes floaty { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+
+  .terminal {
+    position: relative; z-index: 3; width: min(820px, 94%); margin-bottom: 14px; padding: 0 0 14px;
+    background: rgba(11, 9, 22, .94); border: 1px solid var(--violet); border-radius: 8px;
+    box-shadow: 0 0 26px rgba(180, 107, 255, .28), inset 0 0 26px rgba(0, 0, 0, .6);
+    min-height: 150px; display: flex; flex-direction: column;
+  }
+  .term-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 12px; border-bottom: 1px solid var(--line-soft);
+    font-family: var(--font-mono); font-size: 7px; letter-spacing: .5px; color: var(--violet-soft);
+  }
+  .term-head .dots3 { display: flex; gap: 5px; }
+  .term-head .dots3 i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--violet); background: rgba(180, 107, 255, .25); }
+  .term-body { padding: 12px 16px 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; }
+  .who {
+    align-self: flex-start; font-family: var(--font-mono); font-size: 8px; letter-spacing: .5px;
+    padding: 5px 8px; border-radius: 3px; color: var(--violet-soft); border: 1px solid var(--line); background: rgba(180, 107, 255, .08);
+  }
+  .who.mewtwo { color: var(--magenta); border-color: rgba(255, 95, 210, .5); background: rgba(255, 95, 210, .08); }
+  .who.ash { color: var(--cyan); border-color: rgba(95, 242, 255, .5); background: rgba(95, 242, 255, .08); }
+  .term-body p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 700; line-height: 1.45; color: var(--ice); flex: 1 1 auto; }
+  .term-body p::after { content: "▌"; color: var(--violet); margin-left: 3px; animation: blink 1s steps(2, end) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .term-body .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE — helix column + console
+     ============================================================ */
+  .lab {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; align-items: stretch; gap: clamp(10px, 2vw, 26px);
+    padding: 14px clamp(12px, 2.4vw, 30px);
+    background:
+      radial-gradient(50% 60% at 22% 50%, rgba(180, 107, 255, .14) 0%, rgba(180, 107, 255, 0) 70%),
+      linear-gradient(rgba(180, 107, 255, .06) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(180, 107, 255, .06) 1px, transparent 1px) 0 0 / 44px 44px,
+      var(--void);
+  }
+  .helix-col {
+    position: relative; flex: 0 0 clamp(150px, 22vw, 250px); min-height: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 8px;
+    background: rgba(11, 9, 22, .55);
+  }
+  .helix { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .helix svg { height: 100%; max-height: 100%; width: auto; max-width: 100%; display: block; overflow: visible; }
+  #helixG { transform-box: view-box; transform-origin: 50% 50%; transform: scaleX(var(--sync, 1)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+  #strandA, #strandB { fill: none; stroke: var(--violet); stroke-width: 3.6; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(180, 107, 255, .85)); transition: stroke .8s ease; }
+  #rungs line { stroke: rgba(180, 107, 255, .42); stroke-width: 1.6; transition: stroke .8s ease; }
+  .helix.synced #strandA, .helix.synced #strandB { stroke: var(--ok); filter: drop-shadow(0 0 8px rgba(125, 255, 210, .9)); }
+  .helix.synced #rungs line { stroke: rgba(125, 255, 210, .5); }
+  .helix .mewtwo {
+    position: absolute; left: 50%; top: 50%; width: clamp(54px, 9vmin, 92px); height: auto; margin: 0; transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 14px rgba(180, 107, 255, .9)); animation: floaty 3.2s ease-in-out infinite alternate; pointer-events: none;
+  }
+  .helix.synced .mewtwo { filter: drop-shadow(0 0 16px rgba(125, 255, 210, .9)); }
+  .stab-readout { flex: 0 0 auto; display: flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); }
+  .stab-readout span { font-size: 7px; letter-spacing: .5px; color: var(--violet-soft); }
+  .stab-readout b { font-size: 15px; color: var(--ok); text-shadow: 0 0 12px rgba(125, 255, 210, .6); }
+
+  .console {
+    position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.8vh, 16px);
+    padding: clamp(10px, 2vh, 22px) clamp(10px, 2vw, 26px);
+    border: 1px solid var(--line); border-radius: 10px;
+    background: rgba(11, 9, 22, .72);
+    box-shadow: inset 0 0 34px rgba(0, 0, 0, .6), 0 0 26px rgba(180, 107, 255, .12);
+  }
+  .console.shake { animation: conShake .42s ease; }
+  @keyframes conShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+  }
+  .wave-head { display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap; font-family: var(--font-mono); }
+  .wave-label { font-size: clamp(9px, 1.3vw, 11px); letter-spacing: .6px; color: var(--violet-soft); padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; background: rgba(180, 107, 255, .08); }
+  .wave-meta { font-size: 7.5px; letter-spacing: .5px; color: rgba(217, 184, 255, .75); }
+
+  .status {
+    min-height: 1.5em; text-align: center; font-family: var(--font-mono); font-size: clamp(9px, 1.7vw, 15px); letter-spacing: .6px; line-height: 1.5;
+    color: var(--violet-soft); text-shadow: 0 0 12px rgba(180, 107, 255, .5); transition: color .2s ease;
+  }
+  .status.watch { color: var(--violet-soft); }
+  .status.repeat { color: var(--cyan); text-shadow: 0 0 12px rgba(95, 242, 255, .55); }
+  .status.ok { color: var(--ok); text-shadow: 0 0 14px rgba(125, 255, 210, .65); }
+  .status.bad { color: var(--bad); text-shadow: 0 0 14px rgba(255, 77, 109, .65); }
+
+  .dots { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 12px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; transition: background .15s ease, box-shadow .15s ease, border-color .15s ease, transform .15s ease; }
+  .dots i.now { border-color: var(--violet); background: var(--violet); box-shadow: 0 0 10px var(--violet); transform: scale(1.25); }
+  .dots i.on { border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+  .nodes { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 40px); flex-wrap: nowrap; }
+  .node {
+    --nc: var(--violet);
+    position: relative; width: clamp(62px, 14vmin, 128px); aspect-ratio: 1; border-radius: 50%; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(180, 107, 255, .14) 0%, rgba(180, 107, 255, .03) 62%, transparent 72%);
+    border: 2px solid var(--nc); color: var(--nc);
+    box-shadow: 0 0 0 6px rgba(180, 107, 255, .06), inset 0 0 18px rgba(180, 107, 255, .12);
+    transition: transform .1s ease, background .12s ease, box-shadow .12s ease, color .12s ease, border-color .12s ease;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .node::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed rgba(180, 107, 255, .28); pointer-events: none; }
+  .node svg { width: 42%; height: 42%; display: block; pointer-events: none; }
+  .node svg * { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .node.n0 { --nc: #b46bff; }
+  .node.n1 { --nc: #5ff2ff; }
+  .node.n2 { --nc: #ff5fd2; }
+  .node.n3 { --nc: #ece9ff; }
+  .node:hover { transform: scale(1.04); }
+  .node.lit, .node.hit {
+    background: var(--nc); color: #0b0916;
+    box-shadow: 0 0 34px var(--nc), 0 0 70px rgba(180, 107, 255, .45), inset 0 0 14px rgba(255, 255, 255, .5);
+    transform: scale(1.1);
+  }
+  .node.hit { transform: scale(.94); }
+  .node.err { border-color: var(--bad); color: var(--bad); background: rgba(255, 77, 109, .2); box-shadow: 0 0 26px rgba(255, 77, 109, .65); animation: nodeErr .4s ease; }
+  @keyframes nodeErr { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .node .nlabel { position: absolute; bottom: -19px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 6.5px; letter-spacing: .4px; color: rgba(217, 184, 255, .7); pointer-events: none; }
+  .nodes { padding-bottom: 18px; }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  /* End screen */
+  .screen {
+    position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(5, 4, 10, .94);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(520px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 20px 24px 22px; border-radius: 10px; border: 1.5px solid var(--violet);
+    background: linear-gradient(180deg, #120e26 0%, #07050f 100%); color: var(--ice);
+    box-shadow: 0 0 0 1px rgba(180, 107, 255, .25), 0 0 46px rgba(180, 107, 255, .45), 0 24px 44px rgba(0, 0, 0, .7);
+    transform: translateY(16px) scale(.95); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .end-kicker {
+    display: inline-block; font-family: var(--font-mono); font-size: 8px; letter-spacing: .8px;
+    color: #0b0916; background: linear-gradient(180deg, #b9ffe8, #7dffd2); padding: 6px 11px; border-radius: 4px; margin-bottom: 8px;
+    box-shadow: 0 0 16px rgba(125, 255, 210, .55);
+  }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.6vw, 38px); letter-spacing: 1.5px; color: var(--violet-soft); line-height: 1.04; text-shadow: 0 0 20px rgba(180, 107, 255, .65); }
+  .end-card p { margin: 0 auto 12px; max-width: 400px; font-weight: 700; font-size: 14.5px; line-height: 1.45; color: #d9d2f5; }
+  .code-box {
+    margin: 10px auto 12px; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--violet);
+    background: rgba(180, 107, 255, .08); display: flex; flex-direction: column; gap: 5px;
+  }
+  .code-box span { font-family: var(--font-mono); font-size: 7px; letter-spacing: .6px; color: var(--violet-soft); }
+  .code-box b { font-family: var(--font-mono); font-size: clamp(15px, 2.6vw, 21px); letter-spacing: 2px; color: var(--ok); text-shadow: 0 0 14px rgba(125, 255, 210, .6); }
+  .end-stats { display: flex; justify-content: center; gap: 8px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 86px; max-width: 150px; padding: 8px 8px; border-radius: 8px; background: rgba(180, 107, 255, .08); border: 1px solid var(--line); }
+  .end-stats b { display: block; font-family: var(--font-mono); font-size: 13px; line-height: 1.3; color: var(--ice); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 6.5px; letter-spacing: .3px; color: var(--violet-soft); line-height: 1.6; }
+  .end-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .lab { flex-direction: column; padding: 8px 10px 10px; gap: 8px; }
+    .helix-col { flex: 0 0 auto; flex-direction: row; padding: 4px 12px; gap: 10px; min-height: 64px; max-height: 78px; }
+    .helix { height: 100%; flex: 1 1 auto; justify-content: flex-start; gap: 10px; }
+    .helix svg { height: 100%; width: auto; max-width: 40%; }
+    .helix .mewtwo { position: static; transform: none; width: 46px; animation: none; }
+    .stab-readout { flex-direction: column; align-items: flex-end; gap: 2px; }
+    .stab-readout b { font-size: 12px; }
+    .console { gap: 8px; padding: 10px 8px 12px; }
+    .node { width: clamp(58px, 17vw, 84px); }
+    .nodes { gap: clamp(8px, 4vw, 18px); }
+    .intro-stage { max-height: 36%; }
+    .intro-helix { display: none; }
+    .terminal { min-height: 0; margin-bottom: 10px; }
+  }
+  @media (max-height: 560px) {
+    .topbar { padding: 6px 14px 7px; }
+    .lab { padding: 8px 14px; gap: 12px; }
+    .helix-col { padding: 6px; }
+    .console { gap: 5px; padding: 8px 12px; }
+    .node { width: clamp(46px, 12vh, 62px); }
+    .nodes { padding-bottom: 14px; gap: 18px; }
+    .node .nlabel { bottom: -14px; font-size: 5.5px; }
+    .status { font-size: 9px; }
+    .btn { padding: 7px 12px; font-size: 8px; }
+    .intro-stage { max-height: 40%; }
+    .intro-mewtwo { width: clamp(60px, 18vh, 96px); }
+    .terminal { min-height: 0; margin-bottom: 8px; padding-bottom: 10px; }
+    .term-body { padding: 8px 12px 0; gap: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="lab-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#b46bff" stroke-width="1.8" stroke-linecap="round">
+        <path d="M7 2c0 5 10 5 10 10S7 17 7 22"/>
+        <path d="M17 2c0 5-10 5-10 10s10 5 10 10"/>
+        <path d="M8.4 6.5h7.2M8.4 17.5h7.2M7 12h10" stroke="#5ff2ff" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 15</span>
+      <small>PAGE 15 · STABILIZE MEWTWO</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · CERULEAN CAVE</span>
+    <span class="page-chip">LAB 15</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="intro-lab">
+      <div class="intro-stage">
+        <div class="intro-helix" aria-hidden="true">
+          <svg viewBox="0 0 200 420" preserveAspectRatio="xMidYMid meet">
+            <g id="introHelixG">
+              <path id="introA" fill="none" stroke="#b46bff" stroke-width="3.2" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(180,107,255,.8))"/>
+              <path id="introB" fill="none" stroke="#5ff2ff" stroke-width="3.2" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(95,242,255,.7))"/>
+              <g id="introRungs" stroke="rgba(180,107,255,.4)" stroke-width="1.5"></g>
+            </g>
+          </svg>
+        </div>
+        <div class="intro-mewtwo-wrap">
+          <img class="intro-mewtwo" src="assets/mewtwo.gif" alt="Mewtwo" draggable="false">
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="term-head">
+          <span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>CERULEAN CAVE · CONTAINMENT TERMINAL 01</span>
+          <span>LINK: UNSTABLE</span>
+        </div>
+        <div class="term-body">
+          <span class="who" id="introWho">SYSTEM</span>
+          <p id="introText"></p>
+          <button id="introNext" class="btn primary" type="button">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: STABILIZE MEWTWO ============ -->
+  <section id="scene-game" class="scene">
+    <div class="lab">
+      <div class="helix-col">
+        <div class="helix" id="helix">
+          <svg viewBox="0 0 200 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g id="helixG">
+              <path id="strandA"></path>
+              <path id="strandB"></path>
+              <g id="rungs"></g>
+            </g>
+          </svg>
+          <img class="mewtwo" src="assets/mewtwo.gif" alt="Mewtwo" draggable="false">
+        </div>
+        <div class="stab-readout"><span>STABILITY</span><b id="stabPct">0%</b></div>
+      </div>
+
+      <div class="console" id="console">
+        <div class="wave-head">
+          <span class="wave-label" id="waveLabel">WAVE 1 / 3</span>
+          <span class="wave-meta" id="waveMeta">4 PULSES</span>
+        </div>
+        <div class="status watch" id="status" aria-live="polite">INITIALIZING…</div>
+        <div class="dots" id="seqDots" aria-hidden="true"></div>
+        <div class="nodes" id="nodes">
+          <button class="node n0" data-n="0" type="button" aria-label="Node 1: circle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span class="nlabel">1</span>
+          </button>
+          <button class="node n1" data-n="1" type="button" aria-label="Node 2: triangle">
+            <svg viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/></svg><span class="nlabel">2</span>
+          </button>
+          <button class="node n2" data-n="2" type="button" aria-label="Node 3: square">
+            <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg><span class="nlabel">3</span>
+          </button>
+          <button class="node n3" data-n="3" type="button" aria-label="Node 4: diamond">
+            <svg viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z"/></svg><span class="nlabel">4</span>
+          </button>
+        </div>
+        <div class="controls">
+          <button id="audioBtn" class="btn small" type="button">♪ TONE: OFF</button>
+          <button id="resetBtn" class="btn small" type="button">↻ RESTART SYNC</button>
+        </div>
+
+        <!-- Win screen -->
+        <div id="winScreen" class="screen">
+          <div class="end-card">
+            <span class="end-kicker">SYNCHRONIZED</span>
+            <h3>MEWTWO IS STABILIZED</h3>
+            <p>The twin strands settle into one calm rhythm. Mewtwo lowers its guard and opens the way out of Cerulean Cave. You escaped every page!</p>
+            <div class="code-box">
+              <span>FINAL ESCAPE CODE</span>
+              <b id="winCode">MEW-151-CAVE</b>
+            </div>
+            <div class="end-stats">
+              <div><b id="winWaves">3 / 3</b><span>WAVES SYNCED</span></div>
+              <div><b id="winMistakes">0</b><span>OUT-OF-SYNC CLICKS</span></div>
+              <div><b id="winSecs">0s</b><span>TIME</span></div>
+            </div>
+            <p class="win-time" style="margin-bottom:14px; font-family: var(--font-mono); font-size: 8px; letter-spacing: .4px; color: var(--violet-soft);">COMPLETED: <span id="winTime">—</span></p>
+            <div class="end-btns">
+              <button id="winAgain" class="btn" type="button">Play Again</button>
+              <a class="btn primary" href="index.html">Back to Page 1</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 15 — Stabilize Mewtwo
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'sys',    name: 'SYSTEM', text: 'CERULEAN CAVE · PSYCHIC CONTAINMENT LAB. MEWTWO\'S CHAMBER IS UNSTABLE.' },
+    { who: 'mewtwo', name: 'MEWTWO', text: 'You came. The machine hums out of tune. My mind will not stay still.' },
+    { who: 'ash',    name: 'ASH',    text: 'I am not here to fight you. We can steady the chamber together.' },
+    { who: 'mewtwo', name: 'MEWTWO', text: 'Then mirror my pulse. Each wave is faster than the last. Three waves, and the twin strands will harmonize.' },
+    { who: 'sys',    name: 'SYSTEM', text: 'Watch the four nodes. Each node lights in order. Repeat the exact order. One wrong pulse restarts the wave.' },
+    { who: 'mewtwo', name: 'MEWTWO', text: 'Begin. Show me a calm mind.' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Begin Synchronization ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Helix drawing ---------- */
+  function helixPaths(amp) {
+    const W = 200, H = 420, cyc = 2;
+    let a = '', b = '';
+    for (let y = 0; y <= H; y += 6) {
+      const s = amp * Math.sin((y / H) * Math.PI * 2 * cyc);
+      a += (y === 0 ? 'M' : 'L') + (100 + s).toFixed(1) + ' ' + y;
+      b += (y === 0 ? 'M' : 'L') + (100 - s).toFixed(1) + ' ' + y;
+    }
+    let rungs = '';
+    for (let y = 15; y < H; y += 22) {
+      const s = amp * Math.sin((y / H) * Math.PI * 2 * cyc);
+      rungs += '<line x1="' + (100 + s).toFixed(1) + '" y1="' + y + '" x2="' + (100 - s).toFixed(1) + '" y2="' + y + '"/>';
+    }
+    return { a, b, rungs };
+  }
+  (function buildIntroHelix() {
+    const p = helixPaths(56);
+    $('#introA').setAttribute('d', p.a);
+    $('#introB').setAttribute('d', p.b);
+    $('#introRungs').innerHTML = p.rungs;
+  })();
+  (function buildHelix() {
+    const p = helixPaths(56);
+    $('#strandA').setAttribute('d', p.a);
+    $('#strandB').setAttribute('d', p.b);
+    $('#rungs').innerHTML = p.rungs;
+  })();
+
+  /* ---------- Elements ---------- */
+  const helix      = $('#helix');
+  const stabPct    = $('#stabPct');
+  const consoleEl  = $('#console');
+  const waveLabel  = $('#waveLabel');
+  const waveMeta   = $('#waveMeta');
+  const statusEl   = $('#status');
+  const seqDots    = $('#seqDots');
+  const nodes      = $$('.node');
+  const audioBtn   = $('#audioBtn');
+  const resetBtn   = $('#resetBtn');
+  const winAgain   = $('#winAgain');
+  const winScreen  = $('#winScreen');
+
+  /* ---------- Wave settings ---------- */
+  const WAVES = [
+    { len: 4, interval: 640, flash: 340 },
+    { len: 5, interval: 540, flash: 300 },
+    { len: 6, interval: 440, flash: 250 }
+  ];
+  const NODE_FREQ = [329.63, 392.00, 523.25, 659.25]; /* E4, G4, C5, E5 */
+  const SYNC_FACTOR = [1, 0.74, 0.48, 0.14];
+  const SYNC_PCT    = [0, 33, 66, 100];
+
+  let wave = 0, seq = [], inputIndex = 0, phase = 'idle';
+  let runId = 0, mistakes = 0, startTime = 0, timers = [];
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
+
+  /* ---------- Audio (optional, off by default) ---------- */
+  let audioOn = false;
+  let audioCtx = null;
+  function playTone(freq, dur) {
+    if (!audioOn || !audioCtx) return;
+    try {
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.12, dur));
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + Math.max(0.14, dur) + 0.03);
+    } catch (e) { /* audio is optional */ }
+  }
+  audioBtn.addEventListener('click', () => {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { try { audioCtx = new AC(); } catch (e) { audioCtx = null; } }
+    }
+    audioOn = !audioOn;
+    audioBtn.textContent = audioOn ? '♪ TONE: ON' : '♪ TONE: OFF';
+    if (audioOn) {
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      playTone(523.25, 0.16);
+    }
+  });
+
+  /* ---------- UI helpers ---------- */
+  function setStatus(text, tone) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (tone ? ' ' + tone : '');
+  }
+  function setSync(completed) {
+    helix.style.setProperty('--sync', SYNC_FACTOR[completed]);
+    stabPct.textContent = SYNC_PCT[completed] + '%';
+    helix.classList.toggle('synced', completed >= 3);
+  }
+  function renderWave() {
+    const cfg = WAVES[wave];
+    waveLabel.textContent = 'WAVE ' + (wave + 1) + ' / ' + WAVES.length;
+    waveMeta.textContent = cfg.len + ' PULSES · SPEED ' + (wave + 1) + '×';
+    renderDots();
+  }
+  function renderDots() {
+    const cfg = WAVES[wave];
+    let html = '';
+    for (let i = 0; i < cfg.len; i++) {
+      let cls = '';
+      if (phase === 'repeat' || phase === 'sync' || phase === 'fail') {
+        if (i < inputIndex) cls = 'on';
+      }
+      html += '<i class="' + cls + '" data-i="' + i + '"></i>';
+    }
+    seqDots.innerHTML = html;
+  }
+  function markDotNow(i) {
+    const d = seqDots.children[i];
+    if (!d) return;
+    d.classList.add('now');
+    later(() => d.classList.remove('now'), WAVES[wave].flash);
+  }
+  function flashNode(n, cls, dur) {
+    const el = nodes[n];
+    el.classList.remove('lit', 'hit');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    later(() => el.classList.remove(cls), dur);
+  }
+
+  /* ---------- Wave flow ---------- */
+  function startWave(w) {
+    clearTimers();
+    runId++;
+    const id = runId;
+    wave = w;
+    const cfg = WAVES[w];
+    nodes.forEach(el => el.classList.remove('lit', 'hit', 'err'));
+    consoleEl.classList.remove('shake');
+
+    seq = [];
+    for (let i = 0; i < cfg.len; i++) {
+      let n;
+      do { n = Math.floor(Math.random() * 4); } while (i > 0 && n === seq[i - 1]);
+      seq.push(n);
+    }
+    inputIndex = 0;
+    phase = 'watch';
+    setSync(w);
+    renderWave();
+    setStatus('WATCH THE PULSES…', 'watch');
+
+    const lead = 480;
+    for (let i = 0; i < seq.length; i++) {
+      later(() => {
+        if (id !== runId) return;
+        flashNode(seq[i], 'lit', cfg.flash);
+        playTone(NODE_FREQ[seq[i]], cfg.flash / 1000);
+        markDotNow(i);
+      }, lead + i * cfg.interval);
+    }
+    later(() => {
+      if (id !== runId) return;
+      phase = 'repeat';
+      renderDots();
+      setStatus('REPEAT THE PATTERN · 0 / ' + seq.length, 'repeat');
+    }, lead + seq.length * cfg.interval + 180);
+  }
+
+  function onNode(n) {
+    if (phase !== 'repeat') return;
+    flashNode(n, 'hit', 180);
+    playTone(NODE_FREQ[n], 0.18);
+
+    if (n === seq[inputIndex]) {
+      inputIndex++;
+      renderDots();
+      if (inputIndex >= seq.length) {
+        phase = 'sync';
+        clearTimers();
+        const id = ++runId;
+        setStatus('WAVE ' + (wave + 1) + ' STABILIZED', 'ok');
+        setSync(wave + 1);
+        later(() => {
+          if (id !== runId) return;
+          if (wave < WAVES.length - 1) startWave(wave + 1);
+          else winRound();
+        }, 950);
+      } else {
+        setStatus('REPEAT THE PATTERN · ' + inputIndex + ' / ' + seq.length, 'repeat');
+      }
+    } else {
+      phase = 'fail';
+      mistakes++;
+      clearTimers();
+      const id = ++runId;
+      nodes[n].classList.add('err');
+      consoleEl.classList.add('shake');
+      setStatus('OUT OF SYNC — RESTARTING WAVE ' + (wave + 1), 'bad');
+      later(() => {
+        if (id !== runId) return;
+        consoleEl.classList.remove('shake');
+        startWave(wave);
+      }, 1000);
+    }
+  }
+
+  nodes.forEach(el => el.addEventListener('click', () => onNode(Number(el.dataset.n))));
+
+  /* ---------- Win / reset ---------- */
+  function formatTime(d) {
+    const pad = (x) => String(x).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  function winRound() {
+    phase = 'done';
+    clearTimers();
+    setSync(3);
+    setStatus('ALL WAVES SYNCHRONIZED', 'ok');
+    const id = ++runId;
+    later(() => {
+      if (id !== runId) return;
+      const secs = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+      $('#winWaves').textContent = WAVES.length + ' / ' + WAVES.length;
+      $('#winMistakes').textContent = mistakes;
+      $('#winSecs').textContent = secs + 's';
+      $('#winTime').textContent = formatTime(new Date());
+      winScreen.classList.add('show');
+    }, 1150);
+  }
+
+  function resetRound() {
+    clearTimers();
+    runId++;
+    mistakes = 0;
+    startTime = Date.now();
+    winScreen.classList.remove('show');
+    consoleEl.classList.remove('shake');
+    setSync(0);
+    startWave(0);
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+  winAgain.addEventListener('click', resetRound);
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 15 — Stabilize Mewtwo loaded.');
+})();
+</script>
+</body>
+</html>

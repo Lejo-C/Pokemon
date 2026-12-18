@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 5 — Current Bank Shot</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — crisp aqua pool & lane lines palette
+     ============================================================ */
+  :root {
+    --aqua-900: #063a5e;
+    --aqua-800: #07507c;
+    --aqua-700: #0a6ea6;
+    --aqua-600: #0f8ad2;
+    --aqua-500: #17a9ea;
+    --aqua-400: #45c8f5;
+    --aqua-300: #8fe9ff;
+    --aqua-200: #c6f4ff;
+    --aqua-100: #e9fbff;
+    --foam: #ffffff;
+    --lane-red: #ff5d5d;
+    --lane-blue: #2468d8;
+    --lane-yellow: #ffd447;
+    --ink: #06466f;
+    --ink-soft: #155a85;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--aqua-900);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--aqua-500);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — glossy acrylic slab with a lane-rope trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 60; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 9px 24px 11px;
+    background:
+      radial-gradient(55% 150% at 15% 0%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #f6feff 0%, #d8f5ff 52%, #aee8ff 100%);
+    border-bottom: 6px solid var(--aqua-500);
+    box-shadow: 0 4px 0 var(--lane-blue), 0 10px 22px rgba(3, 55, 95, .35);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px;
+    background: repeating-linear-gradient(90deg,
+      var(--lane-red) 0 18px, #ffffff 18px 28px,
+      var(--lane-blue) 28px 48px, #ffffff 48px 58px,
+      var(--lane-yellow) 58px 72px, #ffffff 72px 82px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .ball {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: linear-gradient(180deg, #ff5a45 0 45%, #0c3a5e 45% 55%, #f4fdff 55% 100%);
+    border: 3px solid var(--aqua-900);
+    box-shadow: 0 3px 0 rgba(4, 58, 100, .45), inset 0 -4px 6px rgba(0, 0, 0, .15);
+  }
+  .brand .ball::before {
+    content: ""; position: absolute; left: 4px; top: 4px; width: 10px; height: 6px;
+    border-radius: 50%; background: rgba(255, 255, 255, .7); transform: rotate(-25deg);
+  }
+  .brand .ball::after {
+    content: ""; position: absolute; inset: 0; margin: auto;
+    width: 11px; height: 11px; border-radius: 50%; background: #f4fdff; border: 3px solid #0c3a5e;
+    box-shadow: 0 0 6px var(--aqua-300);
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 25px; line-height: 1;
+    letter-spacing: .8px; color: var(--aqua-900);
+    text-shadow: 0 2px 0 #ffffff, 0 0 14px rgba(120, 225, 255, .6);
+  }
+  .brand-name em { font-style: normal; color: var(--aqua-500); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: var(--aqua-700); line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: var(--aqua-900);
+    background: rgba(255, 255, 255, .72); border: 2px solid var(--aqua-500);
+    padding: 6px 12px; border-radius: 999px;
+    box-shadow: inset 0 0 10px rgba(120, 220, 255, .35);
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #ffffff; letter-spacing: .5px;
+    background: linear-gradient(180deg, #7fe6ff, #16a4e6);
+    border: 2px solid var(--ink); border-radius: 8px; padding: 7px 10px;
+    text-shadow: 0 1px 0 rgba(4, 58, 100, .55);
+    box-shadow: 0 3px 0 var(--ink), 0 0 14px rgba(110, 220, 255, .6);
+  }
+
+  /* ============================================================
+     SCENES + POOL BACKDROP
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .5s ease both; }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .pool {
+    position: relative; flex: 1 1 0%; min-height: 0; overflow: hidden;
+    background: #17a6e8;
+    user-select: none; -webkit-user-select: none;
+  }
+
+  /* intro: full pool with lane ropes drawn in CSS */
+  .pool.intro {
+    background:
+      repeating-linear-gradient(180deg, var(--lane-red) 0 12px, #ffffff 12px 22px, var(--lane-blue) 22px 36px, #ffffff 36px 46px) 16.6667% 0 / 8px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--lane-red) 0 12px, #ffffff 12px 22px, var(--lane-blue) 22px 36px, #ffffff 36px 46px) 33.3333% 0 / 8px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--lane-red) 0 12px, #ffffff 12px 22px, var(--lane-blue) 22px 36px, #ffffff 36px 46px) 50% 0 / 8px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--lane-red) 0 12px, #ffffff 12px 22px, var(--lane-blue) 22px 36px, #ffffff 36px 46px) 66.6667% 0 / 8px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--lane-red) 0 12px, #ffffff 12px 22px, var(--lane-blue) 22px 36px, #ffffff 36px 46px) 83.3333% 0 / 8px 100% no-repeat,
+      radial-gradient(60% 45% at 20% 18%, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(52% 42% at 84% 74%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(160deg, #66e4fb 0%, #22b3ef 48%, #0d88d8 100%);
+  }
+  .pool.intro::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    box-shadow: inset 0 0 0 9px rgba(255, 255, 255, .9), inset 0 0 0 13px rgba(255, 255, 255, .35), inset 0 0 70px rgba(4, 70, 120, .28);
+  }
+  .ripples {
+    position: absolute; inset: -12%; z-index: 1; pointer-events: none; opacity: .6;
+    background:
+      repeating-radial-gradient(ellipse 240px 96px at 28% 36%, rgba(255, 255, 255, .17) 0 2px, rgba(255, 255, 255, 0) 2px 28px),
+      repeating-radial-gradient(ellipse 280px 110px at 74% 64%, rgba(255, 255, 255, .14) 0 2px, rgba(255, 255, 255, 0) 2px 32px);
+    animation: rippleDrift 9s ease-in-out infinite alternate;
+  }
+  @keyframes rippleDrift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(2%, 1.5%, 0) scale(1.05); }
+  }
+  .shine {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(112deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .16) 49%, rgba(255, 255, 255, 0) 60%);
+    background-size: 260% 100%;
+    animation: shineSweep 7.5s linear infinite;
+  }
+  @keyframes shineSweep {
+    from { background-position: 130% 0; }
+    to { background-position: -130% 0; }
+  }
+
+  /* ============================================================
+     CARDS, TAGS, BUTTONS
+     ============================================================ */
+  .glass-card {
+    position: relative; color: var(--aqua-900);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(222, 247, 255, .88) 100%);
+    border: 2px solid #ffffff; border-radius: 18px;
+    box-shadow: 0 8px 0 rgba(6, 66, 110, .35), 0 20px 40px rgba(3, 50, 95, .35), inset 0 2px 0 #ffffff, inset 0 -4px 0 rgba(0, 130, 200, .12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .glass-label {
+    display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.5;
+    letter-spacing: .7px; color: var(--aqua-700); text-transform: uppercase;
+  }
+  .who {
+    position: absolute; top: -17px; left: 22px; z-index: 2;
+    font-family: var(--font-display); font-size: 17px; letter-spacing: 1px; line-height: 1;
+    padding: 7px 16px 8px; border-radius: 10px; border: 2px solid var(--ink);
+    color: #ffffff; background: #e2601f; box-shadow: 0 4px 0 var(--ink);
+  }
+  .who.ash  { background: linear-gradient(180deg, #ff8a4a, #d9531a); }
+  .who.misty { background: linear-gradient(180deg, #ff7a9a, #d93b63); }
+  .who.pika { background: linear-gradient(180deg, #ffe97a, #f2b90d); color: #2a2200; }
+  .who.star { background: linear-gradient(180deg, #8e7be0, #4f3aa8); }
+
+  .btn {
+    cursor: pointer; font-family: var(--font-display); font-size: 19px; letter-spacing: .7px;
+    border-radius: 12px; padding: 10px 22px 12px; border: 2px solid #ffffff;
+    background: rgba(255, 255, 255, .86); color: var(--aqua-900); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; line-height: 1.1;
+    box-shadow: 0 5px 0 #0a5e96, 0 8px 16px rgba(3, 55, 95, .25);
+    transition: transform .1s ease, box-shadow .1s ease, filter .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #0a5e96, 0 10px 18px rgba(3, 55, 95, .28); filter: brightness(1.05); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0a5e96; }
+  .btn:focus-visible { outline: 3px solid var(--lane-yellow); outline-offset: 3px; }
+  .btn.primary {
+    background: linear-gradient(180deg, #a6f4ff 0%, #2cb9f0 52%, #0f8ad6 100%);
+    color: #ffffff; border-color: var(--ink);
+    box-shadow: 0 5px 0 var(--ink), 0 0 20px rgba(90, 220, 255, .55);
+    text-shadow: 0 2px 0 rgba(4, 58, 100, .45);
+  }
+  .btn.primary:hover { box-shadow: 0 7px 0 var(--ink), 0 0 24px rgba(90, 220, 255, .7); }
+  .btn.small { font-size: 14px; padding: 8px 13px 10px; border-radius: 10px; white-space: nowrap; flex: 0 0 auto; }
+
+  /* ============================================================
+     SCENE 1 — INTRO AT THE CERULEAN GYM POOL
+     ============================================================ */
+  .pool-sign {
+    position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 12;
+    text-align: center; padding: 10px 36px 12px; border-radius: 16px; white-space: nowrap;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(206, 244, 255, .8) 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 22px rgba(3, 60, 105, .3), inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(0, 130, 200, .12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .pool-sign::before, .pool-sign::after {
+    content: ""; position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%;
+    transform: translateY(-50%); border: 2px solid #ffffff;
+    box-shadow: 0 0 0 2px var(--aqua-500), 0 3px 6px rgba(4, 60, 100, .3);
+  }
+  .pool-sign::before { left: -20px; background: var(--lane-red); }
+  .pool-sign::after { right: -20px; background: var(--lane-blue); }
+  .sign-top {
+    display: block; font-family: var(--font-display); font-size: clamp(24px, 4.2vw, 44px); line-height: 1;
+    letter-spacing: 1.5px; color: var(--aqua-900); text-shadow: 0 2px 0 #ffffff;
+  }
+  .sign-sub {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: clamp(7px, 1vw, 9px);
+    letter-spacing: 2px; color: var(--aqua-600);
+  }
+
+  .intro-ash, .intro-pika, .intro-misty, .intro-star { position: absolute; z-index: 6; }
+  .intro-ash, .intro-pika, .intro-misty, .intro-star { display: flex; align-items: flex-end; justify-content: center; }
+  .intro-ash img, .intro-pika img, .intro-misty img, .intro-star img {
+    position: relative; z-index: 2; width: 100%; height: auto; display: block;
+    filter: drop-shadow(0 8px 6px rgba(3, 50, 95, .45));
+  }
+  .intro-misty img, .intro-pika img, .intro-star img { image-rendering: pixelated; }
+  .intro-ash, .intro-pika, .intro-misty, .intro-star { --pad: rgba(255, 255, 255, .85); }
+  .intro-ash::before, .intro-pika::before, .intro-misty::before, .intro-star::before {
+    content: ""; position: absolute; left: 50%; bottom: -9px; width: 118%; height: 26px;
+    transform: translateX(-50%); border-radius: 50%; z-index: 1;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .5) 48%, rgba(255, 255, 255, 0) 72%);
+  }
+  .intro-ash   { left: 12%; bottom: 34%; width: clamp(96px, 14vh, 150px); }
+  .intro-pika  { left: 25%; bottom: 33%; width: clamp(78px, 11vh, 124px); }
+  .intro-misty { right: 22%; bottom: 34%; width: clamp(88px, 13vh, 138px); }
+  .intro-star  { right: 10%; bottom: 32%; width: clamp(100px, 14vh, 156px); }
+  .intro-pika { animation: pikaBob 1.6s ease-in-out infinite; }
+  .intro-misty { animation: mistyBob 1.8s ease-in-out infinite; }
+  .intro-star { animation: starBob 1.5s ease-in-out infinite; }
+  @keyframes pikaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes mistyBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+  @keyframes starBob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+
+  .intro-card {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    width: min(900px, calc(100% - 24px)); z-index: 14; padding: 24px 26px 18px;
+  }
+  .intro-card p {
+    margin: 8px 0 0; font-size: clamp(16px, 2.2vh, 20px); line-height: 1.5; font-weight: 800;
+    color: var(--aqua-900); min-height: 3em;
+  }
+  .intro-card .btn { margin-top: 12px; }
+
+  /* ============================================================
+     SCENE 2 — CURRENT BANK SHOT (canvas pool + floating HUD)
+     ============================================================ */
+  #poolCanvas {
+    position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%;
+    touch-action: none; cursor: grab;
+  }
+  .pool.playing #poolCanvas { cursor: grab; }
+  .pool.flying #poolCanvas { cursor: default; }
+
+  /* ---- Floating acrylic scoreboards ---- */
+  .hud {
+    position: absolute; top: 12px; left: 0; right: 0; z-index: 40;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding: 0 16px; pointer-events: none;
+  }
+  .hud-card {
+    position: relative; min-width: 122px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(210, 244, 255, .7) 100%);
+    border: 2px solid #ffffff; border-radius: 16px; padding: 9px 14px 10px;
+    box-shadow: 0 6px 0 rgba(6, 66, 110, .32), 0 12px 24px rgba(3, 55, 95, .28), inset 0 2px 0 #ffffff;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+  .hud-card::after {
+    content: ""; position: absolute; left: 10px; right: 10px; top: 4px; height: 7px; border-radius: 50%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0)); pointer-events: none;
+  }
+  .hud-label {
+    display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.5;
+    letter-spacing: .6px; color: var(--aqua-700); text-transform: uppercase; margin-bottom: 5px;
+  }
+  .hud-big { display: block; font-family: var(--font-display); font-size: 27px; line-height: 1; color: var(--aqua-900); }
+  .hud-big b { font-weight: 400; color: var(--aqua-600); }
+  .hud-big small { font-family: var(--font-display); font-size: 16px; color: var(--ink-soft); margin-left: 2px; }
+  .hud-big.big-num b { font-size: 30px; color: var(--aqua-900); }
+  .hud-big.big-num b.low { color: var(--lane-red); }
+  .lamps { display: flex; gap: 9px; margin: 3px 0 8px 3px; }
+  .lamp {
+    width: 15px; height: 15px; border-radius: 0 50% 50% 50%; transform: rotate(45deg);
+    background: rgba(160, 220, 245, .55); border: 2px solid rgba(255, 255, 255, .95);
+    box-shadow: inset 0 2px 3px rgba(6, 70, 110, .35);
+    transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .lamp.on {
+    border-color: #ffffff;
+    background: linear-gradient(135deg, #fffbe0 0%, #ffe066 40%, #ffb21f 100%);
+    box-shadow: 0 0 12px 2px rgba(255, 208, 60, .85), inset 0 1px 2px rgba(255, 255, 255, .8);
+  }
+  .hud .btn { pointer-events: auto; }
+
+  /* ---- Feedback pill (sits on the pool deck band at the bottom) ---- */
+  .feedback {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 42;
+    width: max-content; max-width: min(760px, calc(100% - 20px)); text-align: center;
+    padding: 8px 18px 9px; border-radius: 999px;
+    font-weight: 800; font-size: 13.5px; line-height: 1.35;
+    background: rgba(255, 255, 255, .92); border: 2px solid #ffffff; color: var(--aqua-900);
+    box-shadow: 0 4px 0 rgba(6, 70, 114, .35), 0 8px 18px rgba(3, 55, 95, .25);
+    pointer-events: none; transition: opacity .15s ease;
+  }
+  .feedback.good {
+    border-color: #ffe066; color: #075a8c;
+    box-shadow: 0 4px 0 rgba(6, 70, 114, .35), 0 0 0 3px rgba(255, 224, 102, .65), 0 8px 18px rgba(3, 55, 95, .25);
+  }
+  .feedback.warn {
+    border-color: #ff9a8f; color: #8f2f2a;
+    box-shadow: 0 4px 0 rgba(6, 70, 114, .35), 0 0 0 3px rgba(255, 154, 143, .5), 0 8px 18px rgba(3, 55, 95, .25);
+  }
+  .pool.aiming .feedback { opacity: 0; animation: none; }
+  .feedback.pop { animation: fbPop .28s ease; }
+  @keyframes fbPop { 0% { transform: translateX(-50%) scale(.92); opacity: .5; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
+
+  /* ---- End screens ---- */
+  .screen {
+    position: absolute; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+    padding: 18px; background: radial-gradient(circle at 50% 42%, rgba(200, 245, 255, .35), rgba(4, 70, 120, .74));
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .screen.show { display: flex; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .end-card {
+    width: 100%; max-width: 520px; text-align: center; padding: 22px 26px 24px; border-radius: 20px;
+    animation: popIn .34s cubic-bezier(.3, 1.5, .5, 1) both;
+  }
+  @keyframes popIn { from { transform: scale(.78); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .badge-wrap { position: relative; width: 132px; height: 132px; margin: 8px auto 4px; }
+  .badge-glow {
+    position: absolute; inset: -24%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(110, 225, 255, .7) 0%, rgba(110, 225, 255, 0) 68%);
+    animation: badgeGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes badgeGlow { 0%, 100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.08); opacity: 1; } }
+  .badge-wrap svg {
+    position: relative; z-index: 2; width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 6px 0 rgba(5, 60, 100, .35)) drop-shadow(0 0 18px rgba(100, 220, 255, .75));
+    animation: iconFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes iconFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .end-card h3 {
+    margin: 6px 0 6px; font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: 1px; line-height: 1.03; color: var(--aqua-900); text-shadow: 0 2px 0 #ffffff;
+  }
+  .end-card p {
+    margin: 0 auto 14px; max-width: 400px; font-size: 15.5px; line-height: 1.45;
+    font-weight: 800; color: var(--ink-soft);
+  }
+  .end-stats { display: flex; justify-content: center; gap: 9px; margin: 0 0 18px; }
+  .end-stats > div {
+    flex: 1 1 0; max-width: 170px; padding: 8px 8px 9px; border-radius: 10px;
+    background: rgba(255, 255, 255, .62); border: 1.5px dashed rgba(20, 130, 190, .45);
+  }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.1; color: var(--aqua-600); }
+  .end-stats span { display: block; margin-top: 3px; font-family: var(--font-pixel); font-size: 6px; letter-spacing: .4px; color: var(--ink-soft); }
+  .end-card .btn { font-size: 21px; padding: 12px 26px 14px; }
+  .lose-card h3 { color: #c4433c; }
+  .lose-icon {
+    width: 82px; height: 82px; margin: 6px auto 2px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 46px; color: #ffffff;
+    background: radial-gradient(circle at 35% 30%, #ff9a8f, #e2574d 60%, #b3342c 100%);
+    border: 4px solid #ffffff; box-shadow: 0 6px 0 rgba(6, 66, 110, .35), 0 0 22px rgba(255, 120, 110, .5);
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 640px) {
+    .topbar { padding: 8px 14px 10px; gap: 8px; }
+    .brand .ball { width: 30px; height: 30px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 20px; }
+    .brand small { font-size: 6px; }
+    .region-chip { display: none; }
+
+    .pool-sign { top: 10px; padding: 8px 18px 9px; border-radius: 13px; }
+    .pool-sign::before, .pool-sign::after { width: 10px; height: 10px; }
+    .pool-sign::before { left: -13px; }
+    .pool-sign::after { right: -13px; }
+    .intro-ash   { left: 4%; bottom: 41%; width: 78px; }
+    .intro-pika  { left: 21%; bottom: 40%; width: 66px; }
+    .intro-misty { right: 20%; bottom: 41%; width: 70px; }
+    .intro-star  { right: 4%; bottom: 40%; width: 86px; }
+    .intro-card { bottom: 10px; padding: 20px 14px 12px; border-radius: 14px; }
+    .intro-card p { font-size: 16px; min-height: 5em; }
+    .who { left: 14px; font-size: 15px; padding: 6px 12px 7px; }
+
+    .hud { top: 8px; padding: 0 8px; gap: 6px; }
+    .hud-card { min-width: 0; padding: 6px 9px 8px; border-radius: 12px; }
+    .hud-label { font-size: 6px; margin-bottom: 4px; }
+    .hud-big { font-size: 20px; }
+    .hud-big small { font-size: 13px; }
+    .hud-big.big-num b { font-size: 23px; }
+    .lamps { gap: 6px; margin: 1px 0 6px 2px; }
+    .lamp { width: 11px; height: 11px; }
+    .btn.small { font-size: 12px; padding: 6px 9px 8px; border-radius: 9px; }
+    .feedback { bottom: 8px; font-size: 12px; padding: 6px 13px 7px; }
+    .end-card { padding: 20px 16px 18px; }
+    .badge-wrap { width: 104px; height: 104px; }
+    .lose-icon { width: 68px; height: 68px; font-size: 38px; }
+    .end-card p { font-size: 14.5px; }
+    .end-stats span { font-size: 5.5px; }
+  }
+
+  /* short landscape screens (phones on their side) */
+  @media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+    .topbar { padding: 5px 16px 7px; gap: 8px; }
+    .brand .ball { width: 28px; height: 28px; }
+    .brand .ball::after { width: 9px; height: 9px; border-width: 2px; }
+    .brand-name { font-size: 19px; }
+    .brand small { font-size: 5.5px; margin-top: 3px; }
+    .region-chip { font-size: 10px; padding: 4px 9px; }
+    .page-chip { font-size: 8px; padding: 5px 7px; }
+
+    .pool-sign { top: 8px; padding: 6px 22px 8px; border-radius: 12px; }
+    .sign-top { font-size: 25px; }
+    .sign-sub { font-size: 7px; margin-top: 3px; }
+    .intro-ash   { width: 68px; left: 13%; bottom: 38%; }
+    .intro-pika  { width: 56px; left: 24%; bottom: 37%; }
+    .intro-misty { width: 62px; right: 15%; bottom: 38%; }
+    .intro-star  { width: 80px; right: 5%; bottom: 37%; }
+    .intro-card { bottom: 6px; width: min(700px, calc(100% - 20px)); padding: 14px 18px 9px; border-radius: 14px; }
+    .intro-card p { font-size: 13.5px; min-height: 2.7em; margin-top: 4px; line-height: 1.4; }
+    .intro-card .btn { margin-top: 6px; font-size: 15px; padding: 6px 16px 8px; }
+    .who { top: -13px; left: 16px; font-size: 13px; padding: 5px 10px 6px; }
+
+    .hud { top: 6px; padding: 0 12px; gap: 8px; }
+    .hud-card { min-width: 104px; padding: 5px 10px 6px; border-radius: 12px; }
+    .hud-label { font-size: 5.5px; margin-bottom: 3px; }
+    .hud-big { font-size: 18px; }
+    .hud-big small { font-size: 12px; }
+    .hud-big.big-num b { font-size: 19px; }
+    .lamps { gap: 5px; margin: 0 0 4px 1px; }
+    .lamp { width: 10px; height: 10px; }
+    .btn.small { font-size: 11px; padding: 5px 9px 6px; }
+    .feedback { bottom: 5px; font-size: 10.5px; padding: 4px 12px 5px; }
+    .end-card { padding: 14px 20px 14px; max-width: 460px; border-radius: 16px; }
+    .badge-wrap { width: 72px; height: 72px; margin: 4px auto 2px; }
+    .lose-icon { width: 52px; height: 52px; font-size: 30px; margin: 2px auto 0; }
+    .end-card h3 { font-size: 25px; margin: 3px 0 4px; }
+    .end-card p { font-size: 12.5px; margin-bottom: 8px; }
+    .end-stats { margin-bottom: 10px; }
+    .end-stats > div { padding: 4px 6px 5px; }
+    .end-stats b { font-size: 19px; }
+    .end-stats span { font-size: 5px; }
+    .end-card .btn { font-size: 17px; padding: 8px 20px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene.active, .screen.show, .end-card { animation: none; }
+    .ripples, .shine, .intro-pika, .intro-misty, .intro-star, .badge-glow, .badge-wrap svg { animation: none; }
+  }
+</style>
+</style>
+</head>
+<body>
+<!-- Shared SVG art (Cascade Badge and water drop) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="badgeBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63d8ff"/>
+      <stop offset=".55" stop-color="#1a8fe0"/>
+      <stop offset="1" stop-color="#0a4f9a"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9ecff"/>
+    </linearGradient>
+    <symbol id="cascadeBadge" viewBox="0 0 120 120">
+      <polygon points="60,6 96,18 114,54 114,66 96,102 60,114 24,102 6,66 6,54 24,18" fill="url(#badgeBlue)" stroke="#07395c" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="60,15 90,25 105,55 105,65 90,95 60,105 30,95 15,65 15,55 30,25" fill="none" stroke="#8fe9ff" stroke-width="3"/>
+      <path d="M60 26 C60 26 84 56 84 74 C84 88 73 98 60 98 C47 98 36 88 36 74 C36 56 60 26 60 26 Z" fill="url(#dropGrad)" stroke="#07395c" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M60 42 C60 42 74 61 74 74 C74 82 68 88 60 88" fill="none" stroke="#4fc2f2" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="50" cy="72" rx="5" ry="8" fill="#ffffff" transform="rotate(-20 50 72)"/>
+      <circle cx="88" cy="34" r="4" fill="#ffffff" opacity=".85"/>
+      <circle cx="96" cy="46" r="2.5" fill="#ffffff" opacity=".7"/>
+      <circle cx="27" cy="86" r="3.5" fill="#c6f4ff" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ball" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name">POKéMON <em>ESCAPE</em></span>
+      <small>PAGE 05 · CURRENT BANK SHOT</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · CERULEAN GYM</span>
+    <span class="page-chip">05 / 15</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO AT THE POOL ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="pool intro">
+      <div class="ripples" aria-hidden="true"></div>
+      <div class="shine" aria-hidden="true"></div>
+
+      <div class="pool-sign">
+        <span class="sign-top">CERULEAN GYM POOL</span>
+        <span class="sign-sub">CURRENT BANK SHOT</span>
+      </div>
+
+      <div class="intro-ash"><img src="assets/ash.png" alt="Ash" draggable="false"></div>
+      <div class="intro-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"></div>
+      <div class="intro-misty"><img src="assets/misty.png" alt="Misty" draggable="false"></div>
+      <div class="intro-star"><img src="assets/starmie.gif" alt="Starmie" draggable="false"></div>
+
+      <div class="glass-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn primary" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: CURRENT BANK SHOT ============ -->
+  <section id="scene-game" class="scene">
+    <div id="pool" class="pool game">
+      <canvas id="poolCanvas" aria-label="Pool table for the Current Bank Shot game"></canvas>
+
+      <!-- Floating acrylic scoreboards -->
+      <div id="hud" class="hud">
+        <div class="hud-card bank-card">
+          <span class="hud-label">BANK SHOTS</span>
+          <div class="lamps" id="lampRow" aria-hidden="true">
+            <i class="lamp"></i><i class="lamp"></i><i class="lamp"></i>
+          </div>
+          <span class="hud-big"><b id="bankCount">0</b><small>/ 3</small></span>
+        </div>
+        <div class="hud-card turns-card">
+          <span class="hud-label">TURNS LEFT</span>
+          <span class="hud-big big-num"><b id="turnsLeft">8</b></span>
+        </div>
+        <button id="resetBtn" class="btn small" type="button">↻ Reset Round</button>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="glass-card end-card">
+          <span class="glass-label">BADGE CLAIMED</span>
+          <div class="badge-wrap" aria-hidden="true">
+            <div class="badge-glow"></div>
+            <svg viewBox="0 0 120 120"><use href="#cascadeBadge"/></svg>
+          </div>
+          <h3>CASCADE BADGE CLAIMED!</h3>
+          <p>Three bank shots land on Starmie. Misty hands over the Cascade Badge and the pool gate to Cerulean opens!</p>
+          <div class="end-stats">
+            <div><b>3 / 3</b><span>BANK SHOTS</span></div>
+            <div><b id="winTurns">0</b><span>TURNS LEFT</span></div>
+          </div>
+          <a class="btn primary" id="nextLink" href="page6.html">Next Page ▶</a>
+        </div>
+      </div>
+
+      <!-- Lose screen -->
+      <div id="loseScreen" class="screen">
+        <div class="glass-card end-card lose-card">
+          <span class="glass-label">OUT OF TURNS</span>
+          <div class="lose-icon" aria-hidden="true">!</div>
+          <h3>OUT OF TURNS!</h3>
+          <p>Starmie still guards the centre pool. Bounce your hydro-volt shot off a wall or a bumper buoy first, then hit Starmie.</p>
+          <div class="end-stats">
+            <div><b id="loseBanks">0</b><span>BANK SHOTS / 3</span></div>
+          </div>
+          <button id="retryBtn" class="btn primary" type="button">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 5 — Current Bank Shot
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const TAU = Math.PI * 2;
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'The Cerulean Gym pool... Misty, I need the Cascade Badge to get to the next route.' },
+    { who: 'misty', name: 'MISTY',   text: 'Then you have to beat my Starmie. It guards the centre pool, right behind my whirlpool traps!' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika! Pika-pii!' },
+    { who: 'ash',   name: 'ASH',     text: 'So I cannot just shoot straight through! Then I will pull back and bank my hydro-volt shot off the pool walls and the bumper buoys.' },
+    { who: 'misty', name: 'MISTY',   text: 'Smart. Land 3 bank shots before your 8 turns run out, and the Cascade Badge is yours.' },
+    { who: 'ash',   name: 'ASH',     text: 'Pikachu, charge up the hydro-volt shot. Pull back, aim, and let it fly!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Take the Shot ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      layout();
+      resetRound();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const poolEl    = $('#pool');
+  const canvas    = $('#poolCanvas');
+  const ctx       = canvas.getContext('2d');
+  const hud       = $('#hud');
+  const feedbackEl = $('#feedback');
+  const bankCountEl = $('#bankCount');
+  const turnsEl   = $('#turnsLeft');
+  const lamps     = $$('#lampRow .lamp');
+  const resetBtn  = $('#resetBtn');
+  const winScreen = $('#winScreen');
+  const loseScreen = $('#loseScreen');
+  const winTurns  = $('#winTurns');
+  const loseBanks = $('#loseBanks');
+  const retryBtn  = $('#retryBtn');
+
+  /* ---------- Round rules ---------- */
+  const TURNS = 8;
+  const NEED  = 3;
+  const MIN_POWER = 0.14;
+  const DEFAULT_HINT = 'Pull back from the glowing ball and release. Bank off a wall or a buoy, then hit Starmie!';
+
+  const BUOY_SPOTS = [
+    { x: 0.21, y: 0.26 }, { x: 0.79, y: 0.26 },
+    { x: 0.13, y: 0.56 }, { x: 0.87, y: 0.56 },
+    { x: 0.50, y: 0.17 }
+  ];
+  const WHIRL_SPOTS = [
+    { x: 0.31, y: 0.70 }, { x: 0.50, y: 0.735 }, { x: 0.69, y: 0.70 }
+  ];
+
+  /* ---------- Mutable state ---------- */
+  let W = 0, H = 0, DPR = 1, S = 600;
+  let rink = { x: 0, y: 0, w: 0, h: 0 };
+  let ballR = 11, buoyR = 24, whirlR = 70, coreR = 24, starR = 38, starDraw = 94, maxPull = 130;
+  const home = { x: 0, y: 0 };
+  const starmie = { x: 0, y: 0, hitFlash: 0, spin: 0, spinDir: 1 };
+  const buoys = BUOY_SPOTS.map((s, i) => ({ x: 0, y: 0, pulse: 0, phase: i * 1.3 }));
+  const whirls = WHIRL_SPOTS.map((s, i) => ({ x: 0, y: 0, flare: 0, phase: i * 2.1 }));
+
+  let phase = 'intro';        // intro | ready | aiming | flying | resolve | win | lose
+  let bankHits = 0, turnsLeft = TURNS, bounces = 0, shotTime = 0;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0 };
+  let aim = null;             // { id, ax, ay, bx, by, power, dx, dy }
+  let trail = [];
+  let effects = [];
+  let floats = [];
+  let timers = [];
+  let winAge = 0;
+  let clock = 0;
+  let lastTs = 0;
+
+  const starImg = new Image();
+  starImg.src = 'assets/starmie.gif';
+
+  /* ---------- Layout ---------- */
+  function layout() {
+    const rect = poolEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    W = Math.round(rect.width);
+    H = Math.round(rect.height);
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const hudR = hud.getBoundingClientRect();
+    const topInset = Math.max(54, (hudR.bottom - rect.top) + 8);
+    const bottomInset = H < 420 ? 36 : 52;
+    const side = clamp(W * 0.012, 10, 18);
+    const top = Math.min(topInset, H * 0.34);
+    rink = { x: side, y: top, w: W - side * 2, h: Math.max(120, H - top - bottomInset) };
+    S = Math.min(rink.w, rink.h);
+    ballR = clamp(S * 0.017, 7.5, 13);
+    buoyR = clamp(S * 0.038, 13, 28);
+    whirlR = clamp(S * 0.1, 22, 66);
+    coreR = whirlR * 0.34;
+    starR = clamp(S * 0.062, 20, 44);
+    starDraw = starR * 2.45;
+    maxPull = clamp(S * 0.2, 76, 142);
+
+    home.x = rink.x + rink.w * 0.5;
+    home.y = rink.y + rink.h * 0.88;
+    starmie.x = rink.x + rink.w * 0.5;
+    starmie.y = rink.y + rink.h * 0.455;
+    buoys.forEach((b, i) => {
+      b.x = rink.x + rink.w * BUOY_SPOTS[i].x;
+      b.y = rink.y + rink.h * BUOY_SPOTS[i].y;
+    });
+    whirls.forEach((w, i) => {
+      w.x = rink.x + rink.w * WHIRL_SPOTS[i].x;
+      w.y = rink.y + rink.h * WHIRL_SPOTS[i].y;
+    });
+
+    if (phase === 'ready') {
+      ball.x = home.x; ball.y = home.y;
+    } else if (phase === 'aiming') {
+      cancelAim();
+    }
+  }
+
+  /* ---------- Small UI helpers ---------- */
+  function feedback(text, tone) {
+    feedbackEl.textContent = text;
+    feedbackEl.className = 'feedback ' + (tone || 'info');
+    void feedbackEl.offsetWidth;
+    feedbackEl.classList.add('pop');
+  }
+
+  function updateHud() {
+    bankCountEl.textContent = bankHits;
+    turnsEl.textContent = turnsLeft;
+    turnsEl.classList.toggle('low', turnsLeft <= 2);
+    lamps.forEach((l, i) => l.classList.toggle('on', i < bankHits));
+  }
+
+  function schedule(fn, ms) {
+    timers.push(setTimeout(fn, ms));
+  }
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  /* ---------- Effects ---------- */
+  function addRing(x, y, r0, r1, life, color, lw) {
+    effects.push({ type: 'ring', x: x, y: y, r0: r0, r1: r1, life: life, max: life, color: color || 'rgba(255,255,255,.9)', lw: lw || 3 });
+  }
+
+  function addSpark(x, y, count, color) {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * TAU + Math.random() * 0.6;
+      const sp = (0.35 + Math.random() * 0.75) * Math.max(90, S * 0.32);
+      effects.push({ type: 'spark', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.55 + Math.random() * 0.25, max: 0.8, color: color || '#ffffff' });
+    }
+  }
+
+  function addFloat(x, y, text, color) {
+    floats.push({ x: x, y: clamp(y, rink.y + 20, rink.y + rink.h - 10), text: text, color: color || '#ffffff', life: 1.3, max: 1.3 });
+  }
+
+  /* ---------- Aim and launch ---------- */
+  function toCanvas(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function updateAim(p) {
+    if (!aim) return;
+    const vx = p.x - aim.ax, vy = p.y - aim.ay;
+    const d = Math.hypot(vx, vy);
+    if (d < 0.001) {
+      aim.power = 0; aim.dx = 0; aim.dy = -1;
+      aim.bx = home.x; aim.by = home.y;
+      ball.x = home.x; ball.y = home.y;
+      return;
+    }
+    const k = Math.min(d, maxPull);
+    const nx = vx / d, ny = vy / d;
+    aim.dx = -nx; aim.dy = -ny;
+    aim.power = k / maxPull;
+    aim.bx = clamp(home.x + nx * k, rink.x + ballR + 2, rink.x + rink.w - ballR - 2);
+    aim.by = clamp(home.y + ny * k, rink.y + ballR + 2, rink.y + rink.h - ballR - 2);
+    ball.x = aim.bx; ball.y = aim.by;
+  }
+
+  function beginAim(e) {
+    if (phase !== 'ready') return;
+    e.preventDefault();
+    const p = toCanvas(e);
+    aim = { id: e.pointerId, ax: p.x, ay: p.y, bx: home.x, by: home.y, power: 0, dx: 0, dy: -1 };
+    phase = 'aiming';
+    poolEl.classList.remove('playing');
+    poolEl.classList.add('aiming');
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    updateAim(p);
+  }
+
+  function cancelAim() {
+    aim = null;
+    if (phase === 'aiming') phase = 'ready';
+    ball.x = home.x; ball.y = home.y; ball.vx = ball.vy = 0;
+    poolEl.classList.add('playing');
+    poolEl.classList.remove('aiming', 'flying');
+  }
+
+  function releaseAim() {
+    if (!aim) return;
+    const a = aim;
+    aim = null;
+    if (a.power < MIN_POWER) {
+      phase = 'ready';
+      ball.x = home.x; ball.y = home.y;
+      poolEl.classList.add('playing');
+      poolEl.classList.remove('aiming');
+      feedback('Pull back further to power up the shot!', 'warn');
+      return;
+    }
+    launch(a);
+  }
+
+  function launch(a) {
+    const speed = (0.5 + 0.72 * a.power) * S;
+    ball.x = home.x; ball.y = home.y;
+    ball.vx = a.dx * speed; ball.vy = a.dy * speed;
+    bounces = 0; shotTime = 0; trail = [];
+    phase = 'flying';
+    turnsLeft = Math.max(0, turnsLeft - 1);
+    updateHud();
+    poolEl.classList.remove('playing', 'aiming');
+    poolEl.classList.add('flying');
+    addRing(home.x, home.y, ballR * 0.6, ballR * 3.4, 0.4, 'rgba(255,255,255,.9)', 3);
+    feedback('Shot away! Bank it off a wall or a buoy, then hit Starmie.', 'info');
+  }
+
+  /* ---------- Shot physics ---------- */
+  const WALL_E = 0.94, BUOY_E = 0.94, DRAG = 0.42, PULL_ACC = 1.0;
+
+  function stepShot(dt) {
+    const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+    const h = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      if (phase !== 'flying') return;
+
+      // whirlpool pull
+      for (const w of whirls) {
+        const dx = w.x - ball.x, dy = w.y - ball.y, d = Math.hypot(dx, dy);
+        if (d < whirlR && d > 0.001) {
+          const f = PULL_ACC * S * (1 - d / whirlR) * h / d;
+          ball.vx += dx * f; ball.vy += dy * f;
+        }
+      }
+
+      // slow water drag
+      const damp = Math.exp(-DRAG * h);
+      ball.vx *= damp; ball.vy *= damp;
+      ball.x += ball.vx * h; ball.y += ball.vy * h;
+      shotTime += h;
+
+      // pool walls
+      if (ball.x - ballR < rink.x) {
+        ball.x = rink.x + ballR;
+        if (ball.vx < 0) { ball.vx = -ball.vx * WALL_E; onWall(); }
+      }
+      if (ball.x + ballR > rink.x + rink.w) {
+        ball.x = rink.x + rink.w - ballR;
+        if (ball.vx > 0) { ball.vx = -ball.vx * WALL_E; onWall(); }
+      }
+      if (ball.y - ballR < rink.y) {
+        ball.y = rink.y + ballR;
+        if (ball.vy < 0) { ball.vy = -ball.vy * WALL_E; onWall(); }
+      }
+      if (ball.y + ballR > rink.y + rink.h) {
+        ball.y = rink.y + rink.h - ballR;
+        if (ball.vy > 0) { ball.vy = -ball.vy * WALL_E; onWall(); }
+      }
+
+      // bumper buoys
+      for (const b of buoys) {
+        const dx = ball.x - b.x, dy = ball.y - b.y, d = Math.hypot(dx, dy), minD = ballR + buoyR;
+        if (d < minD) {
+          const nx = d > 0.001 ? dx / d : 0, ny = d > 0.001 ? dy / d : -1;
+          ball.x = b.x + nx * minD; ball.y = b.y + ny * minD;
+          const vn = ball.vx * nx + ball.vy * ny;
+          if (vn < 0) {
+            ball.vx -= (1 + BUOY_E) * vn * nx;
+            ball.vy -= (1 + BUOY_E) * vn * ny;
+            b.pulse = 1;
+            bounces++;
+            addRing(b.x, b.y, buoyR, buoyR * 2.1, 0.42, 'rgba(255,255,255,.95)', 3);
+            addSpark(b.x - nx * buoyR, b.y - ny * buoyR, 5, '#fff3a8');
+          }
+        }
+      }
+
+      // Starmie guards the centre
+      if (Math.hypot(ball.x - starmie.x, ball.y - starmie.y) < starR + ballR * 0.85) { onStarmieHit(); return; }
+
+      // whirlpool cores
+      for (const w of whirls) {
+        if (Math.hypot(ball.x - w.x, ball.y - w.y) < coreR) { onTrap(w); return; }
+      }
+
+      // slow ball or too long
+      const sp = Math.hypot(ball.vx, ball.vy);
+      if (sp < 0.075 * S || shotTime > 8) { onMiss(); return; }
+    }
+  }
+
+  function onWall() {
+    bounces++;
+    addRing(clamp(ball.x, rink.x + 2, rink.x + rink.w - 2), clamp(ball.y, rink.y + 2, rink.y + rink.h - 2), ballR * 0.5, ballR * 3, 0.32, 'rgba(255,255,255,.9)', 3);
+  }
+
+  function onStarmieHit() {
+    if (phase !== 'flying') return;
+    phase = 'resolve';
+    ball.vx = ball.vy = 0;
+    poolEl.classList.remove('flying');
+    starmie.hitFlash = 1;
+    if (bounces > 0) {
+      bankHits = Math.min(NEED, bankHits + 1);
+      updateHud();
+      addRing(starmie.x, starmie.y, starR * 0.7, starR * 2.6, 0.6, 'rgba(255,236,120,.95)', 5);
+      addRing(starmie.x, starmie.y, starR * 0.5, starR * 2.0, 0.75, 'rgba(255,255,255,.9)', 3);
+      addSpark(starmie.x, starmie.y, 12, '#ffe066');
+      addFloat(starmie.x, starmie.y - starR - 16, '+1 BANK SHOT!', '#fff3a8');
+      starmie.spin = 1;
+      starmie.spinDir = starmie.spinDir === 1 ? -1 : 1;
+      feedback('BANK SHOT ' + bankHits + ' of ' + NEED + '! Off ' + bounces + (bounces === 1 ? ' bounce' : ' bounces') + ' and into Starmie.', 'good');
+      if (bankHits >= NEED) schedule(winRound, 820);
+      else afterShot(900);
+    } else {
+      addRing(starmie.x, starmie.y, starR, starR * 1.8, 0.45, 'rgba(255,255,255,.95)', 4);
+      addFloat(starmie.x, starmie.y - starR - 16, 'DIRECT HIT — NO BANK', '#ffffff');
+      feedback('Direct hit! It does not count. Bounce the ball off a wall or a buoy first.', 'warn');
+      afterShot(950);
+    }
+  }
+
+  function onTrap(w) {
+    if (phase !== 'flying') return;
+    phase = 'resolve';
+    ball.vx = ball.vy = 0;
+    poolEl.classList.remove('flying');
+    w.flare = 1;
+    addRing(w.x, w.y, coreR, whirlR * 1.9, 0.65, 'rgba(255,255,255,.9)', 4);
+    addSpark(w.x, w.y, 8, '#bff4ff');
+    addFloat(w.x, w.y - whirlR - 8, 'WHIRLPOOL!', '#d8f8ff');
+    feedback('Swallowed by a whirlpool! Curve your shot around the traps.', 'warn');
+    afterShot(1000);
+  }
+
+  function onMiss() {
+    if (phase !== 'flying') return;
+    phase = 'resolve';
+    ball.vx = ball.vy = 0;
+    poolEl.classList.remove('flying');
+    addRing(ball.x, ball.y, ballR, ballR * 2.6, 0.45, 'rgba(255,255,255,.8)', 3);
+    addFloat(ball.x, ball.y - ballR - 12, 'MISSED', '#ffffff');
+    feedback('Missed! Bank the ball off a wall or a buoy into Starmie.', 'warn');
+    afterShot(900);
+  }
+
+  function afterShot(delay) {
+    if (turnsLeft <= 0) {
+      schedule(loseRound, delay + 120);
+    } else {
+      schedule(() => {
+        if (phase !== 'resolve') return;
+        phase = 'ready';
+        ball.x = home.x; ball.y = home.y; ball.vx = ball.vy = 0;
+        trail = [];
+        poolEl.classList.add('playing');
+        feedback(DEFAULT_HINT, 'info');
+      }, delay);
+    }
+  }
+
+  function winRound() {
+    if (phase === 'win') return;
+    phase = 'win';
+    aim = null;
+    winAge = 0;
+    poolEl.classList.remove('playing', 'aiming', 'flying');
+    winTurns.textContent = turnsLeft;
+    addFloat(starmie.x, starmie.y - starR - 54, 'CASCADE BADGE!', '#ffe066');
+    feedback('Three bank shots! The Cascade Badge is yours!', 'good');
+    schedule(() => { winScreen.classList.add('show'); }, 1500);
+  }
+
+  function loseRound() {
+    if (phase === 'lose' || phase === 'win') return;
+    phase = 'lose';
+    aim = null;
+    loseBanks.textContent = bankHits + ' / ' + NEED;
+    loseScreen.classList.add('show');
+  }
+
+  function resetRound() {
+    clearTimers();
+    winScreen.classList.remove('show');
+    loseScreen.classList.remove('show');
+    bankHits = 0; turnsLeft = TURNS; bounces = 0; shotTime = 0;
+    phase = 'ready';
+    aim = null;
+    trail = []; effects = []; floats = [];
+    winAge = 0;
+    ball.x = home.x; ball.y = home.y; ball.vx = ball.vy = 0;
+    starmie.hitFlash = 0; starmie.spin = 0;
+    buoys.forEach(b => { b.pulse = 0; });
+    whirls.forEach(w => { w.flare = 0; });
+    poolEl.classList.remove('aiming', 'flying');
+    poolEl.classList.add('playing');
+    updateHud();
+    feedback(DEFAULT_HINT, 'info');
+  }
+
+  /* ---------- Drawing: pool water ---------- */
+  function roundRect(x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.arcTo(x + w, y, x + w, y + rr, rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+    ctx.lineTo(x + rr, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rr, rr);
+    ctx.lineTo(x, y + rr);
+    ctx.arcTo(x, y, x + rr, y, rr);
+    ctx.closePath();
+  }
+
+  const bubbles = [];
+  for (let i = 0; i < 18; i++) {
+    bubbles.push({ x: (i * 0.618 + 0.13) % 1, y: (i * 0.37 + 0.05) % 1, r: 2 + (i % 4) * 1.2, sp: 0.02 + (i % 5) * 0.006 });
+  }
+  const LANE_COLORS = ['#ff5d5d', '#ffffff', '#2468d8', '#ffd447'];
+
+  function drawLaneRope(x, t) {
+    const r = clamp(rink.w * 0.0028, 2.4, 4);
+    const step = r * 2 + 6;
+    const y0 = rink.y + 14, y1 = rink.y + rink.h - 14;
+    let n = 0;
+    ctx.globalAlpha = 0.92;
+    for (let y = y0; y <= y1; y += step, n++) {
+      ctx.fillStyle = LANE_COLORS[n % 4];
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.lineWidth = r * 1.15;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - r * 2.6, y0 - 6); ctx.lineTo(x + r * 2.6, y0 - 6);
+    ctx.moveTo(x - r * 2.6, y1 + 6); ctx.lineTo(x + r * 2.6, y1 + 6);
+    ctx.stroke();
+  }
+
+  function drawWater(t) {
+    // deck outside the pool
+    ctx.fillStyle = '#0b76c2';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.05)';
+    for (let y = 0; y < H; y += 34) ctx.fillRect(0, y + ((t * 6) % 34), W, 1.5);
+
+    const R = clamp(S * 0.035, 12, 24);
+    ctx.save();
+    roundRect(rink.x, rink.y, rink.w, rink.h, R);
+    ctx.clip();
+
+    const g = ctx.createLinearGradient(rink.x, rink.y, rink.x + rink.w * 0.3, rink.y + rink.h);
+    g.addColorStop(0, '#6ee6fb');
+    g.addColorStop(0.45, '#25b4ef');
+    g.addColorStop(1, '#0f8fdc');
+    ctx.fillStyle = g;
+    ctx.fillRect(rink.x, rink.y, rink.w, rink.h);
+
+    // slow diagonal shimmer bands
+    ctx.save();
+    ctx.globalAlpha = 0.1;
+    ctx.fillStyle = '#ffffff';
+    for (let k = 0; k < 4; k++) {
+      const off = ((t * 26 + k * rink.w * 0.42) % (rink.w * 1.6)) - rink.w * 0.35;
+      ctx.beginPath();
+      ctx.moveTo(rink.x + off, rink.y);
+      ctx.lineTo(rink.x + off + rink.w * 0.12, rink.y);
+      ctx.lineTo(rink.x + off + rink.w * 0.02, rink.y + rink.h);
+      ctx.lineTo(rink.x + off - rink.w * 0.1, rink.y + rink.h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // lane ropes
+    for (let i = 1; i < 6; i++) drawLaneRope(rink.x + rink.w * i / 6, t);
+
+    // caustic ripple lines
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 6; k++) {
+      ctx.strokeStyle = 'rgba(255,255,255,' + (k % 2 ? 0.07 : 0.11) + ')';
+      ctx.lineWidth = k % 2 ? 2 : 3.5;
+      ctx.beginPath();
+      const baseY = rink.y + rink.h * (k + 0.5) / 6.2 + Math.sin(t * 0.6 + k) * 8;
+      const amp = 12 * Math.sin(t * 0.25 + k * 0.5 + 1);
+      for (let x = rink.x; x <= rink.x + rink.w + 20; x += 24) {
+        const y = baseY + Math.sin(x * 0.012 + t * (0.9 + k * 0.12) + k * 1.7) * amp + Math.sin(x * 0.021 - t * 0.7 + k) * 5;
+        if (x === rink.x) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // drifting bubbles
+    for (const b of bubbles) {
+      const yy = ((b.y - t * b.sp) % 1 + 1) % 1;
+      const bx = rink.x + b.x * rink.w + Math.sin(t * 1.3 + b.x * 20) * 6;
+      const by = rink.y + yy * rink.h;
+      ctx.strokeStyle = 'rgba(255,255,255,.5)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(bx, by, b.r, 0, TAU);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.22)';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // white foam coping border
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(3,50,95,.45)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 3;
+    roundRect(rink.x, rink.y, rink.w, rink.h, R);
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(255,255,255,.96)';
+    ctx.stroke();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    roundRect(rink.x - 5, rink.y - 5, rink.w + 10, rink.h + 10, R + 5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- Drawing: whirlpool traps ---------- */
+  function drawWhirl(w, t) {
+    const R = whirlR * (1 + 0.08 * w.flare);
+    const x = w.x, y = w.y;
+    const g = ctx.createRadialGradient(x, y, R * 0.15, x, y, R * 1.15);
+    g.addColorStop(0, 'rgba(4,48,116,.9)');
+    g.addColorStop(0.42, 'rgba(10,86,170,.6)');
+    g.addColorStop(0.8, 'rgba(95,215,250,.24)');
+    g.addColorStop(1, 'rgba(95,215,250,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, R * 1.15, 0, TAU);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(t * 1.5 + w.phase);
+    ctx.lineCap = 'round';
+    for (let a = 0; a < 3; a++) {
+      ctx.strokeStyle = 'rgba(255,255,255,' + (a === 0 ? 0.82 : 0.5) + ')';
+      ctx.lineWidth = Math.max(2.4, R * 0.075);
+      ctx.beginPath();
+      for (let s = 0; s <= 22; s++) {
+        const p = s / 22;
+        const ang = a * TAU / 3 + p * 2.4;
+        const rad = R * (0.28 + 0.66 * p);
+        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // dark core
+    const cg = ctx.createRadialGradient(x, y, 0, x, y, coreR * 1.2);
+    cg.addColorStop(0, '#021a44');
+    cg.addColorStop(0.7, '#07387c');
+    cg.addColorStop(1, 'rgba(7,56,124,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(x, y, coreR * 1.2, 0, TAU);
+    ctx.fill();
+
+    // orbiting foam dot
+    const fa = -t * 3 + w.phase;
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(fa) * coreR * 0.45, y + Math.sin(fa) * coreR * 0.45, Math.max(2, R * 0.05), 0, TAU);
+    ctx.fill();
+
+    // dashed edge
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-t * 0.6);
+    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([R * 0.24, R * 0.18]);
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- Drawing: bumper buoys ---------- */
+  function drawBuoy(b, t) {
+    const R = buoyR * (1 + 0.14 * b.pulse);
+    const bob = Math.sin(t * 2.2 + b.phase) * Math.min(2.5, R * 0.08);
+    const x = b.x, y = b.y + bob;
+
+    // water ripple ring
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.35 + 0.55 * b.pulse) + ')';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, R + 5 + (1 - b.pulse) * 9 + Math.sin(t * 2 + b.phase) * 1.5, 0, TAU);
+    ctx.stroke();
+
+    // red buoy body
+    const g = ctx.createRadialGradient(x - R * 0.35, y - R * 0.4, R * 0.1, x, y, R * 1.05);
+    g.addColorStop(0, '#ff9c91');
+    g.addColorStop(0.5, '#ff5a4f');
+    g.addColorStop(1, '#bf2c28');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, R, 0, TAU);
+    ctx.fill();
+
+    // white centre band
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, R, 0, TAU);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.fillRect(x - R, y - R * 0.24, R * 2, R * 0.48);
+    ctx.restore();
+
+    // white rim
+    ctx.lineWidth = Math.max(2.5, R * 0.14);
+    ctx.strokeStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, R - ctx.lineWidth / 2, 0, TAU);
+    ctx.stroke();
+
+    // yellow bumper cap
+    ctx.fillStyle = '#ffd447';
+    ctx.beginPath();
+    ctx.arc(x, y, R * 0.34, 0, TAU);
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, R * 0.08);
+    ctx.strokeStyle = '#a8531c';
+    ctx.stroke();
+
+    // shine
+    ctx.fillStyle = 'rgba(255,255,255,.7)';
+    ctx.beginPath();
+    ctx.ellipse(x - R * 0.38, y - R * 0.42, R * 0.22, R * 0.12, -0.6, 0, TAU);
+    ctx.fill();
+  }
+
+  /* ---------- Drawing: Starmie ---------- */
+  function drawStarmie(t) {
+    const bob = Math.sin(t * 2) * Math.min(3, S * 0.005);
+    const gr = starR + ballR * 0.9;
+
+    // guard ring
+    ctx.save();
+    ctx.translate(starmie.x, starmie.y);
+    ctx.rotate(t * 0.35);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([gr * 0.34, gr * 0.26]);
+    ctx.beginPath();
+    ctx.arc(0, 0, gr, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+
+    // golden glow
+    const gg = ctx.createRadialGradient(starmie.x, starmie.y, starR * 0.4, starmie.x, starmie.y, gr * 1.3);
+    gg.addColorStop(0, 'rgba(255,230,120,.38)');
+    gg.addColorStop(0.6, 'rgba(255,200,80,.15)');
+    gg.addColorStop(1, 'rgba(255,200,80,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath();
+    ctx.arc(starmie.x, starmie.y, gr * 1.3, 0, TAU);
+    ctx.fill();
+
+    // sprite (spins on a hit)
+    if (starImg.complete && starImg.naturalWidth) {
+      const scale = 1 + 0.16 * starmie.hitFlash;
+      ctx.save();
+      ctx.translate(starmie.x, starmie.y + bob);
+      if (starmie.spin > 0) ctx.rotate((1 - starmie.spin) * TAU * starmie.spinDir);
+      ctx.scale(scale, scale);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(starImg, -starDraw / 2, -starDraw / 2, starDraw, starDraw);
+      ctx.imageSmoothingEnabled = true;
+      ctx.restore();
+    }
+
+    // red core gem
+    const pulse = 0.8 + 0.2 * Math.sin(t * 4);
+    const cg = ctx.createRadialGradient(starmie.x, starmie.y + bob, 0, starmie.x, starmie.y + bob, starR * 0.42);
+    cg.addColorStop(0, 'rgba(255,240,240,' + pulse + ')');
+    cg.addColorStop(0.45, 'rgba(255,90,110,.85)');
+    cg.addColorStop(1, 'rgba(255,90,110,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(starmie.x, starmie.y + bob, starR * 0.42, 0, TAU);
+    ctx.fill();
+
+    // hit flash ring
+    if (starmie.hitFlash > 0) {
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.85 * starmie.hitFlash) + ')';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(starmie.x, starmie.y, gr + (1 - starmie.hitFlash) * 26, 0, TAU);
+      ctx.stroke();
+    }
+  }
+
+  /* ---------- Drawing: launch pad and hydro-volt orb ---------- */
+  function drawPad(t) {
+    const r = ballR * 2.1;
+    ctx.save();
+    ctx.translate(home.x, home.y);
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([r * 0.5, r * 0.35]);
+    ctx.lineDashOffset = t * 12;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // chevrons pointing up the pool
+    ctx.strokeStyle = 'rgba(255,255,255,.75)';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 2; k++) {
+      const yy = r + 9 + k * 8;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.42, yy + 5); ctx.lineTo(0, yy); ctx.lineTo(r * 0.42, yy + 5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawOrb(x, y, r, t, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+
+    // aqua halo
+    let g = ctx.createRadialGradient(x, y, r * 0.4, x, y, r * 2.7);
+    g.addColorStop(0, 'rgba(110,235,255,.65)');
+    g.addColorStop(0.5, 'rgba(70,200,255,.25)');
+    g.addColorStop(1, 'rgba(70,200,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2.7, 0, TAU);
+    ctx.fill();
+
+    // water body
+    g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.35, '#9df3ff');
+    g.addColorStop(0.75, '#23b6f2');
+    g.addColorStop(1, '#0a6fc4');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TAU);
+    ctx.fill();
+
+    // volt core
+    g = ctx.createRadialGradient(x, y, 0, x, y, r * 0.62);
+    g.addColorStop(0, '#fffbe0');
+    g.addColorStop(0.45, '#ffe45c');
+    g.addColorStop(1, 'rgba(255,210,60,.15)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.62, 0, TAU);
+    ctx.fill();
+
+    // electric zigzag arcs
+    ctx.strokeStyle = 'rgba(255,244,150,.95)';
+    ctx.lineWidth = Math.max(1.5, r * 0.16);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let a = 0; a < 3; a++) {
+      const base = t * 7 + a * TAU / 3;
+      ctx.beginPath();
+      for (let s = 0; s <= 4; s++) {
+        const ang = base + s * 0.24 * (a % 2 ? 1 : -1);
+        const rad = r * (1.15 + (s % 2 ? 0.38 : 0.06) + 0.05 * Math.sin(t * 13 + a * 2 + s));
+        const px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // highlight
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.32, y - r * 0.38, r * 0.22, r * 0.12, -0.6, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------- Drawing: aim guide ---------- */
+  function raycast(ox, oy, dx, dy, maxLen) {
+    let t = maxLen;
+    if (dx > 1e-6) t = Math.min(t, (rink.x + rink.w - ballR - ox) / dx);
+    else if (dx < -1e-6) t = Math.min(t, (rink.x + ballR - ox) / dx);
+    if (dy > 1e-6) t = Math.min(t, (rink.y + rink.h - ballR - oy) / dy);
+    else if (dy < -1e-6) t = Math.min(t, (rink.y + ballR - oy) / dy);
+    t = Math.max(0, t);
+
+    const circles = [];
+    for (const b of buoys) circles.push({ x: b.x, y: b.y, r: buoyR + ballR });
+    circles.push({ x: starmie.x, y: starmie.y, r: starR + ballR * 0.85 });
+    for (const w of whirls) circles.push({ x: w.x, y: w.y, r: coreR });
+
+    for (const c of circles) {
+      const cx = c.x - ox, cy = c.y - oy;
+      const proj = cx * dx + cy * dy;
+      if (proj <= 0) continue;
+      const perp2 = cx * cx + cy * cy - proj * proj;
+      const rr = c.r * c.r;
+      if (perp2 > rr) continue;
+      const tt = proj - Math.sqrt(rr - perp2);
+      if (tt > 0 && tt < t) t = tt;
+    }
+    return { x: ox + dx * t, y: oy + dy * t, dist: t };
+  }
+
+  function drawAim(t) {
+    if (phase !== 'aiming' || !aim || aim.power <= 0) return;
+    const dx = aim.dx, dy = aim.dy;
+    const hit = raycast(home.x, home.y, dx, dy, S * 1.5);
+    const lineStart = ballR * 1.5;
+    const low = aim.power < MIN_POWER;
+
+    // slingshot band from the pad to the pulled ball
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.lineWidth = Math.max(3, ballR * 0.36);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(home.x, home.y);
+    ctx.lineTo(aim.bx, aim.by);
+    ctx.stroke();
+
+    // dotted aim line to the first contact
+    ctx.strokeStyle = low ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.92)';
+    ctx.lineWidth = Math.max(3, ballR * 0.32);
+    ctx.setLineDash([2, Math.max(9, ballR * 1.1)]);
+    ctx.beginPath();
+    ctx.moveTo(home.x + dx * lineStart, home.y + dy * lineStart);
+    ctx.lineTo(hit.x, hit.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // contact ring
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(hit.x, hit.y, 8 + 2 * Math.sin(t * 6), 0, TAU);
+    ctx.stroke();
+
+    // arrow head along the line
+    const f = hit.dist > 70 ? 0.55 : 0.4;
+    const ax = home.x + (hit.x - home.x) * f;
+    const ay = home.y + (hit.y - home.y) * f;
+    ctx.save();
+    ctx.translate(ax, ay);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-9, -9); ctx.lineTo(1, 0); ctx.lineTo(-9, 9);
+    ctx.stroke();
+    ctx.restore();
+
+    // power ring around the pulled ball
+    ctx.strokeStyle = low ? 'rgba(255,154,143,.95)' : (aim.power > 0.72 ? '#ffd447' : '#8fe9ff');
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(aim.bx, aim.by, ballR + 8, -Math.PI / 2, -Math.PI / 2 + TAU * aim.power);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- Drawing: effects, floats, win rings ---------- */
+  function updateEffects(dt) {
+    for (let i = effects.length - 1; i >= 0; i--) {
+      const e = effects[i];
+      e.life -= dt;
+      if (e.type === 'spark') {
+        e.x += e.vx * dt; e.y += e.vy * dt;
+        e.vx *= 0.95; e.vy *= 0.95;
+      }
+      if (e.life <= 0) effects.splice(i, 1);
+    }
+    for (let i = floats.length - 1; i >= 0; i--) {
+      floats[i].life -= dt;
+      if (floats[i].life <= 0) floats.splice(i, 1);
+    }
+  }
+
+  function drawEffects() {
+    for (const e of effects) {
+      const p = 1 - e.life / e.max;
+      const a = Math.max(0, e.life / e.max);
+      if (e.type === 'ring') {
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = e.color;
+        ctx.lineWidth = e.lw * (0.5 + 0.5 * a);
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r0 + (e.r1 - e.r0) * p, 0, TAU);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, Math.max(2.5, ballR * 0.32), 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawFloats() {
+    for (const f of floats) {
+      const p = 1 - f.life / f.max;
+      const size = clamp(S * 0.038, 17, 28);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, f.life / 0.35);
+      ctx.font = '400 ' + size + 'px "Lilita One", "Trebuchet MS", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#06466f';
+      const y = f.y - p * 36;
+      const x = clamp(f.x, rink.x + 90, rink.x + rink.w - 90);
+      ctx.strokeText(f.text, x, y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, x, y);
+      ctx.restore();
+    }
+  }
+
+  function drawWinRings() {
+    if (phase !== 'win') return;
+    ctx.save();
+    for (let k = 0; k < 3; k++) {
+      const a = ((winAge * 1.5 + k / 3) % 1 + 1) % 1;
+      const r = starR + a * S * 0.6;
+      ctx.globalAlpha = (1 - a) * 0.6;
+      ctx.strokeStyle = k % 2 ? '#ffe066' : '#ffffff';
+      ctx.lineWidth = 5 * (1 - a) + 1.5;
+      ctx.beginPath();
+      ctx.arc(starmie.x, starmie.y, r, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- Trail ---------- */
+  function pushTrail() {
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 15) trail.shift();
+  }
+
+  function drawTrail() {
+    const n = trail.length;
+    if (!n) return;
+    for (let i = 0; i < n; i++) {
+      const p = (i + 1) / n;
+      const pt = trail[i];
+      ctx.fillStyle = 'rgba(150,240,255,' + (p * 0.5) + ')';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, ballR * (0.3 + 0.7 * p), 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,242,160,' + (p * 0.55) + ')';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, ballR * (0.14 + 0.32 * p), 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  /* ---------- Main loop ---------- */
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!lastTs) lastTs = ts;
+    let dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (!(dt > 0)) dt = 0;
+    if (dt > 0.05) dt = 0.05;
+    if (!W || !H) return;
+    clock += dt;
+
+    // state decay
+    starmie.hitFlash = Math.max(0, starmie.hitFlash - dt / 0.5);
+    starmie.spin = Math.max(0, starmie.spin - dt / 0.75);
+    for (const b of buoys) b.pulse = Math.max(0, b.pulse - dt / 0.38);
+    for (const w of whirls) w.flare = Math.max(0, w.flare - dt / 0.6);
+    if (phase === 'win') winAge += dt;
+
+    if (phase === 'flying') {
+      stepShot(dt);
+      if (phase === 'flying' || phase === 'resolve') pushTrail();
+    }
+    updateEffects(dt);
+
+    // draw the pool scene
+    drawWater(clock);
+    for (const w of whirls) drawWhirl(w, clock);
+    for (const b of buoys) drawBuoy(b, clock);
+    drawPad(clock);
+    drawStarmie(clock);
+    drawWinRings();
+
+    if (phase === 'flying') {
+      drawTrail();
+      drawOrb(ball.x, ball.y, ballR, clock, 1);
+    } else if (phase === 'ready') {
+      drawOrb(home.x, home.y + Math.sin(clock * 2.4) * Math.min(2, ballR * 0.16), ballR, clock, 1);
+    }
+    drawAim(clock);
+    if (phase === 'aiming' && aim) {
+      drawOrb(aim.bx, aim.by, ballR, clock, 1);
+    }
+
+    drawEffects();
+    drawFloats();
+  }
+
+  /* ---------- Input ---------- */
+  canvas.addEventListener('pointerdown', beginAim);
+  canvas.addEventListener('pointermove', e => {
+    if (phase === 'aiming' && aim && e.pointerId === aim.id) {
+      e.preventDefault();
+      updateAim(toCanvas(e));
+    }
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (phase === 'aiming' && aim && e.pointerId === aim.id) {
+      e.preventDefault();
+      updateAim(toCanvas(e));
+      releaseAim();
+    }
+  });
+  canvas.addEventListener('pointercancel', e => {
+    if (phase === 'aiming' && aim && e.pointerId === aim.id) cancelAim();
+  });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && phase === 'aiming') cancelAim();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (phase !== 'intro') resetRound();
+  });
+  retryBtn.addEventListener('click', () => { resetRound(); });
+
+  window.addEventListener('resize', () => {
+    if (phase !== 'intro') layout();
+  });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => {
+      if (phase !== 'intro' && poolEl.clientWidth > 0) layout();
+    });
+    ro.observe(poolEl);
+    ro.observe(hud);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (phase !== 'intro') layout();
+    });
+  }
+
+  renderIntro();
+  requestAnimationFrame(frame);
+  console.log(
+    '%c🌊 POKéMON ESCAPE %c Page 5 loaded ',
+    'background:#17a9ea;color:#fff;font-weight:900;padding:3px 6px;border-radius:4px 0 0 4px;',
+    'background:#07395c;color:#e9fbff;padding:3px 6px;border-radius:0 4px 4px 0;'
+  );
+})();
+</script>
+</body>
+</html>

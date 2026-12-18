@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 13 — Expose Giovanni</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — classified noir dossier palette
+     ============================================================ */
+  :root {
+    --noir-950: #100d0a;
+    --noir-900: #1b1611;
+    --noir-800: #2a221a;
+    --wood-700: #4a3220;
+    --wood-500: #6b4a2c;
+    --manila-100: #f1e3c2;
+    --manila-200: #e6d2a6;
+    --manila-300: #d4b981;
+    --ink: #2a2016;
+    --ink-soft: #57462f;
+    --crimson: #a3141f;
+    --crimson-deep: #6d0a13;
+    --string: #d21f2a;
+    --cork: #b9854e;
+    --cork-2: #a06f3e;
+    --mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', 'Courier New', monospace;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--manila-100);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--noir-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button, input { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — dark walnut desk with a crimson file tab
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 70; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #3a2a1c 0%, #231810 60%, #17100b 100%);
+    border-bottom: 4px solid var(--crimson);
+    box-shadow: 0 3px 0 #0a0705, 0 10px 24px rgba(0, 0, 0, .55);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--manila-200) 0 18px, transparent 18px 40px);
+    opacity: .45; pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .folder-mark {
+    width: 38px; height: 34px; flex: 0 0 auto; position: relative; border-radius: 3px 6px 6px 6px;
+    background: linear-gradient(180deg, #f1e3c2 0%, #d4b981 100%);
+    border: 2px solid #5a4222; box-shadow: 3px 3px 0 #0a0705;
+  }
+  .brand .folder-mark::before {
+    content: ""; position: absolute; left: -2px; top: -8px; width: 18px; height: 10px; border-radius: 4px 4px 0 0;
+    background: #f1e3c2; border: 2px solid #5a4222; border-bottom: none;
+  }
+  .brand .folder-mark::after {
+    content: "TOP SECRET"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-7deg);
+    font-family: var(--mono); font-weight: 800; font-size: 5px; letter-spacing: .4px; color: #a3141f; white-space: nowrap;
+    border: 1px solid #a3141f; padding: 1px 2px;
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: var(--manila-100); text-shadow: 0 2px 0 #0a0705;
+  }
+  .brand-name em { font-style: normal; color: #e8b95c; }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--mono); font-weight: 700; font-size: 9.5px;
+    letter-spacing: 1px; color: #cdb384; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: .6px; color: var(--ink);
+    background: linear-gradient(180deg, #f1e3c2, #d9c091); border: 2px solid #5a4222; padding: 5px 11px; border-radius: 3px;
+    box-shadow: 0 2px 0 #0a0705;
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #ffe6d6; letter-spacing: .5px;
+    background: linear-gradient(180deg, #c7202d, #8f0f1b); border: 2px solid #4a050c; border-radius: 4px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #4a050c; transform: rotate(-1.5deg);
+  }
+
+  /* ============================================================
+     SCENES + BUTTONS
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .4s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: 1px;
+    color: #fff3e2; background: linear-gradient(180deg, #c7202d, #8f0f1b);
+    border: 2px solid #4a050c; border-radius: 6px; padding: 9px 20px; cursor: pointer;
+    box-shadow: 0 4px 0 #4a050c, 0 8px 14px rgba(0, 0, 0, .4);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none; text-transform: uppercase;
+  }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a050c; }
+  .btn.small { font-size: 13px; padding: 7px 13px; }
+  .btn.ghost { color: var(--ink); background: linear-gradient(180deg, #f6ecd2, #dcc79b); border-color: #5a4222; box-shadow: 0 4px 0 #5a4222; }
+  .btn.ghost:active { box-shadow: 0 1px 0 #5a4222; }
+
+  /* ============================================================
+     DESK BACKDROP
+     ============================================================ */
+  .case {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+    background:
+      radial-gradient(70% 50% at 50% 0%, rgba(255, 220, 150, .16) 0%, rgba(255, 220, 150, 0) 70%),
+      repeating-linear-gradient(92deg, rgba(0, 0, 0, .28) 0 2px, transparent 2px 11px),
+      linear-gradient(180deg, #3a2a1c 0%, #241a12 55%, #140e0a 100%);
+  }
+  .case::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 74px),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 140px);
+  }
+
+  /* ============================================================
+     INTRO SCENE — manila folder on the desk
+     ============================================================ */
+  .intro-case { align-items: center; }
+  .folder {
+    position: relative; z-index: 4; margin-top: 14px; text-align: center;
+    padding: 10px 38px 12px; border-radius: 6px; background: linear-gradient(180deg, #f3e6c7, #dcc592);
+    color: var(--ink); border: 2px solid #5a4222;
+    box-shadow: 0 5px 0 #2a1c0f, 0 14px 26px rgba(0, 0, 0, .5);
+    transform: rotate(-1.2deg);
+  }
+  .folder::before {
+    content: ""; position: absolute; left: -3px; top: -14px; width: 120px; height: 16px; border-radius: 6px 8px 0 0;
+    background: #e6d2a6; border: 2px solid #5a4222; border-bottom: none;
+  }
+  .folder h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3.3vw, 35px); letter-spacing: 1.6px; line-height: 1; color: var(--ink); }
+  .folder small { display: block; margin-top: 7px; font-family: var(--mono); font-weight: 700; font-size: clamp(8px, 1vw, 10.5px); letter-spacing: 1.2px; color: var(--crimson-deep); }
+  .folder .redact { display: inline-block; background: #17120d; color: transparent; padding: 0 14px; border-radius: 1px; user-select: none; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: sepia(.5) contrast(1.08) drop-shadow(0 6px 6px rgba(0, 0, 0, .55)); }
+  .cast figcaption { margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #e8d3a8; text-shadow: 0 1px 0 #000; }
+  .cast .c-ash  { left: 8%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika { left: 26%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 2.4s ease-in-out infinite alternate; }
+  .cast .c-gio  { right: 8%; bottom: 9%; width: clamp(78px, 11vw, 134px); }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  .memo-card {
+    position: relative; z-index: 5; width: min(850px, 94%); margin: 0 auto 16px; padding: 13px 20px 15px;
+    color: var(--ink);
+    background:
+      linear-gradient(90deg, rgba(163, 20, 31, .5) 0 2px, transparent 2px 22px),
+      repeating-linear-gradient(180deg, rgba(120, 85, 40, .16) 0 1px, transparent 1px 27px),
+      linear-gradient(180deg, #f6ecd2 0%, #e5d3aa 100%);
+    border: 2px solid #5a4222; border-radius: 5px;
+    box-shadow: 0 7px 0 #2a1c0f, 0 18px 30px rgba(0, 0, 0, .55), inset 0 0 34px rgba(140, 95, 40, .25);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .memo-card::before {
+    content: ""; position: absolute; left: 50%; top: -11px; width: 92px; height: 20px; margin-left: -46px;
+    background: repeating-linear-gradient(90deg, rgba(190, 165, 115, .9) 0 5px, rgba(165, 140, 95, .9) 5px 10px);
+    transform: rotate(-2deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); opacity: .9;
+  }
+  .who {
+    align-self: flex-start; font-family: var(--mono); font-weight: 800; font-size: 10px; letter-spacing: .8px;
+    padding: 5px 9px 4px; border-radius: 2px; color: #fff3e2; background: var(--crimson);
+  }
+  .who.pika { background: #8a6a1c; }
+  .who.gio  { background: #1b1611; color: #e8d3a8; }
+  .memo-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; flex: 1 1 auto; }
+  .memo-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE
+     ============================================================ */
+  .case-main {
+    position: relative; z-index: 5; flex: 1 1 auto; min-height: 0;
+    display: flex; gap: 10px; padding: 10px 12px 4px;
+  }
+
+  /* Dossier (memos + rune key) */
+  .dossier {
+    flex: 0 0 clamp(280px, 31vw, 392px); min-height: 0; overflow: auto;
+    display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 10px;
+    background:
+      repeating-linear-gradient(0deg, rgba(120, 85, 40, .1) 0 1px, transparent 1px 24px),
+      linear-gradient(180deg, #f1e3c2 0%, #dcc592 100%);
+    color: var(--ink); border: 2px solid #5a4222; border-radius: 6px;
+    box-shadow: 0 6px 0 #2a1c0f, 0 14px 24px rgba(0, 0, 0, .45), inset 0 0 28px rgba(140, 95, 40, .25);
+  }
+  .dossier-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-family: var(--mono); font-weight: 800; font-size: 10px; letter-spacing: .8px; color: var(--crimson-deep);
+    border-bottom: 2px dashed rgba(90, 66, 34, .5); padding-bottom: 5px;
+  }
+  .dossier-head small { font-size: 8.5px; color: #5a4222; letter-spacing: .4px; }
+  .rune-key {
+    font-family: var(--mono); font-weight: 700; font-size: 8.5px; line-height: 1.55; color: #3a2c1a;
+    background: rgba(42, 32, 22, .1); border: 1px solid rgba(90, 66, 34, .4); border-radius: 4px; padding: 4px 6px;
+    word-spacing: 2px;
+  }
+  .rune-key b { color: var(--crimson-deep); font-weight: 800; }
+  .memo {
+    position: relative; padding: 7px 9px 7px 11px; background: #fbf4e2; border: 1.5px solid #8a6c42; border-left: 5px solid var(--crimson);
+    border-radius: 3px; box-shadow: 0 2px 0 rgba(90, 66, 34, .4);
+  }
+  .memo-no { display: block; font-family: var(--mono); font-weight: 800; font-size: 8px; letter-spacing: .8px; color: #7a5a30; margin-bottom: 2px; }
+  .memo-cipher { display: block; font-family: var(--mono); font-weight: 800; font-size: clamp(10.5px, 1.1vw, 13px); letter-spacing: .4px; line-height: 1.45; color: #1f170e; word-break: break-word; }
+
+  /* Corkboard */
+  .board-side { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cork {
+    position: relative; flex: 1 1 auto; min-height: 170px; display: flex; gap: clamp(5px, .8vw, 10px);
+    padding: 8px clamp(6px, .8vw, 10px) 10px; border-radius: 6px; border: 8px solid #4a3018; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 220, 160, .18) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 60%, rgba(0, 0, 0, .22) 0 2px, transparent 3px),
+      radial-gradient(circle at 40% 80%, rgba(255, 220, 160, .12) 0 2px, transparent 3px),
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 6px),
+      linear-gradient(160deg, var(--cork) 0%, var(--cork-2) 55%, #8a5c30 100%);
+    background-size: 34px 34px, 46px 46px, 58px 58px, auto, auto;
+    box-shadow: inset 0 0 34px rgba(0, 0, 0, .55), 0 6px 0 #1e130a, 0 14px 24px rgba(0, 0, 0, .5);
+    touch-action: none; user-select: none;
+  }
+  .strings { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+  .string { fill: none; stroke: var(--string); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .55)); }
+  .string.temp { stroke-dasharray: 6 5; opacity: .9; }
+  .pin { fill: #f1e3c2; stroke: #7a0d16; stroke-width: 2.5; }
+
+  .col { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .col-head {
+    flex: 0 0 auto; text-align: center; font-family: var(--mono); font-weight: 800; font-size: clamp(7px, .8vw, 9px);
+    letter-spacing: .6px; color: #fff3e2; background: rgba(27, 22, 17, .78); border-radius: 3px; padding: 3px 2px;
+    border: 1px solid rgba(241, 227, 194, .35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .col-cards { flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: repeat(4, 1fr); gap: clamp(5px, .9vh, 9px); }
+
+  .card {
+    position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 9px 6px 5px; border-radius: 3px; cursor: grab; touch-action: none;
+    background: linear-gradient(180deg, #fffaf0 0%, #efe0bd 100%); color: #241a10;
+    border: 1.5px solid #8a6c42; box-shadow: 0 3px 0 rgba(40, 25, 10, .55), 0 5px 8px rgba(0, 0, 0, .35);
+    font-family: var(--mono); font-weight: 800; font-size: clamp(9px, 1.05vw, 12.5px); line-height: 1.15; letter-spacing: .2px;
+    word-break: break-word; overflow: hidden;
+    transition: transform .1s ease, box-shadow .1s ease, filter .1s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 50%; top: 3px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff9a8a, #b3121b 60%, #5a0810); box-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+  }
+  .card:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 4px 0 rgba(40, 25, 10, .55), 0 7px 10px rgba(0, 0, 0, .35); }
+  .card.pulling { cursor: grabbing; transform: scale(1.04); box-shadow: 0 0 0 2px var(--string), 0 6px 10px rgba(0, 0, 0, .45); z-index: 8; }
+  .card.linked { background: linear-gradient(180deg, #fffdf6 0%, #f3e4c2 100%); }
+  .card.solved { box-shadow: 0 0 0 2px #2f8f5b, 0 3px 0 rgba(40, 25, 10, .55); }
+
+  .pin-panel {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px 12px; flex-wrap: wrap;
+    padding: 7px 12px; border-radius: 6px; background: linear-gradient(180deg, #f1e3c2, #dcc592); color: var(--ink);
+    border: 2px solid #5a4222; box-shadow: 0 4px 0 #2a1c0f;
+  }
+  .pin-panel.shake { animation: shake .36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+  }
+  .pin-label { font-family: var(--mono); font-weight: 800; font-size: 8.5px; letter-spacing: .6px; color: var(--crimson-deep); }
+  .pin-preview {
+    font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 4px; line-height: 1;
+    padding: 3px 10px 4px; border-radius: 4px; background: #17120d; color: #ffd9a8; min-width: 96px; text-align: center;
+  }
+  .pin-preview.ready { color: #9df0b4; box-shadow: 0 0 0 2px #2f8f5b; }
+  .pin-row { display: flex; align-items: center; gap: 6px; }
+  #pinInput {
+    width: 92px; height: 36px; border-radius: 5px; text-align: center; outline: none;
+    font-family: var(--font-display); font-size: 22px; letter-spacing: 6px; color: var(--ink);
+    background: #fffaf0; border: 2px solid #5a4222; box-shadow: inset 0 2px 5px rgba(60, 40, 15, .3);
+  }
+  #pinInput:focus { border-color: var(--crimson); box-shadow: inset 0 2px 5px rgba(60, 40, 15, .3), 0 0 0 2px rgba(163, 20, 31, .25); }
+  .pin-panel .btn.small { padding: 8px 12px; }
+
+  .feedback {
+    position: relative; z-index: 15; flex: 0 0 auto;
+    width: max-content; max-width: 94%; margin: 5px auto 8px; text-align: center; pointer-events: none;
+    padding: 6px 16px; border-radius: 4px; font-family: var(--mono); font-weight: 700; font-size: clamp(10px, 1.3vw, 12px); line-height: 1.35;
+    color: #f1e3c2; background: rgba(16, 13, 10, .92); border: 1.5px solid #8a6c42;
+  }
+  .feedback.warn { background: #5a0810; border-color: #ff9a8a; color: #ffe2dc; }
+  .feedback.good { background: #113a26; border-color: #8fe6a8; color: #e2ffe9; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(12, 9, 6, .8);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    position: relative; width: min(480px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 20px 24px 22px; border-radius: 6px; border: 2px solid #5a4222; color: var(--ink);
+    background:
+      repeating-linear-gradient(180deg, rgba(120, 85, 40, .12) 0 1px, transparent 1px 27px),
+      linear-gradient(180deg, #f6ecd2 0%, #dcc592 100%);
+    box-shadow: 0 8px 0 #2a1c0f, 0 26px 44px rgba(0, 0, 0, .65), inset 0 0 36px rgba(140, 95, 40, .25);
+    transform: translateY(16px) scale(.96) rotate(-.8deg); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: rotate(-.8deg); }
+  .wax {
+    width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #e0473f, #a3141f 55%, #6d0a13 100%);
+    color: #ffe0d2; font-family: var(--font-display); font-size: 13px; letter-spacing: 1px; line-height: 1.05; text-align: center;
+    border: 3px solid #5a0810; box-shadow: 0 5px 0 #3a0509, inset 0 0 0 5px rgba(255, 220, 200, .22);
+    transform: rotate(-9deg);
+  }
+  .end-gio { height: 74px; width: auto; display: block; margin: 2px auto 0; filter: sepia(.45) contrast(1.1) drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+  .end-card h3 { margin: 2px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 4.4vw, 36px); letter-spacing: 1.4px; color: var(--ink); line-height: 1.04; }
+  .end-card p { margin: 0 auto 12px; max-width: 390px; font-weight: 800; font-size: 14.5px; line-height: 1.4; color: #3d2e1c; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 96px; max-width: 160px; padding: 8px 10px; border-radius: 5px; background: rgba(42, 32, 22, .12); border: 1.5px solid rgba(90, 66, 34, .5); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1; color: var(--ink); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--mono); font-weight: 700; font-size: 8px; letter-spacing: .4px; color: #6a5434; line-height: 1.5; }
+  .end-card .btn { min-width: 150px; }
+
+  @media (max-width: 760px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .case-main { flex-direction: column; gap: 6px; padding: 8px 8px 2px; }
+    .dossier { flex: 0 0 auto; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 7px 8px 8px; }
+    .dossier-head { grid-column: 1 / -1; font-size: 9px; padding-bottom: 3px; }
+    .rune-key { grid-column: 1 / -1; font-size: 7.5px; line-height: 1.5; padding: 3px 5px; }
+    .memo { padding: 5px 6px 5px 8px; border-left-width: 4px; }
+    .memo-no { font-size: 7px; margin-bottom: 1px; }
+    .memo-cipher { font-size: 9.5px; line-height: 1.35; }
+    .board-side { gap: 6px; }
+    .cork { padding: 6px 5px 8px; border-width: 6px; gap: 5px; min-height: 190px; }
+    .col-head { font-size: 6.5px; letter-spacing: 0; padding: 2px 1px; }
+    .card { font-size: 8.5px; padding: 8px 3px 3px; }
+    .pin-panel { padding: 5px 8px; gap: 5px 8px; }
+    .pin-preview { font-size: 18px; min-width: 84px; letter-spacing: 3px; }
+    .pin-label { font-size: 7.5px; }
+    #pinInput { width: 78px; height: 32px; font-size: 19px; }
+    .feedback { margin: 4px auto 6px; padding: 5px 12px; }
+    .cast .c-gio { right: 6%; bottom: auto; top: 6%; }
+    .memo-card { padding: 12px 14px 14px; }
+  }
+  @media (max-height: 560px) {
+    .topbar { padding: 6px 14px 7px; }
+    .case-main { padding: 6px 10px 2px; gap: 8px; }
+    .dossier { padding: 6px 8px 7px; gap: 4px; }
+    .dossier-head { font-size: 8.5px; padding-bottom: 3px; }
+    .rune-key { font-size: 7.5px; line-height: 1.4; padding: 3px 5px; }
+    .memo { padding: 4px 6px 4px 8px; }
+    .memo-no { font-size: 7px; }
+    .memo-cipher { font-size: 9.5px; line-height: 1.3; }
+    .cork { min-height: 140px; padding: 5px 6px 6px; border-width: 6px; }
+    .col-head { font-size: 6.5px; padding: 2px 1px; }
+    .card { padding: 6px 4px 3px; font-size: 9px; }
+    .card::before { width: 6px; height: 6px; top: 2px; margin-left: -3px; }
+    .pin-panel { padding: 4px 10px; gap: 4px 10px; }
+    .pin-preview { font-size: 18px; padding: 2px 8px 3px; min-width: 84px; }
+    #pinInput { height: 30px; width: 78px; font-size: 18px; }
+    .pin-panel .btn.small { padding: 6px 10px; font-size: 12px; }
+    .feedback { margin: 3px auto 5px; padding: 4px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="folder-mark" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 13</span>
+      <small>PAGE 13 · EXPOSE GIOVANNI</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · VIRIDIAN GYM</span>
+    <span class="page-chip">CASE 13</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="case intro-case">
+
+      <div class="folder">
+        <h1>CASE FILE 013 · EXPOSE GIOVANNI</h1>
+        <small>VIRIDIAN GYM · <span class="redact">TEAM ROCKET</span> · CIPHER &amp; EVIDENCE BOARD</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-gio"><img src="assets/giovanni.png" alt="Giovanni" draggable="false"><figcaption>GIOVANNI</figcaption></figure>
+      </div>
+
+      <div class="memo-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: EXPOSE GIOVANNI ============ -->
+  <section id="scene-game" class="scene">
+    <div id="case" class="case">
+      <div class="case-main">
+        <!-- Intercepted memos + rune key -->
+        <aside class="dossier">
+          <div class="dossier-head">INTERCEPTED MEMOS <small>RUNE SHIFT: READ EACH RUNE 3 LETTERS BACK</small></div>
+          <div class="rune-key" aria-label="Rune key: cipher letter to real letter">
+            <b>D→A</b> E→B F→C G→D H→E I→F J→G K→H L→I M→J N→K O→L P→M Q→N R→O S→P T→Q U→R V→S W→T X→U Y→V Z→W A→X B→Y C→Z
+          </div>
+          <div class="memo">
+            <span class="memo-no">MEMO 01 · CIPHER</span>
+            <span class="memo-cipher">EXWFK · PW PRRQ · ERXOGHU · IRXU</span>
+          </div>
+          <div class="memo">
+            <span class="memo-no">MEMO 02 · CIPHER</span>
+            <span class="memo-cipher">FDVV LGB · FHODGRQ JDPH FRUQHU · UDLQERZ · VHYHQ</span>
+          </div>
+          <div class="memo">
+            <span class="memo-no">MEMO 03 · CIPHER</span>
+            <span class="memo-cipher">SURWRQ · VLOSK FR · PDUVK · WZR</span>
+          </div>
+          <div class="memo">
+            <span class="memo-no">MEMO 04 · CIPHER</span>
+            <span class="memo-cipher">SHWUHO · ODYHQGHU WRZHU · YROFDQR · QLQH</span>
+          </div>
+        </aside>
+
+        <!-- Corkboard + PIN -->
+        <section class="board-side">
+          <div id="cork" class="cork" aria-label="Evidence board. Drag from a card to a card in the next column to tie a red string."></div>
+          <div class="pin-panel" id="pinPanel">
+            <span class="pin-label">CASE PIN</span>
+            <span class="pin-preview" id="pinPreview" aria-live="polite">· · · ·</span>
+            <div class="pin-row">
+              <input id="pinInput" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="----" aria-label="4-digit Syndicate Shutdown PIN">
+              <button id="lockBtn" class="btn small" type="button">Lock In PIN</button>
+            </div>
+            <button id="resetBtn" class="btn ghost small" type="button">↻ Reset Board</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <div class="wax" aria-hidden="true">CASE<br>CLOSED</div>
+          <img class="end-gio" src="assets/giovanni.png" alt="Giovanni" draggable="false">
+          <h3>TEAM ROCKET DISBANDED!</h3>
+          <p>The strings line up, the shutdown PIN locks in, and Giovanni's syndicate falls apart. He drops the Earth Badge as he walks away. The road to Indigo Plateau is open!</p>
+          <div class="end-stats">
+            <div><b id="winLinks">12 / 12</b><span>TRUE STRINGS</span></div>
+            <div><b>4729</b><span>SHUTDOWN PIN</span></div>
+          </div>
+          <a class="btn" href="page14.html">Next Page ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 13 — Expose Giovanni
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',      text: 'Giovanni! This is the Viridian Gym... and this desk is covered in Team Rocket files.' },
+    { who: 'gio',   name: 'GIOVANNI', text: 'Hmph. Four memos were left on my desk, written in earth runes. You will never read them in time.' },
+    { who: 'pika',  name: 'PIKACHU',  text: 'Pika-pi!' },
+    { who: 'ash',   name: 'ASH',      text: 'The runes are just letters shifted forward by 3. I will decode each memo: the agent, the hideout, the badge stamp and the vault digit.' },
+    { who: 'gio',   name: 'GIOVANNI', text: 'Even if you decode them, you must tie the red strings: Agent to Hideout, Hideout to Badge Stamp, Badge Stamp to Vault Digit. One wrong string and the vault PIN stays locked.' },
+    { who: 'ash',   name: 'ASH',      text: 'Then I will tie all 12 strings, read the 4-digit shutdown PIN, and lock it in!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Open the Case File ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Case data ---------- */
+  const AGENTS = ['BUTCH', 'CASSIDY', 'PROTON', 'PETREL'];
+  const DATA = {
+    'BUTCH':   { hideout: 'MT MOON',            badge: 'BOULDER', digit: '4' },
+    'CASSIDY': { hideout: 'CELADON GAME CORNER', badge: 'RAINBOW', digit: '7' },
+    'PROTON':  { hideout: 'SILPH CO.',           badge: 'MARSH',   digit: '2' },
+    'PETREL':  { hideout: 'LAVENDER TOWER',      badge: 'VOLCANO', digit: '9' }
+  };
+  const PIN = AGENTS.map(a => DATA[a].digit).join(''); /* 4729 */
+  const HIDEOUT_AGENT = {};
+  const BADGE_AGENT = {};
+  AGENTS.forEach(a => { HIDEOUT_AGENT[DATA[a].hideout] = a; BADGE_AGENT[DATA[a].badge] = a; });
+
+  const COL_DEFS = [
+    { title: 'AGENTS',       keys: AGENTS.map(a => 'a:' + a) },
+    { title: 'HIDEOUTS',     keys: AGENTS.map(a => 'h:' + DATA[a].hideout) },
+    { title: 'BADGE STAMPS', keys: AGENTS.map(a => 'b:' + DATA[a].badge) },
+    { title: 'VAULT DIGITS', keys: AGENTS.map(a => 'd:' + DATA[a].digit) }
+  ];
+
+  /* ---------- Elements ---------- */
+  const cork      = $('#cork');
+  const pinPanel  = $('#pinPanel');
+  const pinPreview= $('#pinPreview');
+  const pinInput  = $('#pinInput');
+  const lockBtn   = $('#lockBtn');
+  const resetBtn  = $('#resetBtn');
+  const feedback  = $('#feedback');
+  const winScreen = $('#winScreen');
+
+  /* ---------- State ---------- */
+  let cardEls = {};
+  let colOrder = COL_DEFS.map(c => c.keys.slice());
+  let links = [];      /* { from, to, ay, by, sag } */
+  let drag = null;     /* { source, x, y } */
+  let won = false;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let roundId = 0;
+
+  const DEFAULT_HINT = 'Decode the memos, then drag a card onto a card in the next column to tie a red string (Agent → Hideout → Badge → Digit). Click a card to clear its strings.';
+
+  const cardLabel = (key) => key.slice(2);
+  const colOf = (key) => Number(cardEls[key].dataset.col);
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  /* ---------- Feedback ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 3200);
+  }
+
+  /* ---------- Board build ---------- */
+  function buildBoard() {
+    colOrder = COL_DEFS.map((c, i) => i === 0 ? c.keys.slice() : shuffle(c.keys.slice()));
+    let html = '<svg id="strings" class="strings" aria-hidden="true"></svg>';
+    colOrder.forEach((keys, ci) => {
+      html += '<div class="col"><div class="col-head">' + COL_DEFS[ci].title + '</div><div class="col-cards">';
+      keys.forEach(key => {
+        html += '<div class="card" data-key="' + key + '" data-col="' + ci + '" title="Drag to a card in the next column. Click to clear strings.">' + cardLabel(key) + '</div>';
+      });
+      html += '</div></div>';
+    });
+    cork.innerHTML = html;
+    cardEls = {};
+    $$('.card', cork).forEach(el => { cardEls[el.dataset.key] = el; });
+    drawStrings();
+  }
+
+  /* ---------- True links / preview ---------- */
+  function isTrueLink(l) {
+    const from = l.from, to = l.to;
+    const c = colOf(from);
+    const fc = cardLabel(from), tc = cardLabel(to);
+    if (c === 0 && from.slice(0, 2) === 'a:') return DATA[fc] && DATA[fc].hideout === tc;
+    if (c === 1) return HIDEOUT_AGENT[fc] && DATA[HIDEOUT_AGENT[fc]].badge === tc;
+    if (c === 2) return BADGE_AGENT[fc] && DATA[BADGE_AGENT[fc]].digit === tc;
+    return false;
+  }
+
+  function trueLinkCount() {
+    return links.filter(isTrueLink).length;
+  }
+
+  function derivePin() {
+    return AGENTS.map(agent => {
+      const l1 = links.find(l => l.from === 'a:' + agent);
+      if (!l1) return '·';
+      const l2 = links.find(l => l.from === l1.to);
+      if (!l2) return '·';
+      const l3 = links.find(l => l.from === l2.to);
+      if (!l3) return '·';
+      const h = cardLabel(l1.to), b = cardLabel(l2.to), d = cardLabel(l3.to);
+      if (DATA[agent].hideout === h && DATA[agent].badge === b && DATA[agent].digit === d) return d;
+      return '?';
+    });
+  }
+
+  function updateBoardState() {
+    const digits = derivePin();
+    pinPreview.textContent = digits.join(' ');
+    pinPreview.classList.toggle('ready', digits.join('') === PIN);
+    $$('.card', cork).forEach(el => {
+      const k = el.dataset.key;
+      const linked = links.some(l => l.from === k || l.to === k);
+      el.classList.toggle('linked', linked);
+      let solved = false;
+      links.forEach(l => { if (l.from === k || l.to === k) { if (isTrueLink(l)) solved = true; } });
+      el.classList.toggle('solved', solved);
+    });
+  }
+
+  /* ---------- Strings drawing ---------- */
+  function drawStrings() {
+    const svg = $('#strings');
+    if (!svg) return;
+    const sr = svg.getBoundingClientRect();
+    let html = '';
+    links.forEach(l => {
+      const a = cardEls[l.from], b = cardEls[l.to];
+      if (!a || !b) return;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const x1 = ra.right - sr.left, y1 = ra.top + ra.height * l.ay - sr.top;
+      const x2 = rb.left - sr.left, y2 = rb.top + rb.height * l.by - sr.top;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + l.sag;
+      html += '<path class="string" d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '"/>' +
+              '<circle class="pin" cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="4"/>' +
+              '<circle class="pin" cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="4"/>';
+    });
+    if (drag) {
+      const a = cardEls[drag.source];
+      if (a) {
+        const ra = a.getBoundingClientRect();
+        const leftSide = colOf(drag.source) === 3;
+        const x1 = (leftSide ? ra.left : ra.right) - sr.left;
+        const y1 = ra.top + ra.height * 0.5 - sr.top;
+        const x2 = drag.x - sr.left, y2 = drag.y - sr.top;
+        html += '<line class="string temp" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+      }
+    }
+    svg.innerHTML = html;
+  }
+
+  /* ---------- Links ---------- */
+  function removeLinkFrom(key) { links = links.filter(l => l.from !== key); }
+  function removeLinkTo(key) { links = links.filter(l => l.to !== key); }
+
+  function addLink(keyA, keyB) {
+    if (keyA === keyB) return 'same';
+    const ca = colOf(keyA), cb = colOf(keyB);
+    if (Math.abs(ca - cb) !== 1) return 'far';
+    let left = keyA, right = keyB;
+    if (ca > cb) { left = keyB; right = keyA; }
+    removeLinkFrom(left);
+    removeLinkTo(right);
+    links.push({ from: left, to: right, ay: 0.32 + Math.random() * 0.36, by: 0.32 + Math.random() * 0.36, sag: 8 + Math.random() * 12 });
+    updateBoardState();
+    drawStrings();
+    return 'ok';
+  }
+
+  /* ---------- Pointer drag on the corkboard ---------- */
+  cork.addEventListener('pointerdown', (e) => {
+    if (won) return;
+    const card = e.target.closest('.card');
+    if (!card) return;
+    e.preventDefault();
+    drag = { source: card.dataset.key, x: e.clientX, y: e.clientY };
+    card.classList.add('pulling');
+    drawStrings();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    drawStrings();
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const source = drag.source;
+    const srcEl = cardEls[source];
+    if (srcEl) srcEl.classList.remove('pulling');
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const targetEl = under && under.closest ? under.closest('.card') : null;
+    drag = null;
+    if (won) { drawStrings(); return; }
+
+    if (!targetEl || !cork.contains(targetEl)) {
+      drawStrings();
+      return;
+    }
+    const target = targetEl.dataset.key;
+    if (target === source) {
+      /* Simple click on a card: clear all strings on it. */
+      const had = links.some(l => l.from === source || l.to === source);
+      removeLinkFrom(source);
+      removeLinkTo(source);
+      updateBoardState();
+      drawStrings();
+      setFeedback(had ? 'Strings cleared from ' + cardLabel(source) + '.' : 'Drag from ' + cardLabel(source) + ' to a card in the next column to tie a string.', '');
+      return;
+    }
+    const res = addLink(source, target);
+    if (res === 'ok') {
+      setFeedback('Red string tied. ' + trueLinkCount() + ' / 12 true links on the board.', '');
+    } else {
+      drawStrings();
+      setFeedback('Tie a string only between two side-by-side columns: Agent → Hideout → Badge Stamp → Vault Digit.', 'warn');
+    }
+  });
+
+  window.addEventListener('pointercancel', () => {
+    if (drag && cardEls[drag.source]) cardEls[drag.source].classList.remove('pulling');
+    drag = null;
+    drawStrings();
+  });
+
+  /* ---------- PIN ---------- */
+  pinInput.addEventListener('input', () => {
+    pinInput.value = pinInput.value.replace(/[^0-9]/g, '').slice(0, 4);
+  });
+
+  function submitPin() {
+    if (won) return;
+    const val = pinInput.value.trim();
+    if (val === PIN) {
+      winRound();
+      return;
+    }
+    pinPanel.classList.remove('shake');
+    void pinPanel.offsetWidth;
+    pinPanel.classList.add('shake');
+    if (val.length < 4) setFeedback('Enter all 4 digits of the Syndicate Shutdown PIN.', 'warn');
+    else setFeedback('The syndicate firewall holds. Check every chain: Agent → Hideout → Badge Stamp → Vault Digit.', 'warn');
+  }
+  lockBtn.addEventListener('click', submitPin);
+  pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitPin(); } });
+
+  /* ---------- Win / reset ---------- */
+  function winRound() {
+    if (won) return;
+    won = true;
+    drag = null;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    setFeedback('PIN accepted! The Syndicate Shutdown is live and Team Rocket is disbanded!', 'good');
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winLinks').textContent = trueLinkCount() + ' / 12';
+      winScreen.classList.add('show');
+    }, 500);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    won = false;
+    drag = null;
+    links = [];
+    pinInput.value = '';
+    winScreen.classList.remove('show');
+    pinPanel.classList.remove('shake');
+    buildBoard();
+    updateBoardState();
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+  window.addEventListener('resize', drawStrings);
+  if (window.ResizeObserver) new ResizeObserver(drawStrings).observe(cork);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) drawStrings(); });
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 13 — Expose Giovanni loaded.');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 9 — Behind the Poster</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — emerald greenhouse -> neon magenta & gold casino
+     ============================================================ */
+  :root {
+    --em-950: #071a13;
+    --em-900: #0c2f22;
+    --em-800: #114532;
+    --em-700: #16593f;
+    --em-600: #1f7a54;
+    --em-500: #2f9c6c;
+    --em-400: #5cc48d;
+    --em-300: #8fe0b0;
+    --em-200: #c4f2d4;
+    --em-100: #e4faec;
+    --sun: #ffe08a;
+    --leaf: #7ee0a0;
+    --fire: #ff8a1f;
+    --hot: #ffd24a;
+    --casino-950: #12051c;
+    --casino-900: #1c0729;
+    --casino-800: #2a0a3d;
+    --casino-700: #3a0d4f;
+    --neon: #ff3fa4;
+    --neon-2: #ff7ad0;
+    --gold: #ffcf4a;
+    --gold-deep: #c98a12;
+    --ink: #132018;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--em-100);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--em-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button, input { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — glasshouse frame with a gold latch
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 80; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      radial-gradient(55% 150% at 10% 0%, rgba(255, 224, 138, .22) 0%, rgba(255, 224, 138, 0) 70%),
+      linear-gradient(180deg, #1c5b40 0%, #134330 55%, #0c2f22 100%);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 3px 0 #4a340a, 0 10px 24px rgba(0, 0, 0, .5);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .25) 0 2px, transparent 2px 28px);
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .leaf-mark {
+    width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px 2px 10px 2px;
+    background: linear-gradient(135deg, #ffdf8a 0%, #ffb62e 45%, #2f9c6c 46%, #14563c 100%);
+    border: 2px solid #0a2a1d; box-shadow: 0 0 14px rgba(255, 207, 74, .35), 0 2px 0 #071a13;
+    transform: rotate(-4deg);
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: #fff9e8; text-shadow: 0 2px 0 #071a13, 0 0 14px rgba(255, 207, 74, .3);
+  }
+  .brand-name em { font-style: normal; color: var(--gold); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: var(--em-300); line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: #2a1a05;
+    background: linear-gradient(180deg, #ffe9b0, #ffc94a);
+    border: 2px solid #6b4a10; padding: 5px 12px; border-radius: 999px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .3), 0 2px 0 #6b4a10;
+  }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #2a1a05; letter-spacing: .5px;
+    background: linear-gradient(180deg, #ffe9b0, #ffc94a);
+    border: 2px solid #6b4a10; border-radius: 6px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #6b4a10;
+  }
+
+  /* ============================================================
+     SCENES + BUTTONS
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .5s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 900; font-size: 15px; letter-spacing: .5px;
+    color: #241a06; background: linear-gradient(180deg, #fff1c4, #ffc94a);
+    border: 2px solid #5d3d0c; border-radius: 8px; padding: 10px 20px; cursor: pointer;
+    box-shadow: 0 4px 0 #5d3d0c, 0 8px 16px rgba(0, 0, 0, .4);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none;
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #5d3d0c; }
+  .btn.small { font-size: 12.5px; padding: 8px 13px; }
+  .btn.neon {
+    color: #22061a; background: linear-gradient(180deg, #ffd6ec, #ff6fb8);
+    border-color: #5a0f3a; box-shadow: 0 4px 0 #5a0f3a, 0 0 18px rgba(255, 63, 164, .45);
+  }
+
+  /* ============================================================
+     INTRO SCENE — the glasshouse
+     ============================================================ */
+  .celadon { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--em-900); }
+
+  .gh-bg {
+    position: absolute; inset: 0; pointer-events: none; transition: opacity .6s ease;
+    background:
+      radial-gradient(60% 46% at 50% 0%, rgba(255, 236, 170, .55) 0%, rgba(255, 236, 170, 0) 70%),
+      repeating-linear-gradient(90deg, rgba(228, 255, 240, .16) 0 2px, transparent 2px 92px),
+      repeating-linear-gradient(0deg, rgba(228, 255, 240, .12) 0 2px, transparent 2px 84px),
+      linear-gradient(180deg, #2a7c58 0%, #1c6245 40%, #0f3d2b 78%, #0a2a1e 100%);
+  }
+  .gh-bg::before {
+    /* glass roof slant lines */
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(64deg, rgba(255, 255, 255, .10) 0 3px, transparent 3px 120px);
+  }
+  .gh-bg::after {
+    /* sun rays */
+    content: ""; position: absolute; left: 12%; top: -20%; width: 60%; height: 120%;
+    background: linear-gradient(112deg, transparent 0 30%, rgba(255, 240, 190, .14) 32% 40%, transparent 42% 58%, rgba(255, 240, 190, .1) 60% 64%, transparent 66%);
+  }
+  .vine { position: absolute; pointer-events: none; z-index: 2; }
+  .vine.v1 { left: 3%; top: -4%; width: 90px; height: 62%; background:
+      radial-gradient(18px 10px at 30% 12%, #43a56f 0 98%, transparent 100%),
+      radial-gradient(22px 12px at 70% 24%, #2f8f5e 0 98%, transparent 100%),
+      radial-gradient(20px 11px at 25% 40%, #57bd86 0 98%, transparent 100%),
+      radial-gradient(24px 12px at 72% 56%, #3aa06c 0 98%, transparent 100%),
+      radial-gradient(20px 10px at 30% 74%, #2f8f5e 0 98%, transparent 100%);
+    transform: rotate(6deg); opacity: .85; }
+  .vine.v2 { right: 2%; top: -6%; width: 110px; height: 56%; background:
+      radial-gradient(22px 12px at 66% 10%, #4cb079 0 98%, transparent 100%),
+      radial-gradient(20px 11px at 28% 26%, #2f8f5e 0 98%, transparent 100%),
+      radial-gradient(24px 12px at 70% 44%, #57bd86 0 98%, transparent 100%),
+      radial-gradient(20px 11px at 30% 62%, #3aa06c 0 98%, transparent 100%);
+    transform: rotate(-8deg); opacity: .8; }
+
+  .intro-celadon { display: flex; flex-direction: column; align-items: center; }
+  .gh-sign {
+    position: relative; z-index: 4; margin-top: 14px; text-align: center;
+    padding: 10px 34px 12px; border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 252, 240, .95), rgba(240, 246, 222, .9));
+    border: 3px solid #2f8f5e;
+    box-shadow: 0 5px 0 #0c2f22, 0 14px 26px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .6);
+  }
+  .gh-sign h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3.3vw, 35px); letter-spacing: 1.8px; color: #114532; line-height: 1; }
+  .gh-sign small { display: block; margin-top: 7px; font-family: var(--font-pixel); font-size: clamp(6.5px, .95vw, 9px); letter-spacing: 1.4px; color: #1f7a54; }
+  .gh-sign b { color: #b8146e; font-weight: 400; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)); }
+  .cast figcaption { margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #fff3cf; text-shadow: 0 1px 0 #071a13; }
+  .cast .c-ash  { left: 8%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika { left: 26%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 2.4s ease-in-out infinite alternate; }
+  .cast .c-erika{ right: 8%; bottom: 9%; width: clamp(78px, 11vw, 134px); }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  .leaf-card {
+    position: relative; z-index: 5; width: min(850px, 94%); margin: 0 auto 16px; padding: 13px 20px 15px;
+    color: #12261b;
+    background:
+      radial-gradient(120% 100% at 0% 0%, rgba(143, 224, 176, .35) 0%, rgba(143, 224, 176, 0) 55%),
+      linear-gradient(180deg, #fbfdf2 0%, #e6f3df 100%);
+    border: 3px solid #1f7a54; border-radius: 12px;
+    box-shadow: 0 7px 0 #0c2f22, 0 18px 28px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 255, 255, .6);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .leaf-card::after {
+    content: ""; position: absolute; right: 16px; top: -12px; width: 46px; height: 24px; border-radius: 0 100% 0 100%;
+    background: linear-gradient(135deg, #8fe0b0, #2f9c6c); border: 2px solid #14563c; transform: rotate(-16deg);
+  }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px 5px; border-radius: 4px; color: #fff; background: #1f7a54;
+  }
+  .who.pika  { background: #a77a12; }
+  .who.erika { background: #b8146e; }
+  .leaf-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; flex: 1 1 auto; }
+  .leaf-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     PHASES — greenhouse fires, then the casino
+     ============================================================ */
+  .phase { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .phase.hidden { display: none; }
+
+  /* ----- Greenhouse phase ----- */
+  .gh-phase { padding: 10px 16px 48px; z-index: 10; }
+  .gh-hud { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .gh-card {
+    display: flex; flex-direction: column; gap: 2px; padding: 6px 14px 7px; min-width: 120px;
+    background: linear-gradient(180deg, rgba(251, 253, 242, .96), rgba(228, 244, 222, .94));
+    color: #12261b; border: 2px solid #1f7a54; border-radius: 10px;
+    box-shadow: 0 4px 0 #0c2f22, 0 8px 14px rgba(0, 0, 0, .35);
+  }
+  .gh-card.grow { flex: 0 1 330px; justify-content: center; }
+  .gh-label { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .5px; color: #1f7a54; }
+  .gh-big { font-family: var(--font-display); font-size: 24px; line-height: 1; color: #12261b; display: flex; align-items: baseline; gap: 5px; }
+  .gh-big small { font-family: var(--font-body); font-weight: 900; font-size: 12px; color: #1f7a54; }
+  .gh-tip { font-weight: 800; font-size: 12.5px; line-height: 1.3; color: #28493a; }
+
+  .fire-layer { position: relative; flex: 1 1 auto; min-height: 0; }
+  .plant { position: absolute; pointer-events: none; border-radius: 50% 50% 46% 46%; opacity: .9; }
+  .plant::before, .plant::after {
+    content: ""; position: absolute; width: 46%; height: 70%; border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg, #57bd86, #1f7a54);
+  }
+  .plant::before { left: -26%; top: 4%; transform: rotate(-32deg); }
+  .plant::after { right: -26%; top: 4%; transform: scaleX(-1) rotate(-32deg); }
+  .plant.pl1 { left: 6%; bottom: 2%; width: 74px; height: 92px; background: linear-gradient(180deg, #2f8f5e, #14563c); }
+  .plant.pl2 { right: 7%; bottom: 4%; width: 86px; height: 104px; background: linear-gradient(180deg, #3aa06c, #14563c); }
+  .plant.pl3 { left: 40%; bottom: 2%; width: 58px; height: 70px; background: linear-gradient(180deg, #2f8f5e, #0f3d2b); }
+
+  .fire {
+    position: absolute; width: clamp(84px, 13vmin, 122px); aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; border: none; padding: 7px; cursor: pointer; z-index: 5; touch-action: manipulation;
+    background: conic-gradient(var(--hot) calc(var(--heat, 100) * 1%), rgba(8, 28, 19, .62) 0);
+    box-shadow: 0 0 0 2px #071a13, 0 0 26px rgba(255, 138, 31, .55);
+    transition: box-shadow .2s ease;
+  }
+  .fire:hover { box-shadow: 0 0 0 2px #071a13, 0 0 34px rgba(255, 170, 60, .85); }
+  .fire-core {
+    width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 70%, #5a1c08 0%, #2a0f08 60%, #160a06 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
+  }
+  .flame { width: 62%; height: 62%; display: block; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255, 150, 40, .8)); animation: flameWobble .42s ease-in-out infinite alternate; }
+  @keyframes flameWobble { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.07, .95) rotate(2deg); } }
+  .heat-num {
+    position: absolute; bottom: 7%; left: 0; right: 0; text-align: center; pointer-events: none;
+    font-family: var(--font-pixel); font-size: 7px; color: #ffe6b8; text-shadow: 0 1px 0 #000;
+  }
+  .fire.hit { animation: fireHit .16s ease; }
+  @keyframes fireHit { 0% { transform: translate(-50%, -50%) scale(1.16); } 100% { transform: translate(-50%, -50%) scale(1); } }
+  .steam { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
+  .steam i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: rgba(235, 245, 240, .85); filter: blur(1px); animation: steamUp 1.5s ease-out infinite; }
+  .steam i:nth-child(2) { animation-delay: .5s; margin-left: 14px; }
+  .steam i:nth-child(3) { animation-delay: 1s; margin-left: -12px; }
+  @keyframes steamUp { 0% { transform: translateY(12px) scale(.5); opacity: .9; } 100% { transform: translateY(-44px) scale(1.5); opacity: 0; } }
+  .fire.out { cursor: default; background: conic-gradient(rgba(140, 200, 170, .35) 0 100%, transparent 0); box-shadow: 0 0 0 2px #071a13, inset 0 0 14px rgba(0, 0, 0, .5); }
+  .fire.out .fire-core { background: radial-gradient(circle at 50% 40%, #2a4a3d 0%, #14261f 70%); }
+  .fire.out .flame { display: none; }
+  .fire.out .heat-num { display: none; }
+  .fire.out .steam { display: flex; }
+
+  .float {
+    position: absolute; z-index: 30; transform: translate(-50%, -50%); pointer-events: none; white-space: nowrap;
+    font-family: var(--font-display); font-size: clamp(18px, 2.6vw, 30px); letter-spacing: 1px;
+    color: #fff3cf; text-shadow: 0 3px 0 #0a2a1e, 0 0 16px rgba(143, 224, 176, .7);
+    animation: floatUp 1s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(.7); }
+    20% { opacity: 1; transform: translate(-50%, -80%) scale(1.06); }
+    100% { opacity: 0; transform: translate(-50%, -200%) scale(1); }
+  }
+
+  /* ----- Casino phase ----- */
+  .casino-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+    background:
+      radial-gradient(46% 46% at 78% 30%, rgba(255, 63, 164, .32) 0%, rgba(255, 63, 164, 0) 70%),
+      radial-gradient(40% 40% at 16% 74%, rgba(255, 207, 74, .2) 0%, rgba(255, 207, 74, 0) 70%),
+      repeating-linear-gradient(0deg, rgba(255, 63, 164, .07) 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(90deg, rgba(255, 63, 164, .07) 0 1px, transparent 1px 46px),
+      linear-gradient(180deg, #240836 0%, #1a0628 55%, #100419 100%);
+  }
+  .casino-bg::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 207, 74, .18) 0 2px, transparent 2px 64px),
+      repeating-linear-gradient(0deg, rgba(255, 207, 74, .14) 0 2px, transparent 2px 34px),
+      linear-gradient(180deg, rgba(255, 63, 164, .16), rgba(255, 63, 164, 0));
+    transform: perspective(320px) rotateX(46deg); transform-origin: bottom center;
+  }
+  .casino-on .casino-bg { opacity: 1; }
+  .casino-on .gh-bg { opacity: 0; }
+  .casino-on .vine { opacity: 0; }
+
+  .neon-frame {
+    position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease .2s;
+    font-family: var(--font-display); letter-spacing: 2px; color: var(--neon-2);
+    text-shadow: 0 0 10px var(--neon), 0 0 26px rgba(255, 63, 164, .7);
+  }
+  .casino-on .neon-frame { opacity: .9; }
+  .neon-frame.nf1 { left: 3%; top: 8%; font-size: clamp(13px, 2vw, 22px); transform: rotate(-7deg); color: var(--gold); text-shadow: 0 0 10px rgba(255, 207, 74, .8), 0 0 24px rgba(255, 180, 30, .6); }
+  .neon-frame.nf2 { right: 4%; bottom: 9%; font-size: clamp(13px, 2vw, 22px); transform: rotate(5deg); }
+
+  .casino-phase { padding: 10px 16px 48px; z-index: 12; }
+  .casino-inner { flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; gap: 14px; }
+
+  .poster-wall { position: relative; flex: 1.05 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .wall-tag {
+    font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: #ffd9ee;
+    padding: 5px 9px; border-radius: 4px; background: rgba(18, 5, 28, .7); border: 1px solid rgba(255, 63, 164, .5);
+    box-shadow: 0 0 12px rgba(255, 63, 164, .25);
+  }
+  .poster-stage { position: relative; width: clamp(150px, 25vmin, 230px); aspect-ratio: 3 / 4; }
+
+  .poster-backdrop {
+    position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 10%, #c9d2dd 0 3px, transparent 3.5px),
+      radial-gradient(circle at 88% 10%, #c9d2dd 0 3px, transparent 3.5px),
+      radial-gradient(circle at 12% 90%, #c9d2dd 0 3px, transparent 3.5px),
+      radial-gradient(circle at 88% 90%, #c9d2dd 0 3px, transparent 3.5px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 7px),
+      linear-gradient(150deg, #3a3f52 0%, #22262f 55%, #14161c 100%);
+    border: 3px solid #0b0c10;
+    box-shadow: inset 0 0 0 3px rgba(255, 63, 164, .35), inset 0 0 26px rgba(0, 0, 0, .7), 0 8px 18px rgba(0, 0, 0, .55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px;
+  }
+  .panel-label {
+    font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .6px; color: #ff9bd4; text-align: center; line-height: 1.7;
+    text-shadow: 0 0 8px rgba(255, 63, 164, .6);
+  }
+  .lever-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+    background: none; border: none; padding: 0; color: #ffe9f6; font-weight: 900; font-size: 10px; letter-spacing: .5px;
+  }
+  .lever-arm {
+    display: block; width: 14px; height: 46px; border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(90deg, #ff8fc6 0%, #ff2a94 45%, #9c0a55 100%);
+    border: 2px solid #3a0622; box-shadow: 0 0 14px rgba(255, 63, 164, .7);
+    transform-origin: 50% 92%; transition: transform .2s ease;
+    position: relative;
+  }
+  .lever-arm::before {
+    content: ""; position: absolute; left: 50%; top: -11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #fff3c4 0%, #ffcf4a 45%, #b97a08 100%);
+    border: 2px solid #4a2f04; box-shadow: 0 0 12px rgba(255, 207, 74, .7);
+  }
+  .lever-btn:hover .lever-arm { transform: rotate(-26deg); }
+  .lever-btn:active .lever-arm { transform: rotate(24deg); }
+  .lever-btn span { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .4px; text-align: center; line-height: 1.6; text-shadow: 0 0 8px rgba(255, 63, 164, .6); }
+
+  .poster {
+    position: absolute; inset: 0; z-index: 4; border-radius: 6px; overflow: visible;
+    transform-origin: 50% 60%; will-change: transform;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(165deg, #ff3fa4 0%, #b8146e 46%, #3a0d4f 100%);
+    border: 3px solid #ffcf4a;
+    box-shadow: 0 8px 0 #2a0a3d, 0 16px 26px rgba(0, 0, 0, .55), inset 0 0 0 3px rgba(255, 255, 255, .12);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 8% 8% 10%; text-align: center; color: #fff6df;
+    user-select: none;
+  }
+  .poster.peeled { pointer-events: none; }
+  .poster-top { font-family: var(--font-pixel); font-size: clamp(6px, .9vw, 9px); letter-spacing: 1.5px; color: var(--gold); }
+  .poster-r {
+    width: 44%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: clamp(40px, 7vw, 70px); line-height: 1; color: #fff6df;
+    background: radial-gradient(circle at 36% 30%, #5a1a78 0%, #26073a 65%, #14031f 100%);
+    border: 4px solid var(--gold); box-shadow: 0 0 18px rgba(255, 207, 74, .55), inset 0 0 14px rgba(0, 0, 0, .7);
+    text-shadow: 0 3px 0 #14031f;
+  }
+  .poster-mid { font-family: var(--font-display); font-size: clamp(13px, 2.1vw, 20px); line-height: 1.05; letter-spacing: 1px; }
+  .poster-foot { font-family: var(--font-pixel); font-size: clamp(5px, .7vw, 7px); letter-spacing: .5px; color: #ffd98a; line-height: 1.6; }
+
+  .poster-corner {
+    position: absolute; right: -3px; bottom: -3px; width: 46px; height: 46px; z-index: 6; cursor: grab; touch-action: none;
+    background: linear-gradient(315deg, #ffe9b0 0%, #ffc94a 42%, #b97a08 43%, #ffcf4a 46%, #ff3fa4 47%, #b8146e 100%);
+    border-radius: 12px 0 6px 0; border-left: 2px solid #5a0f3a; border-top: 2px solid #5a0f3a;
+    box-shadow: -4px -4px 10px rgba(0, 0, 0, .45); transform-origin: bottom right;
+  }
+  .poster-corner::before {
+    content: ""; position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px;
+    border-right: 3px solid #5a0f3a; border-bottom: 3px solid #5a0f3a; border-radius: 0 0 6px 0; opacity: .65;
+  }
+  .poster-corner span {
+    position: absolute; right: 5px; bottom: 3px; font-family: var(--font-pixel); font-size: 5px; color: #4a0f30;
+    letter-spacing: .3px; pointer-events: none; transform: rotate(-4deg);
+  }
+  .poster-corner:active { cursor: grabbing; }
+  .wall-hint { margin: 0; max-width: 96%; text-align: center; font-weight: 800; font-size: clamp(11px, 1.4vw, 13px); line-height: 1.3; color: #ffd9ee; text-shadow: 0 1px 0 #12051c; }
+
+  .casino-controls { flex: 0 0 44%; max-width: 420px; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+  /* Slot machine (decor) */
+  .slot {
+    position: relative; border-radius: 16px 16px 10px 10px; padding: 22px 12px 10px;
+    background: linear-gradient(180deg, #3a0d4f 0%, #250733 60%, #180420 100%);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 24px rgba(255, 63, 164, .45), inset 0 0 26px rgba(0, 0, 0, .65), 0 8px 0 #0c0212;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .slot::before {
+    content: ""; position: absolute; left: 10px; right: 10px; top: 6px; height: 8px; border-radius: 99px;
+    background: radial-gradient(circle at 6px 50%, var(--gold) 0 3px, transparent 3.5px) 0 0 / 18px 100% repeat-x;
+    filter: drop-shadow(0 0 5px rgba(255, 207, 74, .9)); animation: bulbs 1.2s steps(2, end) infinite;
+  }
+  @keyframes bulbs { 50% { opacity: .45; } }
+  .slot-marquee {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    font-family: var(--font-display); font-size: clamp(11px, 1.6vw, 16px); letter-spacing: 1.5px; line-height: 1;
+    color: #3a0d1e; background: linear-gradient(180deg, #fff0b8, #ffc12e 60%, #e09a10);
+    padding: 6px 18px 7px; border-radius: 8px; border: 2px solid #7a4a04;
+    box-shadow: 0 3px 0 #5a3402, 0 0 18px rgba(255, 207, 74, .65);
+  }
+  .reels { display: flex; gap: 8px; }
+  .reel {
+    width: clamp(42px, 7.6vmin, 72px); height: clamp(52px, 9.4vmin, 88px);
+    border-radius: 8px; border: 3px solid #8a4a00; overflow: hidden;
+    background: linear-gradient(180deg, #fff8e6 0%, #ffe7b0 48%, #fff8e6 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: clamp(22px, 4.2vmin, 38px); line-height: 1; color: #b8146e;
+    box-shadow: inset 0 10px 12px rgba(120, 60, 0, .35), inset 0 -10px 12px rgba(120, 60, 0, .35);
+  }
+  .reel img { width: 68%; height: 68%; object-fit: contain; }
+  .reel.r-gold { color: #c98a12; }
+  .slot-base { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: 1px; color: #ffd98a; }
+
+  /* Security code panel */
+  .code-panel {
+    display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 12px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(30, 8, 44, .95), rgba(16, 4, 25, .96));
+    border: 2px solid var(--neon); box-shadow: 0 0 22px rgba(255, 63, 164, .35), inset 0 0 22px rgba(0, 0, 0, .6), 0 5px 0 #0c0212;
+  }
+  .code-panel.shake { animation: shake .36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+  }
+  .code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .code-head span { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .6px; color: #ff9bd4; }
+  .code-head small { font-family: var(--font-pixel); font-size: 6px; letter-spacing: .4px; color: #ffd98a; }
+  .code-row { display: flex; gap: 7px; }
+  .code-row input {
+    flex: 1 1 auto; min-width: 0; height: 40px; border-radius: 8px; text-align: center;
+    font-family: var(--font-display); font-size: 24px; letter-spacing: 8px; color: #fff3cf;
+    background: #0d0414; border: 2px solid rgba(255, 207, 74, .65); outline: none;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, .8), 0 0 10px rgba(255, 207, 74, .2);
+  }
+  .code-row input::placeholder { color: rgba(255, 243, 207, .28); letter-spacing: 6px; }
+  .code-row input:focus { border-color: var(--neon-2); box-shadow: inset 0 0 14px rgba(0, 0, 0, .8), 0 0 14px rgba(255, 63, 164, .45); }
+  .code-row .btn { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; }
+  .code-reset-row { display: flex; justify-content: flex-end; }
+
+  /* Transition flash */
+  .shift-flash {
+    position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #ffd9f0 30%, #ff3fa4 62%, #2a0a3d 100%);
+  }
+  .shift-flash.go { animation: shiftFlash .85s ease-out forwards; }
+  @keyframes shiftFlash {
+    0% { opacity: 0; } 30% { opacity: 1; } 60% { opacity: .85; } 100% { opacity: 0; }
+  }
+
+  .feedback {
+    position: absolute; z-index: 60; left: 50%; bottom: 8px; transform: translateX(-50%);
+    width: max-content; max-width: 94%; text-align: center; pointer-events: none;
+    padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.5vw, 13.5px); line-height: 1.3;
+    color: #fff3cf; background: rgba(7, 26, 19, .9); border: 1.5px solid rgba(143, 224, 176, .55);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .4);
+  }
+  .casino-on .feedback { background: rgba(16, 4, 25, .92); border-color: rgba(255, 63, 164, .65); color: #ffe6f5; }
+  .feedback.warn { background: rgba(70, 10, 20, .94); border-color: #ff8a70; color: #ffe1d6; }
+  .feedback.good { background: rgba(12, 54, 36, .94); border-color: #8fe6a8; color: #e2ffe9; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 75; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(14, 3, 22, .78); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(480px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; border-radius: 12px; border: 3px solid var(--gold);
+    background: linear-gradient(180deg, #2c0a40 0%, #170620 100%); color: #fff3cf;
+    box-shadow: 0 0 0 3px #0c0212, 0 0 36px rgba(255, 63, 164, .5), 0 10px 0 #0c0212, 0 26px 44px rgba(0, 0, 0, .65);
+    transform: translateY(16px) scale(.95); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .end-kicker {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px;
+    color: #2a0a1d; background: linear-gradient(180deg, #ffd9ec, #ff6fb8); padding: 6px 12px 5px; border-radius: 999px;
+    margin-bottom: 8px; box-shadow: 0 0 16px rgba(255, 63, 164, .55);
+  }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 4.4vw, 36px); letter-spacing: 1.5px; color: var(--gold); line-height: 1.04; text-shadow: 0 0 18px rgba(255, 207, 74, .5), 0 3px 0 #0c0212; }
+  .end-card p { margin: 0 auto 12px; max-width: 390px; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #ffe6f5; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 96px; max-width: 160px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 63, 164, .12); border: 1.5px solid rgba(255, 207, 74, .45); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--gold); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #ffb3dd; line-height: 1.6; }
+  .end-card .btn { min-width: 150px; }
+
+  @media (max-width: 760px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip { display: none; }
+    .leaf-card { padding: 12px 14px 14px; }
+    .gh-card.grow { flex-basis: 200px; }
+    .casino-inner { flex-direction: column; align-items: center; gap: 4px; }
+    .poster-wall { flex: 0 0 auto; gap: 4px; }
+    .poster-stage { width: clamp(104px, 30vw, 138px); }
+    .wall-tag { font-size: 6px; padding: 4px 7px; }
+    .wall-hint { font-size: 10.5px; }
+    .casino-controls { flex: 1 1 auto; width: 100%; max-width: 380px; gap: 10px; justify-content: flex-start; }
+    .slot { padding: 20px 10px 8px; gap: 5px; }
+    .reel { width: 48px; height: 50px; }
+    .code-panel { padding: 8px 10px 9px; gap: 5px; }
+    .code-row input { height: 36px; font-size: 20px; }
+    .poster-corner { width: 40px; height: 40px; }
+    .neon-frame { display: none; }
+  }
+  @media (max-height: 520px) {
+    .gh-hud .gh-card { padding: 4px 10px 5px; }
+    .gh-tip { font-size: 11px; }
+    .casino-phase { padding: 6px 12px 42px; }
+    .casino-controls { gap: 8px; }
+    .slot { padding: 18px 10px 6px; gap: 4px; }
+    .reel { width: 44px; height: 46px; font-size: 22px; }
+    .code-panel { padding: 7px 10px 8px; gap: 4px; }
+    .code-row input { height: 32px; font-size: 19px; }
+    .code-row .btn { padding: 6px 12px; font-size: 12px; }
+    .poster-stage { width: clamp(110px, 24vh, 170px); }
+    .poster-backdrop { gap: 5px; padding: 6px; }
+    .panel-label { font-size: 5px; letter-spacing: .2px; line-height: 1.5; }
+    .lever-btn { gap: 3px; }
+    .lever-btn span { font-size: 5px; line-height: 1.5; }
+    .lever-arm { width: 11px; height: 32px; }
+    .poster-r { width: 38%; }
+    .poster-mid { font-size: 13px; }
+    .poster-foot { font-size: 5px; }
+    .wall-hint { display: none; }
+    .feedback { bottom: 5px; padding: 5px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="leaf-mark" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 9</span>
+      <small>PAGE 09 · BEHIND THE POSTER</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · CELADON CITY</span>
+    <span class="page-chip">PAGE 09</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="celadon intro-celadon">
+      <div class="gh-bg" aria-hidden="true"></div>
+      <div class="vine v1" aria-hidden="true"></div>
+      <div class="vine v2" aria-hidden="true"></div>
+
+      <div class="gh-sign">
+        <h1>CELADON GYM · BEHIND THE POSTER</h1>
+        <small>GREENHOUSE <b>→</b> GAME CORNER · FLAMES AND SECRETS</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-erika"><img src="assets/erika.png" alt="Erika" draggable="false"><figcaption>ERIKA</figcaption></figure>
+      </div>
+
+      <div class="leaf-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: BEHIND THE POSTER ============ -->
+  <section id="scene-game" class="scene">
+    <div id="celadon" class="celadon">
+      <div class="gh-bg" aria-hidden="true"></div>
+      <div class="casino-bg" aria-hidden="true"></div>
+      <div class="vine v1" aria-hidden="true"></div>
+      <div class="vine v2" aria-hidden="true"></div>
+      <div class="neon-frame nf1" aria-hidden="true">GAME CORNER</div>
+      <div class="neon-frame nf2" aria-hidden="true">OPEN 24H ★ LUCKY VOLTORB</div>
+
+      <!-- ===== PHASE 1: GREENHOUSE FIRES ===== -->
+      <div id="ghPhase" class="phase gh-phase">
+        <div class="gh-hud">
+          <div class="gh-card">
+            <span class="gh-label">GREENHOUSE FIRES</span>
+            <span class="gh-big"><b id="firesLeft">3</b><small>left</small></span>
+          </div>
+          <div class="gh-card grow">
+            <span class="gh-label">ERIKA'S GLASSHOUSE</span>
+            <span class="gh-tip">Click each fire fast to put it out. The heat bar grows back if you stop!</span>
+          </div>
+        </div>
+
+        <div class="fire-layer" id="fireLayer">
+          <div class="plant pl1" aria-hidden="true"></div>
+          <div class="plant pl2" aria-hidden="true"></div>
+          <div class="plant pl3" aria-hidden="true"></div>
+
+          <button class="fire" type="button" data-fire="0" style="left: 21%; top: 60%;" aria-label="Put out fire 1">
+            <span class="fire-core">
+              <svg class="flame" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4 C40 22 52 32 50 52 C48 68 40 76 30 76 C20 76 12 68 10 52 C8 36 20 28 22 14 C26 22 28 20 30 4Z" fill="#ff7a1a"/><path d="M30 34 C36 44 42 50 40 60 C38 69 34 72 30 72 C26 72 22 69 20 60 C18 50 26 46 30 34Z" fill="#ffd84a"/></svg>
+              <span class="heat-num">100%</span>
+              <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+          </button>
+          <button class="fire" type="button" data-fire="1" style="left: 52%; top: 36%;" aria-label="Put out fire 2">
+            <span class="fire-core">
+              <svg class="flame" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4 C40 22 52 32 50 52 C48 68 40 76 30 76 C20 76 12 68 10 52 C8 36 20 28 22 14 C26 22 28 20 30 4Z" fill="#ff7a1a"/><path d="M30 34 C36 44 42 50 40 60 C38 69 34 72 30 72 C26 72 22 69 20 60 C18 50 26 46 30 34Z" fill="#ffd84a"/></svg>
+              <span class="heat-num">100%</span>
+              <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+          </button>
+          <button class="fire" type="button" data-fire="2" style="left: 79%; top: 62%;" aria-label="Put out fire 3">
+            <span class="fire-core">
+              <svg class="flame" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4 C40 22 52 32 50 52 C48 68 40 76 30 76 C20 76 12 68 10 52 C8 36 20 28 22 14 C26 22 28 20 30 4Z" fill="#ff7a1a"/><path d="M30 34 C36 44 42 50 40 60 C38 69 34 72 30 72 C26 72 22 69 20 60 C18 50 26 46 30 34Z" fill="#ffd84a"/></svg>
+              <span class="heat-num">100%</span>
+              <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== PHASE 2: THE GAME CORNER ===== -->
+      <div id="casinoPhase" class="phase casino-phase hidden">
+        <div class="casino-inner">
+          <!-- Poster wall + hidden Team Rocket switch -->
+          <div class="poster-wall">
+            <span class="wall-tag">GAME CORNER · STAFF ONLY</span>
+            <div class="poster-stage" id="posterStage">
+              <!-- Game Corner maintenance: the basement lift override code is 8621. Do not print it on the floor. -->
+              <div class="poster-backdrop rocket-switch-panel" id="hiddenPanel">
+                <span class="panel-label">TEAM ROCKET · SECRET SWITCH</span>
+                <button id="leverBtn" class="lever-btn basement-lever" type="button" aria-label="Pull the basement lever">
+                  <i class="lever-arm" aria-hidden="true"></i>
+                  <span>PULL BASEMENT<br>LEVER</span>
+                </button>
+              </div>
+              <div class="poster" id="poster">
+                <span class="poster-top">GAME CORNER</span>
+                <div class="poster-r" aria-hidden="true">R</div>
+                <span class="poster-mid">TEAM ROCKET<br>MEMBERS ONLY</span>
+                <span class="poster-foot">STAFF WANTED · ASK INSIDE</span>
+                <div class="poster-corner" id="posterCorner" role="button" tabindex="0" aria-label="Loose poster corner. Drag it to peel the poster."><span>LOOSE</span></div>
+              </div>
+            </div>
+            <p class="wall-hint" id="wallHint">This poster hides something. Drag its loose corner to peel it...</p>
+          </div>
+
+          <!-- Slot machine + security code -->
+          <div class="casino-controls">
+            <div class="slot" aria-hidden="true">
+              <span class="slot-marquee">LUCKY VOLTORB SLOTS</span>
+              <div class="reels">
+                <div class="reel">⚡</div>
+                <div class="reel"><img src="assets/voltorb.gif" alt="" draggable="false"></div>
+                <div class="reel r-gold">7</div>
+              </div>
+              <span class="slot-base">NO PAYOUT · NO EXIT</span>
+            </div>
+
+            <div class="code-panel" id="codePanel">
+              <div class="code-head">
+                <span>ROCKET SECURITY CODE</span>
+                <small>4 DIGITS</small>
+              </div>
+              <div class="code-row">
+                <input id="codeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="----" aria-label="Rocket security code">
+                <button id="codeSubmit" class="btn neon small" type="button">Submit</button>
+              </div>
+              <div class="code-reset-row">
+                <button id="resetBtn" class="btn small" type="button">↻ Reset Room</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shift-flash" id="shiftFlash" aria-hidden="true"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="end-kicker">SECRET FOUND</span>
+          <h3>GAME CORNER CLEARED!</h3>
+          <p>The fires are out and Team Rocket's poster is peeled away. The basement lift opens below the Game Corner — and the road to Saffron City is clear!</p>
+          <div class="end-stats">
+            <div><b>3 / 3</b><span>FIRES OUT</span></div>
+            <div><b id="winMethod">LEVER</b><span>SECRET REVEALED</span></div>
+          </div>
+          <a class="btn" href="page10.html">Next Page ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 9 — Behind the Poster
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',   name: 'ASH',     text: 'Erika! Your greenhouse is on fire! Three spots are burning out of control!' },
+    { who: 'erika', name: 'ERIKA',   text: 'Team Rocket set those fires to empty the gym. Please put them out before my Grass Pokémon are hurt!' },
+    { who: 'pika',  name: 'PIKACHU', text: 'Pika-pika! Pika!' },
+    { who: 'ash',   name: 'ASH',     text: 'I can put out each fire by clicking it fast. Three fires out, and the greenhouse is safe.' },
+    { who: 'erika', name: 'ERIKA',   text: 'Thank you! But the smoke is drifting toward the Game Corner next door. Team Rocket hides their basement lift behind a secret door there — and there is no exit button on the floor.' },
+    { who: 'ash',   name: 'ASH',     text: 'Then that is our way out. Put out the fires first, then find that secret switch in the Game Corner!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Step into the Greenhouse ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Game elements ---------- */
+  const celadon     = $('#celadon');
+  const ghPhase     = $('#ghPhase');
+  const casinoPhase = $('#casinoPhase');
+  const fireLayer   = $('#fireLayer');
+  const fireEls     = $$('.fire', fireLayer);
+  const firesLeftEl = $('#firesLeft');
+  const shiftFlash  = $('#shiftFlash');
+  const feedback    = $('#feedback');
+  const posterStage = $('#posterStage');
+  const poster      = $('#poster');
+  const posterCorner= $('#posterCorner');
+  const hiddenPanel = $('#hiddenPanel');
+  const leverBtn    = $('#leverBtn');
+  const wallHint    = $('#wallHint');
+  const codePanel   = $('#codePanel');
+  const codeInput   = $('#codeInput');
+  const codeSubmit  = $('#codeSubmit');
+  const resetBtn    = $('#resetBtn');
+  const winScreen   = $('#winScreen');
+
+  /* ---------- Constants ---------- */
+  const FIRE_HIT    = 20;    // heat removed per click
+  const FIRE_REGEN  = 5;     // heat added per regen tick
+  const REGEN_MS    = 480;   // regen tick time
+  const REGEN_DELAY = 650;   // heat waits this long after a click before it grows back
+  const PEEL_DIST   = 110;   // drag distance for a full peel
+  const PEEL_DONE   = 0.8;   // peel fraction that counts as peeled
+  const CODE        = '8621';
+
+  /* ---------- State ---------- */
+  let phase = 'green';   // 'green' | 'shift' | 'casino'
+  let fires = [];
+  let firesLeft = 3;
+  let regenTimer = 0;
+  let won = false;
+  let roundId = 0;
+  let fbTimer = 0;
+  let endTimer = 0;
+  let peelActive = false;
+  let peelStartX = 0, peelStartY = 0, peelLast = 0;
+  let peelDone = false;
+  let peeled = false;
+
+  const DEFAULT_HINT_GREEN = 'Click each fire fast until its heat bar hits 0%. Do not let the heat grow back!';
+  const DEFAULT_HINT_CASINO = 'No exit button? Peel the poster\'s loose corner, or inspect the page elements for a clue.';
+
+  /* ---------- Feedback ---------- */
+  function defaultHint() { return phase === 'green' ? DEFAULT_HINT_GREEN : DEFAULT_HINT_CASINO; }
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = defaultHint();
+      feedback.className = 'feedback';
+    }, 3000);
+  }
+
+  /* ---------- Greenhouse fires ---------- */
+  function updateFire(i) {
+    const f = fires[i];
+    const el = fireEls[i];
+    el.style.setProperty('--heat', f.heat);
+    el.querySelector('.heat-num').textContent = f.heat + '%';
+    el.classList.toggle('out', f.out);
+  }
+
+  function startRegen() {
+    clearInterval(regenTimer);
+    regenTimer = setInterval(() => {
+      if (phase !== 'green' || won) return;
+      let changed = false;
+      const now = performance.now();
+      for (let i = 0; i < fires.length; i++) {
+        if (!fires[i].out && fires[i].heat < 100 && now - fires[i].lastHit >= REGEN_DELAY) {
+          fires[i].heat = Math.min(100, fires[i].heat + FIRE_REGEN);
+          updateFire(i);
+          changed = true;
+        }
+      }
+      if (changed) updateFiresHud();
+    }, REGEN_MS);
+  }
+
+  function updateFiresHud() {
+    firesLeftEl.textContent = firesLeft;
+  }
+
+  function addFloat(text, xPct, yPct) {
+    const el = document.createElement('span');
+    el.className = 'float';
+    el.textContent = text;
+    el.style.left = xPct + '%';
+    el.style.top = yPct + '%';
+    fireLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1050);
+  }
+
+  fireEls.forEach((el, i) => {
+    el.addEventListener('click', () => {
+      if (phase !== 'green' || won) return;
+      const f = fires[i];
+      if (f.out) return;
+      f.lastHit = performance.now();
+      f.heat = Math.max(0, f.heat - FIRE_HIT);
+      el.classList.remove('hit');
+      void el.offsetWidth;
+      el.classList.add('hit');
+      updateFire(i);
+      if (f.heat <= 0) {
+        f.out = true;
+        firesLeft--;
+        updateFire(i);
+        updateFiresHud();
+        const lx = parseFloat(el.style.left) || 50;
+        const ly = parseFloat(el.style.top) || 50;
+        addFloat('OUT!', lx, ly - 8);
+        setFeedback(firesLeft > 0 ? 'One fire out! ' + firesLeft + ' to go.' : 'All three fires are out!', 'good');
+        if (firesLeft <= 0) transitionToCasino();
+      }
+    });
+  });
+
+  /* ---------- Shift to the Game Corner ---------- */
+  function transitionToCasino() {
+    if (phase !== 'green') return;
+    phase = 'shift';
+    clearInterval(regenTimer);
+    const id = roundId;
+    shiftFlash.classList.remove('go');
+    void shiftFlash.offsetWidth;
+    shiftFlash.classList.add('go');
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      celadon.classList.add('casino-on');
+      ghPhase.classList.add('hidden');
+      casinoPhase.classList.remove('hidden');
+      shiftFlash.classList.remove('go');
+      phase = 'casino';
+      setFeedback(DEFAULT_HINT_CASINO, '');
+    }, 620);
+  }
+
+  /* ---------- Poster peel ---------- */
+  function setPeel(p, withTransition) {
+    poster.style.transition = withTransition ? 'transform .32s cubic-bezier(.2, 1.2, .4, 1)' : 'none';
+    if (p <= 0) {
+      poster.style.transform = '';
+      posterCorner.style.transform = '';
+      return;
+    }
+    poster.style.transform = 'translate(' + (-108 * p).toFixed(2) + '%, ' + (4 * p).toFixed(2) + '%) rotate(' + (-11 * p).toFixed(2) + 'deg)';
+    posterCorner.style.transform = 'rotate(' + (40 * p).toFixed(1) + 'deg)';
+  }
+
+  function completePeel() {
+    if (peeled) return;
+    peeled = true;
+    peelDone = true;
+    peelActive = false;
+    poster.style.transition = 'transform .36s ease, opacity .36s ease';
+    poster.style.transform = 'translate(-116%, 6%) rotate(-13deg)';
+    poster.style.opacity = '0';
+    poster.style.pointerEvents = 'none';
+    poster.classList.add('peeled');
+    posterCorner.style.pointerEvents = 'none';
+    wallHint.textContent = 'A hidden switch! Pull the basement lever.';
+    setFeedback('The poster peels away and reveals a Team Rocket switch. Pull the lever!', 'good');
+  }
+
+  function resetPoster() {
+    peeled = false;
+    peelDone = false;
+    peelActive = false;
+    peelLast = 0;
+    poster.style.transition = 'none';
+    poster.style.transform = '';
+    poster.style.opacity = '';
+    poster.style.pointerEvents = '';
+    poster.classList.remove('peeled');
+    posterCorner.style.transform = '';
+    posterCorner.style.pointerEvents = '';
+    wallHint.textContent = 'This poster hides something. Drag its loose corner to peel it...';
+  }
+
+  posterCorner.addEventListener('pointerdown', (e) => {
+    if (phase !== 'casino' || won || peelDone) return;
+    e.preventDefault();
+    peelActive = true;
+    peelStartX = e.clientX;
+    peelStartY = e.clientY;
+    peelLast = 0;
+    try { posterCorner.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  posterCorner.addEventListener('pointermove', (e) => {
+    if (!peelActive || peelDone) return;
+    e.preventDefault();
+    const dx = e.clientX - peelStartX;
+    const dy = e.clientY - peelStartY;
+    peelLast = clamp(Math.hypot(dx, dy) / PEEL_DIST, 0, 1);
+    setPeel(peelLast, false);
+  });
+  function endPeel() {
+    if (!peelActive) return;
+    peelActive = false;
+    if (peelDone) return;
+    if (peelLast >= PEEL_DONE) completePeel();
+    else setPeel(0, true);
+  }
+  posterCorner.addEventListener('pointerup', endPeel);
+  posterCorner.addEventListener('pointercancel', endPeel);
+  posterCorner.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (phase !== 'casino' || won || peelDone) return;
+    e.preventDefault();
+    completePeel();
+  });
+  /* A click without a drag gives a small hint. */
+  posterCorner.addEventListener('click', () => {
+    if (phase === 'casino' && !peeled && !won) setFeedback('That corner is loose! Press and drag it to peel the poster.', '');
+  });
+
+  /* ---------- Hidden lever ---------- */
+  leverBtn.addEventListener('click', () => {
+    if (phase !== 'casino' || won || !peeled) return;
+    winRound('LEVER');
+  });
+
+  /* ---------- Security code ---------- */
+  codeInput.addEventListener('input', () => {
+    codeInput.value = codeInput.value.replace(/[^0-9]/g, '').slice(0, 4);
+  });
+  function submitCode() {
+    if (phase !== 'casino' || won) return;
+    const val = codeInput.value.trim();
+    if (val === CODE) {
+      winRound('CODE 8621');
+    } else {
+      codePanel.classList.remove('shake');
+      void codePanel.offsetWidth;
+      codePanel.classList.add('shake');
+      setFeedback(val.length < 4 ? 'Enter all 4 digits of the Rocket security code.' : 'Wrong code. Inspect the page: look at the poster wall in the elements.', 'warn');
+    }
+  }
+  codeSubmit.addEventListener('click', submitCode);
+  codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitCode(); } });
+
+  /* ---------- Round flow ---------- */
+  function winRound(method) {
+    if (won) return;
+    won = true;
+    clearInterval(regenTimer);
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winMethod').textContent = method;
+      winScreen.classList.add('show');
+    }, 450);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearInterval(regenTimer);
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    won = false;
+    phase = 'green';
+    fires = [0, 1, 2].map(() => ({ heat: 100, out: false, lastHit: 0 }));
+    firesLeft = 3;
+    fireEls.forEach((el, i) => { el.classList.remove('out', 'hit'); updateFire(i); });
+    updateFiresHud();
+    $$('.float', fireLayer).forEach(f => f.remove());
+
+    celadon.classList.remove('casino-on');
+    ghPhase.classList.remove('hidden');
+    casinoPhase.classList.add('hidden');
+    shiftFlash.classList.remove('go');
+    winScreen.classList.remove('show');
+    codeInput.value = '';
+    resetPoster();
+
+    feedback.textContent = DEFAULT_HINT_GREEN;
+    feedback.className = 'feedback';
+    startRegen();
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 9 — Behind the Poster loaded.');
+})();
+</script>
+</body>
+</html>

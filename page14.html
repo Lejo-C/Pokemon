@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pokémon Escape · Page 14 — Beat Blue</title>
+<style>
+  /* ============================================================
+     FONTS (saved locally in assets/fonts)
+     ============================================================ */
+  @font-face {
+    font-family: 'Nunito';
+    src: url('assets/fonts/nunito-latin.woff2') format('woff2');
+    font-weight: 600 1000;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lilita One';
+    src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Press Start 2P';
+    src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ============================================================
+     BASE — championship broadcast jumbotron palette
+     ============================================================ */
+  :root {
+    --crim-950: #1c0409;
+    --crim-900: #2e0710;
+    --crim-800: #470b18;
+    --crim-700: #641022;
+    --crim-600: #8a1630;
+    --gold-500: #ffcf4a;
+    --gold-400: #ffe08a;
+    --gold-700: #b8860b;
+    --gold-900: #5a3d04;
+    --cream: #fff6e2;
+    --ink: #2a0a10;
+    --live: #ff3b30;
+    --font-body: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Lilita One', 'Nunito', 'Trebuchet MS', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body {
+    font-family: var(--font-body);
+    color: var(--cream);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--crim-950);
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  button { font-family: inherit; }
+
+  /* ============================================================
+     TOP BAR — velvet crimson with gold broadcast trim
+     ============================================================ */
+  .topbar {
+    position: relative; z-index: 70; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 8px 22px 10px;
+    background:
+      radial-gradient(55% 150% at 15% 0%, rgba(255, 207, 74, .25) 0%, rgba(255, 207, 74, 0) 70%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg, #7a1228 0%, #4a0b18 55%, #2e0710 100%);
+    border-bottom: 4px solid var(--gold-500);
+    box-shadow: 0 3px 0 var(--gold-900), 0 10px 26px rgba(0, 0, 0, .55);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--gold-400) 0 10px, transparent 10px 30px);
+    opacity: .6; pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .trophy-mark {
+    width: 36px; height: 36px; flex: 0 0 auto; border-radius: 8px; position: relative;
+    background: radial-gradient(circle at 36% 30%, #fff3c4 0%, #ffcf4a 40%, #b8860b 75%, #5a3d04 100%);
+    border: 2px solid #3a2602; box-shadow: 0 0 16px rgba(255, 207, 74, .65), inset 0 0 8px rgba(255, 255, 255, .35);
+  }
+  .brand .trophy-mark::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -9px 0 0 -8px;
+    background: #4a0b18; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 36%);
+  }
+  .brand-name {
+    display: block; font-family: var(--font-display); font-size: 24px; line-height: 1;
+    letter-spacing: .8px; color: var(--cream); text-shadow: 0 2px 0 #1c0409, 0 0 14px rgba(255, 207, 74, .35);
+  }
+  .brand-name em { font-style: normal; color: var(--gold-500); }
+  .brand small {
+    display: block; margin-top: 5px; font-family: var(--font-pixel); font-size: 7px;
+    letter-spacing: .6px; color: #ffd98a; line-height: 1.5;
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .region-chip {
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; color: #2a0a10;
+    background: linear-gradient(180deg, #ffe9b0, #ffcf4a); border: 2px solid #5a3d04; padding: 5px 12px; border-radius: 999px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 2px 0 #5a3d04;
+  }
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 8px; letter-spacing: .6px;
+    color: #fff; background: linear-gradient(180deg, #ff5b52, #c0151f); border: 2px solid #5a0509; padding: 6px 9px; border-radius: 4px;
+    box-shadow: 0 2px 0 #5a0509; animation: liveBlink 1.2s steps(2, end) infinite;
+  }
+  @keyframes liveBlink { 50% { filter: brightness(.68); } }
+  .page-chip {
+    font-family: var(--font-pixel); font-size: 9px; color: #2a0a10; letter-spacing: .5px;
+    background: linear-gradient(180deg, #ffe9b0, #ffcf4a); border: 2px solid #5a3d04; border-radius: 5px; padding: 7px 10px;
+    box-shadow: 0 3px 0 #5a3d04;
+  }
+
+  /* ============================================================
+     SCENES + BUTTONS
+     ============================================================ */
+  main { flex: 1 1 auto; min-height: 0; position: relative; }
+  .scene { display: none; }
+  .scene.active { display: flex; flex-direction: column; height: 100%; animation: sceneIn .4s ease both; }
+  @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: 1px;
+    color: #2a0a10; background: linear-gradient(180deg, #ffe9b0, #ffcf4a);
+    border: 2px solid #5a3d04; border-radius: 8px; padding: 9px 20px; cursor: pointer;
+    box-shadow: 0 4px 0 #5a3d04, 0 8px 14px rgba(0, 0, 0, .4);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    text-decoration: none; user-select: none; text-transform: uppercase;
+  }
+  .btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a3d04; }
+  .btn:disabled { filter: grayscale(.75) opacity(.55); cursor: default; transform: none; }
+  .btn.small { font-size: 13px; padding: 7px 13px; }
+  .btn.crimson { color: #fff6e2; background: linear-gradient(180deg, #c7202d, #8f0f1b); border-color: #4a050c; box-shadow: 0 4px 0 #4a050c; }
+  .btn.crimson:active { box-shadow: 0 1px 0 #4a050c; }
+
+  /* ============================================================
+     STADIUM BACKDROP + FLOODLIGHTS
+     ============================================================ */
+  .stadium {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(60% 46% at 50% 108%, rgba(255, 207, 74, .28) 0%, rgba(255, 207, 74, 0) 70%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 8px),
+      linear-gradient(180deg, #3a0812 0%, #24060d 48%, #16040a 100%);
+  }
+  .stadium::before {
+    /* jumbotron frame lines */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background:
+      linear-gradient(180deg, transparent 0 46%, rgba(255, 207, 74, .18) 46% 46.4%, transparent 46.4% 100%),
+      repeating-linear-gradient(0deg, rgba(255, 207, 74, .06) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(90deg, rgba(255, 207, 74, .06) 0 1px, transparent 1px 54px);
+  }
+  .floods { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .fl {
+    position: absolute; top: -18%; width: 46%; height: 86%; border-radius: 50%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(255, 240, 190, .5) 0%, rgba(255, 220, 130, .18) 40%, rgba(255, 220, 130, 0) 72%);
+    filter: blur(6px); animation: floodSweep 5.5s ease-in-out infinite alternate;
+  }
+  .fl.l { left: -6%; transform: rotate(22deg); }
+  .fl.r { right: -6%; transform: rotate(-22deg); animation-delay: -2.6s; }
+  @keyframes floodSweep { from { opacity: .55; } to { opacity: 1; } }
+
+  .confetti { position: absolute; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+  .confetti span { position: absolute; top: -18px; width: 9px; height: 14px; border-radius: 2px; opacity: 0; }
+  .confetti.go span { animation: confFall linear forwards; }
+  @keyframes confFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(106vh) rotate(760deg); opacity: .9; }
+  }
+
+  /* ============================================================
+     INTRO SCENE
+     ============================================================ */
+  .intro-stadium { align-items: center; }
+  .tv-sign {
+    position: relative; z-index: 4; margin-top: 14px; text-align: center;
+    padding: 10px 36px 12px; border-radius: 8px;
+    background: linear-gradient(180deg, #2a0710 0%, #14030a 100%);
+    border: 3px solid var(--gold-500);
+    box-shadow: 0 5px 0 #0c0205, 0 0 28px rgba(255, 207, 74, .4), inset 0 0 22px rgba(0, 0, 0, .7);
+  }
+  .tv-sign::before, .tv-sign::after {
+    content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff3c4, #b8860b); box-shadow: 0 0 10px rgba(255, 207, 74, .8);
+  }
+  .tv-sign::before { left: 12px; } .tv-sign::after { right: 12px; }
+  .tv-sign h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 3.3vw, 36px); letter-spacing: 2px; line-height: 1; color: var(--gold-400); text-shadow: 0 0 16px rgba(255, 207, 74, .6), 0 3px 0 #0c0205; }
+  .tv-sign small { display: block; margin-top: 7px; font-family: var(--font-pixel); font-size: clamp(6.5px, .95vw, 9px); letter-spacing: 1.4px; color: #ffd9c9; }
+
+  .cast { position: relative; z-index: 3; flex: 1 1 auto; width: min(1060px, 94%); min-height: 0; }
+  .cast figure { position: absolute; margin: 0; text-align: center; }
+  .cast img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(255, 207, 74, .35)) drop-shadow(0 6px 6px rgba(0, 0, 0, .55)); }
+  .cast figcaption { margin-top: 2px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: var(--gold-400); text-shadow: 0 1px 0 #000; }
+  .cast .c-ash    { left: 8%;  bottom: 9%; width: clamp(76px, 11vw, 132px); }
+  .cast .c-pika   { left: 26%; bottom: 7%; width: clamp(70px, 10vw, 120px); animation: bob 2.2s ease-in-out infinite alternate; }
+  .cast .c-blue   { right: 23%; bottom: 9%; width: clamp(78px, 11vw, 134px); }
+  .cast .c-blast  { right: 5%;  bottom: 6%; width: clamp(84px, 12vw, 142px); animation: bob 1.6s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  .press-card {
+    position: relative; z-index: 5; width: min(850px, 94%); margin: 0 auto 16px; padding: 13px 20px 15px;
+    color: var(--cream);
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg, #4a0b18 0%, #2a0710 100%);
+    border: 3px solid var(--gold-500); border-radius: 10px;
+    box-shadow: 0 7px 0 #0c0205, 0 0 26px rgba(255, 207, 74, .22), inset 0 0 26px rgba(0, 0, 0, .6);
+    min-height: 122px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .who {
+    align-self: flex-start; font-family: var(--font-pixel); font-size: 9px; letter-spacing: .5px;
+    padding: 6px 10px 5px; border-radius: 3px; color: #2a0a10; background: linear-gradient(180deg, #ffe9b0, #ffcf4a);
+  }
+  .who.pika { background: #ffe600; }
+  .who.blue { background: #ff8a7a; }
+  .press-card p { margin: 0; font-size: clamp(14px, 1.6vw, 17px); font-weight: 800; line-height: 1.4; flex: 1 1 auto; }
+  .press-card .btn { align-self: flex-end; }
+
+  /* ============================================================
+     GAME SCENE — live scoreboard, arena, team strip, actions
+     ============================================================ */
+  .scoreboard {
+    position: relative; z-index: 20; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap;
+    margin: 8px auto 0; padding: 6px 16px 7px; width: min(980px, 96%);
+    background: linear-gradient(180deg, #1c0409 0%, #0e0205 100%);
+    border: 2px solid var(--gold-500); border-radius: 10px;
+    box-shadow: 0 4px 0 #0c0205, 0 0 20px rgba(255, 207, 74, .25), inset 0 0 18px rgba(0, 0, 0, .7);
+  }
+  .sb-side { display: flex; align-items: center; gap: 8px; }
+  .sb-name { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: 1.5px; line-height: 1; }
+  .sb-side.ash .sb-name { color: var(--gold-400); }
+  .sb-side.blue .sb-name { color: #ff9a8a; }
+  .sb-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 8px; border-left: 1px solid rgba(255, 207, 74, .3); border-right: 1px solid rgba(255, 207, 74, .3); }
+  .sb-live { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .6px; color: #ff6a5e; animation: liveBlink 1.2s steps(2, end) infinite; }
+  .sb-turn { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .4px; color: #ffd98a; }
+  .sb-turn b { font-size: 10px; color: #fff6e2; }
+  .sb-shields { display: flex; align-items: center; gap: 6px; }
+  .sb-shields > span { font-family: var(--font-pixel); font-size: 7px; letter-spacing: .4px; color: #ffd98a; }
+  .pips { display: flex; gap: 4px; }
+  .pips i { width: 13px; height: 13px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 207, 74, .45); }
+  .pips i.on { background: radial-gradient(circle at 35% 30%, #fff, #ffcf4a 45%, #b8860b); border-color: #fff3c4; box-shadow: 0 0 8px rgba(255, 207, 74, .8); }
+  .pips.blue i.on { background: radial-gradient(circle at 35% 30%, #ffd9d2, #ff6a5e 45%, #a3141f); border-color: #ffe1dc; box-shadow: 0 0 8px rgba(255, 90, 80, .7); }
+  .pips i.active { outline: 2px solid #fff6e2; outline-offset: 1px; }
+  .pips.shield i { border-radius: 3px; width: 15px; height: 10px; }
+  .pips.shield i.on { background: linear-gradient(90deg, #ffe9b0, #ffcf4a); }
+
+  .arena {
+    position: relative; z-index: 10; flex: 1 1 auto; min-height: 0;
+    display: flex; align-items: stretch; justify-content: center; gap: clamp(6px, 1.4vw, 16px);
+    padding: 8px 12px 4px; width: min(1040px, 97%); margin: 0 auto;
+  }
+  .fighter {
+    position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 8px 10px 9px; border-radius: 12px; text-align: center;
+    background: linear-gradient(180deg, rgba(74, 11, 24, .92) 0%, rgba(28, 4, 9, .94) 100%);
+    border: 2px solid rgba(255, 207, 74, .55);
+    box-shadow: 0 5px 0 #0c0205, inset 0 0 24px rgba(0, 0, 0, .6);
+  }
+  .fighter.blue-side { border-color: rgba(255, 120, 100, .65); }
+  .fighter .sprite { height: clamp(58px, 13vmin, 116px); width: auto; display: block; filter: drop-shadow(0 0 10px rgba(255, 207, 74, .35)) drop-shadow(0 4px 4px rgba(0, 0, 0, .55)); }
+  .fighter .fname { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 2.4vw, 26px); letter-spacing: 1.2px; line-height: 1; color: var(--cream); }
+  .fighter.blue-side .fname { color: #ffb3a6; }
+  .types { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .type-chip {
+    font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .4px; line-height: 1; color: #fff;
+    background: var(--tc, #888); padding: 4px 6px 3px; border-radius: 3px; text-shadow: 0 1px 0 rgba(0, 0, 0, .45);
+    border: 1px solid rgba(0, 0, 0, .35); white-space: nowrap;
+  }
+  .hp-row { display: flex; align-items: center; gap: 6px; width: min(230px, 100%); }
+  .hp-bar { flex: 1 1 auto; height: 9px; border-radius: 99px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 207, 74, .45); overflow: hidden; }
+  .hp-bar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f9c5a, #7fe08a); transition: width .25s ease, background .25s ease; }
+  .hp-bar.mid i { background: linear-gradient(90deg, #c98a12, #ffcf4a); }
+  .hp-bar.low i { background: linear-gradient(90deg, #a3141f, #ff6a5e); }
+  .hp-text { font-family: var(--font-pixel); font-size: 7px; color: #ffe9c4; white-space: nowrap; }
+
+  .telegraph, .move-box {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+    padding: 5px 8px; border-radius: 8px; background: rgba(0, 0, 0, .42); border: 1.5px dashed rgba(255, 207, 74, .55);
+  }
+  .telegraph { border-color: rgba(255, 120, 100, .7); animation: telePulse 1.4s ease-in-out infinite alternate; }
+  @keyframes telePulse { from { box-shadow: 0 0 0 rgba(255, 120, 100, 0); } to { box-shadow: 0 0 14px rgba(255, 120, 100, .35); } }
+  .tg-label { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .5px; color: #ffd98a; }
+  .telegraph b, .move-box b { font-family: var(--font-display); font-weight: 400; font-size: clamp(15px, 1.9vw, 20px); letter-spacing: .8px; line-height: 1; color: #fff6e2; }
+  .tg-pow, .tg-pp { font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #ffe9c4; white-space: nowrap; }
+  .empty-slot { font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 23px); letter-spacing: 1px; color: #ffd98a; padding: 14px 6px; text-align: center; }
+
+  .vs {
+    flex: 0 0 auto; align-self: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 2.6vw, 30px);
+    letter-spacing: 1px; color: var(--gold-500); text-shadow: 0 0 14px rgba(255, 207, 74, .6), 0 3px 0 #0c0205;
+    transform: rotate(-6deg);
+  }
+
+  .team-strip {
+    position: relative; z-index: 12; flex: 0 0 auto;
+    display: flex; justify-content: center; gap: clamp(4px, .8vw, 9px); flex-wrap: nowrap;
+    padding: 4px 10px 2px; width: min(1040px, 97%); margin: 0 auto;
+  }
+  .team-card {
+    flex: 1 1 0; min-width: 0; max-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 4px 4px 5px; border-radius: 8px; cursor: pointer;
+    background: linear-gradient(180deg, #4a0b18 0%, #24060d 100%);
+    border: 2px solid rgba(255, 207, 74, .45); color: var(--cream);
+    box-shadow: 0 3px 0 #0c0205; transition: transform .1s ease, border-color .12s ease, filter .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .team-card:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .team-card img { height: clamp(26px, 5.2vmin, 44px); width: auto; display: block; pointer-events: none; }
+  .tc-name { font-family: var(--font-pixel); font-size: 6px; letter-spacing: .2px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; color: #ffe9c4; }
+  .tc-hp { width: 86%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+  .tc-hp i { display: block; height: 100%; background: linear-gradient(90deg, #2f9c5a, #7fe08a); border-radius: 99px; }
+  .tc-pp { font-family: var(--font-pixel); font-size: 6px; color: #ffd98a; line-height: 1; }
+  .team-card.active { border-color: #fff6e2; box-shadow: 0 0 0 2px var(--gold-500), 0 3px 0 #0c0205, 0 0 16px rgba(255, 207, 74, .45); transform: translateY(-2px); }
+  .team-card.fainted { filter: grayscale(1) brightness(.55); cursor: default; }
+  .team-card.fainted:hover { transform: none; filter: grayscale(1) brightness(.55); }
+  .team-card.choose { animation: choosePulse .8s ease-in-out infinite alternate; }
+  @keyframes choosePulse { from { box-shadow: 0 0 0 0 rgba(255, 207, 74, .2), 0 3px 0 #0c0205; } to { box-shadow: 0 0 0 3px rgba(255, 207, 74, .65), 0 3px 0 #0c0205; } }
+
+  .actions {
+    position: relative; z-index: 12; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+    padding: 5px 10px 2px;
+  }
+  .actions .btn { padding: 8px 18px; font-size: clamp(14px, 1.7vw, 18px); }
+
+  .feedback {
+    position: relative; z-index: 15; flex: 0 0 auto;
+    width: max-content; max-width: 94%; margin: 4px auto 7px; text-align: center; pointer-events: none;
+    padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: clamp(11px, 1.4vw, 13.5px); line-height: 1.3;
+    color: var(--cream); background: rgba(14, 2, 5, .92); border: 1.5px solid rgba(255, 207, 74, .6);
+    box-shadow: 0 0 16px rgba(255, 207, 74, .15);
+  }
+  .feedback.warn { background: rgba(70, 8, 14, .95); border-color: #ff9a8a; color: #ffe1dc; }
+  .feedback.good { background: rgba(12, 54, 30, .95); border-color: #8fe6a8; color: #e2ffe9; }
+
+  /* End screens */
+  .screen {
+    position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 2, 5, .82);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .screen.show { opacity: 1; pointer-events: auto; }
+  .end-card {
+    width: min(490px, 94%); max-height: 100%; overflow: auto; text-align: center;
+    padding: 18px 24px 22px; border-radius: 12px; border: 3px solid var(--gold-500);
+    background: linear-gradient(180deg, #4a0b18 0%, #1c0409 100%); color: var(--cream);
+    box-shadow: 0 0 0 3px #0c0205, 0 0 38px rgba(255, 207, 74, .45), 0 10px 0 #0c0205, 0 26px 44px rgba(0, 0, 0, .7);
+    transform: translateY(16px) scale(.95); transition: transform .34s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .screen.show .end-card { transform: none; }
+  .end-card.lose { border-color: #ff6a5e; }
+  .end-kicker {
+    display: inline-block; font-family: var(--font-pixel); font-size: 8px; letter-spacing: 1px;
+    color: #2a0a10; background: linear-gradient(180deg, #ffe9b0, #ffcf4a); padding: 6px 12px 5px; border-radius: 4px; margin-bottom: 6px;
+    box-shadow: 0 0 14px rgba(255, 207, 74, .5);
+  }
+  .end-card.lose .end-kicker { background: #c0151f; color: #fff; box-shadow: 0 0 14px rgba(255, 80, 70, .5); }
+  .end-trophy {
+    width: 74px; height: 74px; margin: 2px auto 4px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 36% 30%, #fff3c4 0%, #ffcf4a 42%, #b8860b 76%, #5a3d04 100%);
+    border: 3px solid #3a2602; box-shadow: 0 5px 0 #3a2602, 0 0 24px rgba(255, 207, 74, .6); font-size: 34px; line-height: 1;
+  }
+  .end-card h3 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 4.4vw, 36px); letter-spacing: 1.5px; color: var(--gold-400); line-height: 1.04; text-shadow: 0 0 18px rgba(255, 207, 74, .5), 0 3px 0 #0c0205; }
+  .end-card.lose h3 { color: #ff9a8a; text-shadow: 0 0 18px rgba(255, 90, 80, .5), 0 3px 0 #0c0205; }
+  .end-card p { margin: 0 auto 12px; max-width: 390px; font-weight: 700; font-size: 14.5px; line-height: 1.4; color: #ffe6d6; }
+  .end-stats { display: flex; justify-content: center; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+  .end-stats div { flex: 1 1 88px; max-width: 150px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 207, 74, .1); border: 1.5px solid rgba(255, 207, 74, .45); }
+  .end-stats b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1; color: var(--gold-400); }
+  .end-stats span { display: block; margin-top: 4px; font-family: var(--font-pixel); font-size: 6.5px; letter-spacing: .3px; color: #ffd98a; line-height: 1.6; }
+  .end-card .btn { min-width: 150px; }
+
+  @media (max-width: 620px) {
+    .topbar { padding: 8px 12px 9px; gap: 8px; }
+    .brand-name { font-size: 20px; }
+    .region-chip, .live-chip { display: none; }
+    .cast .c-blue { right: 5%; bottom: auto; top: 6%; }
+    .cast .c-blast { right: 25%; bottom: auto; top: 12%; }
+    .press-card { padding: 12px 14px 14px; }
+    .scoreboard { gap: 5px 10px; padding: 5px 10px 6px; margin-top: 6px; }
+    .sb-name { font-size: 16px; }
+    .pips i { width: 11px; height: 11px; }
+    .arena { padding: 6px 8px 2px; gap: 6px; }
+    .fighter { padding: 6px 6px 7px; gap: 3px; }
+    .fighter .sprite { height: clamp(46px, 9vh, 70px); }
+    .vs { font-size: 16px; }
+    .tg-label { font-size: 5.5px; }
+    .telegraph b, .move-box b { font-size: 14px; }
+    .tg-pow, .tg-pp { font-size: 5.5px; }
+    .team-strip { gap: 4px; padding: 3px 6px 1px; }
+    .team-card { padding: 3px 2px 4px; }
+    .tc-name { font-family: var(--font-body); font-weight: 800; font-size: 8px; letter-spacing: .1px; }
+    .tc-pp { font-size: 5px; }
+    .actions { gap: 6px; padding: 4px 8px 1px; }
+    .actions .btn { padding: 7px 12px; }
+    .feedback { margin: 3px auto 6px; padding: 5px 12px; }
+  }
+  @media (max-height: 560px) {
+    .topbar { padding: 6px 14px 7px; }
+    .scoreboard { margin-top: 4px; padding: 3px 12px 4px; gap: 4px 12px; }
+    .sb-name { font-size: 16px; }
+    .sb-mid { flex-direction: row; gap: 8px; }
+    .arena { padding: 4px 10px 2px; gap: 8px; }
+    .fighter { padding: 4px 8px 5px; gap: 2px; }
+    .fighter .sprite { height: clamp(38px, 11vh, 62px); }
+    .fighter .fname { font-size: 17px; }
+    .telegraph, .move-box { padding: 3px 6px; gap: 4px; }
+    .telegraph b, .move-box b { font-size: 14px; }
+    .team-strip { padding: 2px 8px 0; }
+    .team-card { padding: 2px 3px 3px; }
+    .team-card img { height: clamp(20px, 5vh, 30px); }
+    .actions { padding: 3px 8px 0; }
+    .actions .btn { padding: 5px 14px; font-size: 14px; }
+    .feedback { margin: 2px auto 4px; padding: 4px 12px; font-size: 10.5px; }
+    .press-card { min-height: 0; }
+    .cast figcaption { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="trophy-mark" aria-hidden="true"></div>
+    <div>
+      <span class="brand-name">Pokémon <em>Escape</em> · Page 14</span>
+      <small>PAGE 14 · BEAT BLUE</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="region-chip">KANTO · INDIGO PLATEAU</span>
+    <span class="live-chip">● LIVE</span>
+    <span class="page-chip">FINAL 14</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ SCENE 1: INTRO ============ -->
+  <section id="scene-intro" class="scene active">
+    <div class="stadium intro-stadium">
+      <div class="floods" aria-hidden="true"><i class="fl l"></i><i class="fl r"></i></div>
+
+      <div class="tv-sign">
+        <h1>INDIGO PLATEAU · BEAT BLUE</h1>
+        <small>CHAMPIONSHIP FINAL · 6 VS 6 · LIVE ON TV</small>
+      </div>
+
+      <div class="cast">
+        <figure class="c-ash"><img src="assets/ash.png" alt="Ash" draggable="false"><figcaption>ASH</figcaption></figure>
+        <figure class="c-pika"><img src="assets/pikachu.gif" alt="Pikachu" draggable="false"><figcaption>PIKACHU</figcaption></figure>
+        <figure class="c-blue"><img src="assets/blue.png" alt="Blue" draggable="false"><figcaption>BLUE</figcaption></figure>
+        <figure class="c-blast"><img src="assets/blastoise.gif" alt="Blastoise" draggable="false"><figcaption>BLASTOISE</figcaption></figure>
+      </div>
+
+      <div class="press-card intro-card">
+        <span class="who ash" id="introWho">ASH</span>
+        <p id="introText"></p>
+        <button id="introNext" class="btn" type="button">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2: BEAT BLUE ============ -->
+  <section id="scene-game" class="scene">
+    <div id="stadium" class="stadium">
+      <div class="floods" aria-hidden="true"><i class="fl l"></i><i class="fl r"></i></div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+      <div id="scoreboard" class="scoreboard">
+        <div class="sb-side ash">
+          <span class="sb-name">ASH</span>
+          <div class="pips" id="ashPips" aria-hidden="true"></div>
+        </div>
+        <div class="sb-mid">
+          <span class="sb-live">● LIVE</span>
+          <span class="sb-turn">TURN <b id="turnNum">1</b></span>
+        </div>
+        <div class="sb-side blue">
+          <div class="pips blue" id="bluePips" aria-hidden="true"></div>
+          <span class="sb-name">BLUE</span>
+        </div>
+        <div class="sb-shields">
+          <span>SHIELDS</span>
+          <div class="pips shield" id="shieldPips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div>
+      </div>
+
+      <div class="arena">
+        <div class="fighter blue-side" id="bluePanel"></div>
+        <div class="vs" aria-hidden="true">VS</div>
+        <div class="fighter ash-side" id="ashPanel"></div>
+      </div>
+
+      <div class="team-strip" id="teamStrip"></div>
+
+      <div class="actions">
+        <button id="attackBtn" class="btn crimson" type="button">ATTACK</button>
+        <button id="shieldBtn" class="btn" type="button">SHIELD (3)</button>
+        <button id="resetBtn" class="btn small" type="button">↻ Reset Battle</button>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="screen">
+        <div class="end-card">
+          <span class="end-kicker">CHAMPION</span>
+          <div class="end-trophy" aria-hidden="true">★</div>
+          <h3>ASH IS THE CHAMPION!</h3>
+          <p>Blue's sixth Pokémon is down! The stadium erupts, gold confetti rains over the field, and Ash lifts the Champion's trophy. The road to Cerulean Cave is open!</p>
+          <div class="end-stats">
+            <div><b id="winTurns">0</b><span>TURNS</span></div>
+            <div><b id="winShields">0</b><span>SHIELDS LEFT</span></div>
+            <div><b id="winAlive">0 / 6</b><span>TEAM ALIVE</span></div>
+          </div>
+          <a class="btn" href="page15.html">Next Page ▶</a>
+        </div>
+      </div>
+
+      <!-- Lose screen -->
+      <div id="loseScreen" class="screen">
+        <div class="end-card lose">
+          <span class="end-kicker">TEAM FAINTED</span>
+          <h3>YOUR TEAM FAINTED!</h3>
+          <p>Blue still has Pokémon standing. Read his next-move telegraph, swap to a Pokémon that resists that type, save your shields for big hits, and strike with super-effective moves.</p>
+          <div class="end-stats">
+            <div><b id="loseBlue">0 / 6</b><span>BLUE POKÉMON KO'D</span></div>
+            <div><b id="loseTurns">0</b><span>TURNS</span></div>
+          </div>
+          <button id="retryBtn" class="btn crimson" type="button">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   Pokémon Escape · Page 14 — Beat Blue
+   All logic for this page. No external JS or CSS files.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- Intro dialogue ---------- */
+  const introLines = [
+    { who: 'ash',  name: 'ASH',     text: 'This is it, Blue. The Indigo Plateau final. The winner becomes Champion!' },
+    { who: 'blue', name: 'BLUE',    text: 'Heh. I have six Pokémon and a full plan. You are still a rookie, Ash.' },
+    { who: 'pika', name: 'PIKACHU', text: 'Pika-pika!' },
+    { who: 'ash',  name: 'ASH',     text: 'Your Pokémon telegraph their next move before they strike. I can read that energy and swap to the right counter.' },
+    { who: 'blue', name: 'BLUE',    text: 'Type matchups, PP and shields... one wrong swap and your whole team faints. Knock out all six of mine and the Champion\'s crown is yours!' },
+    { who: 'ash',  name: 'ASH',     text: 'Six against six. Pikachu, let\'s beat Blue!' }
+  ];
+  let introIndex = 0;
+  const introWho  = $('#introWho');
+  const introText = $('#introText');
+  const introNext = $('#introNext');
+
+  function renderIntro() {
+    const line = introLines[introIndex];
+    introWho.textContent = line.name;
+    introWho.className = 'who ' + line.who;
+    introText.textContent = line.text;
+    introNext.textContent = introIndex === introLines.length - 1 ? 'Start the Battle ▶' : 'Next ▶';
+  }
+
+  function showScene(id) {
+    $$('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  introNext.addEventListener('click', () => {
+    if (introIndex < introLines.length - 1) {
+      introIndex++;
+      renderIntro();
+    } else {
+      showScene('scene-game');
+      resetRound();
+    }
+  });
+
+  /* ---------- Teams ---------- */
+  const ASH_TEAM = [
+    { name: 'PIKACHU',   img: 'assets/pikachu.gif',   types: ['Electric'],         hp: 100, move: { name: 'Thunderbolt',  type: 'Electric', power: 40, pp: 5 } },
+    { name: 'CHARIZARD', img: 'assets/charizard.gif', types: ['Fire', 'Flying'],   hp: 110, move: { name: 'Flamethrower', type: 'Fire',     power: 45, pp: 4 } },
+    { name: 'BULBASAUR', img: 'assets/bulbasaur.gif', types: ['Grass'],            hp: 105, move: { name: 'Vine Whip',    type: 'Grass',    power: 40, pp: 5 } },
+    { name: 'SQUIRTLE',  img: 'assets/squirtle.gif',  types: ['Water'],            hp: 100, move: { name: 'Bubble Beam',  type: 'Water',    power: 40, pp: 5 } },
+    { name: 'SNORLAX',   img: 'assets/snorlax.gif',   types: ['Normal'],           hp: 130, move: { name: 'Body Slam',    type: 'Normal',   power: 38, pp: 6 } },
+    { name: 'PIDGEOT',   img: 'assets/pidgeot.gif',   types: ['Normal', 'Flying'], hp: 100, move: { name: 'Wing Attack',  type: 'Flying',   power: 40, pp: 5 } }
+  ];
+  const BLUE_TEAM = [
+    { name: 'PIDGEOT',   img: 'assets/pidgeot.gif',   types: ['Normal', 'Flying'], hp: 80,  moves: [{ name: 'Quick Attack', type: 'Normal',   power: 26 }, { name: 'Wing Attack', type: 'Flying',   power: 30 }] },
+    { name: 'ALAKAZAM',  img: 'assets/alakazam.gif',  types: ['Psychic'],          hp: 75,  moves: [{ name: 'Psybeam',      type: 'Psychic',  power: 34 }, { name: 'Tri Attack',  type: 'Normal',   power: 28 }] },
+    { name: 'RHYDON',    img: 'assets/rhydon.gif',    types: ['Ground', 'Rock'],   hp: 100, moves: [{ name: 'Rock Slide',   type: 'Rock',     power: 32 }, { name: 'Earthquake',  type: 'Ground',   power: 34 }] },
+    { name: 'EXEGGUTOR', img: 'assets/exeggutor.gif', types: ['Grass', 'Psychic'], hp: 90,  moves: [{ name: 'Razor Leaf',   type: 'Grass',    power: 32 }, { name: 'Psychic',     type: 'Psychic',  power: 34 }] },
+    { name: 'ARCANINE',  img: 'assets/arcanine.gif',  types: ['Fire'],             hp: 95,  moves: [{ name: 'Flamethrower', type: 'Fire',     power: 34 }, { name: 'Take Down',   type: 'Normal',   power: 30 }] },
+    { name: 'BLASTOISE', img: 'assets/blastoise.gif', types: ['Water'],            hp: 150, moves: [{ name: 'Hydro Pump',   type: 'Water',    power: 36 }, { name: 'Skull Bash',  type: 'Normal',   power: 32 }] }
+  ];
+
+  const TYPE_COLORS = {
+    Electric: '#c98a00', Fire: '#d94a16', Water: '#2e6fe8', Grass: '#2f8f5a',
+    Normal: '#7b818c', Flying: '#5f8fd8', Psychic: '#c43a86', Rock: '#9a7f42', Ground: '#b07a2e'
+  };
+
+  /* Attacker type -> defender type multipliers (only the types used in this battle). */
+  const TYPE_CHART = {
+    Electric: { Flying: 2, Water: 2, Grass: 0.5, Ground: 0 },
+    Fire:     { Grass: 2, Water: 0.5, Rock: 0.5, Fire: 0.5 },
+    Grass:    { Water: 2, Ground: 2, Rock: 2, Fire: 0.5, Flying: 0.5, Grass: 0.5 },
+    Water:    { Fire: 2, Ground: 2, Rock: 2, Grass: 0.5, Water: 0.5 },
+    Normal:   { Rock: 0.5 },
+    Flying:   { Grass: 2, Rock: 0.5, Electric: 0.5 },
+    Psychic:  { Psychic: 0.5 },
+    Rock:     { Fire: 2, Flying: 2, Ground: 0.5 },
+    Ground:   { Fire: 2, Electric: 2, Rock: 2, Grass: 0.5, Flying: 0 }
+  };
+
+  function typeMult(atkType, defTypes) {
+    let m = 1;
+    const row = TYPE_CHART[atkType] || {};
+    for (const t of defTypes) {
+      if (row[t] !== undefined) m *= row[t];
+    }
+    return m;
+  }
+
+  /* ---------- Elements ---------- */
+  const stadium    = $('#stadium');
+  const confetti   = $('#confetti');
+  const ashPips    = $('#ashPips');
+  const bluePips   = $('#bluePips');
+  const shieldPips = $$('#shieldPips i');
+  const turnNum    = $('#turnNum');
+  const bluePanel  = $('#bluePanel');
+  const ashPanel   = $('#ashPanel');
+  const teamStrip  = $('#teamStrip');
+  const attackBtn  = $('#attackBtn');
+  const shieldBtn  = $('#shieldBtn');
+  const resetBtn   = $('#resetBtn');
+  const retryBtn   = $('#retryBtn');
+  const feedback   = $('#feedback');
+  const winScreen  = $('#winScreen');
+  const loseScreen = $('#loseScreen');
+
+  /* ---------- State ---------- */
+  const state = {
+    ash: [], blueHp: [], blueIdx: 0, ashIdx: 0, shields: 3, turn: 1, blueMoveIdx: 0,
+    won: false, lost: false, busy: false
+  };
+  let roundId = 0;
+  let fbTimer = 0;
+  let endTimer = 0;
+
+  const DEFAULT_HINT = 'Read Blue\'s next-move telegraph. Swap to a Pokémon that resists it, shield big hits, and attack with super-effective moves!';
+
+  /* ---------- Confetti pieces ---------- */
+  const CONF_COLORS = ['#ffcf4a', '#ffe9b0', '#ff5b52', '#fff6e2', '#c7202d', '#ffd98a'];
+  for (let i = 0; i < 44; i++) {
+    const s = document.createElement('span');
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.background = CONF_COLORS[i % CONF_COLORS.length];
+    s.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    s.style.animationDelay = (Math.random() * 1.2) + 's';
+    s.style.width = (6 + Math.random() * 6) + 'px';
+    s.style.height = (10 + Math.random() * 8) + 'px';
+    confetti.appendChild(s);
+  }
+
+  /* ---------- Helpers ---------- */
+  function setFeedback(text, tone) {
+    clearTimeout(fbTimer);
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (tone ? ' ' + tone : '');
+    fbTimer = setTimeout(() => {
+      feedback.textContent = DEFAULT_HINT;
+      feedback.className = 'feedback';
+    }, 3600);
+  }
+
+  function typeChip(type) {
+    return '<span class="type-chip" style="--tc:' + (TYPE_COLORS[type] || '#888') + '">' + type + '</span>';
+  }
+
+  function hpClass(pct) {
+    if (pct <= 25) return 'low';
+    if (pct <= 55) return 'mid';
+    return '';
+  }
+
+  function blueMove() {
+    const blue = BLUE_TEAM[state.blueIdx];
+    return blue.moves[state.blueMoveIdx % blue.moves.length];
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    /* scoreboard pips */
+    let html = '';
+    for (let i = 0; i < ASH_TEAM.length; i++) {
+      html += '<i class="' + (state.ash[i].hp > 0 ? 'on' : '') + (i === state.ashIdx ? ' active' : '') + '"></i>';
+    }
+    ashPips.innerHTML = html;
+    html = '';
+    for (let i = 0; i < BLUE_TEAM.length; i++) {
+      html += '<i class="' + (state.blueHp[i] > 0 ? 'on' : '') + (i === state.blueIdx ? ' active' : '') + '"></i>';
+    }
+    bluePips.innerHTML = html;
+    shieldPips.forEach((p, i) => p.classList.toggle('on', i < state.shields));
+    turnNum.textContent = state.turn;
+
+    /* Blue panel */
+    const blue = BLUE_TEAM[state.blueIdx];
+    const bhp = state.blueHp[state.blueIdx];
+    const bpct = Math.max(0, Math.round((bhp / blue.hp) * 100));
+    const mv = blueMove();
+    bluePanel.innerHTML =
+      '<img class="sprite" src="' + blue.img + '" alt="' + blue.name + '" draggable="false">' +
+      '<span class="fname">' + blue.name + '</span>' +
+      '<div class="types">' + blue.types.map(typeChip).join('') + '</div>' +
+      '<div class="hp-row"><div class="hp-bar ' + hpClass(bpct) + '"><i style="width:' + bpct + '%"></i></div><span class="hp-text">HP ' + bhp + ' / ' + blue.hp + '</span></div>' +
+      '<div class="telegraph"><span class="tg-label">NEXT MOVE</span><b>' + mv.name + '</b>' + typeChip(mv.type) + '<span class="tg-pow">POWER ' + mv.power + '</span></div>';
+
+    /* Ash panel */
+    if (state.ashIdx < 0) {
+      ashPanel.innerHTML = '<div class="empty-slot">CHOOSE YOUR NEXT POKÉMON<br><small>Click a card in the team strip below.</small></div>';
+    } else {
+      const ash = ASH_TEAM[state.ashIdx];
+      const st = state.ash[state.ashIdx];
+      const apct = Math.max(0, Math.round((st.hp / ash.hp) * 100));
+      ashPanel.innerHTML =
+        '<img class="sprite" src="' + ash.img + '" alt="' + ash.name + '" draggable="false">' +
+        '<span class="fname">' + ash.name + '</span>' +
+        '<div class="types">' + ash.types.map(typeChip).join('') + '</div>' +
+        '<div class="hp-row"><div class="hp-bar ' + hpClass(apct) + '"><i style="width:' + apct + '%"></i></div><span class="hp-text">HP ' + st.hp + ' / ' + ash.hp + '</span></div>' +
+        '<div class="move-box"><span class="tg-label">YOUR MOVE</span><b>' + ash.move.name + '</b>' + typeChip(ash.move.type) + '<span class="tg-pow">POWER ' + ash.move.power + '</span><span class="tg-pp">PP ' + st.pp + ' / ' + ash.move.pp + '</span></div>';
+    }
+
+    /* Team strip */
+    html = '';
+    for (let i = 0; i < ASH_TEAM.length; i++) {
+      const m = ASH_TEAM[i], st = state.ash[i];
+      const pct = Math.max(0, Math.round((st.hp / m.hp) * 100));
+      const cls = 'team-card' + (i === state.ashIdx ? ' active' : '') + (st.hp <= 0 ? ' fainted' : '') + (state.ashIdx < 0 && st.hp > 0 ? ' choose' : '');
+      html += '<button class="' + cls + '" type="button" data-i="' + i + '" aria-label="' + m.name + ', ' + (st.hp > 0 ? 'HP ' + st.hp + ', PP ' + st.pp : 'fainted') + '">' +
+        '<img src="' + m.img + '" alt="" draggable="false">' +
+        '<span class="tc-name">' + m.name + '</span>' +
+        '<span class="tc-hp"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="tc-pp">' + (st.hp > 0 ? 'PP ' + st.pp : 'FNT') + '</span>' +
+      '</button>';
+    }
+    teamStrip.innerHTML = html;
+
+    /* Action buttons */
+    const active = state.ashIdx >= 0 ? ASH_TEAM[state.ashIdx] : null;
+    const activeSt = state.ashIdx >= 0 ? state.ash[state.ashIdx] : null;
+    const locked = state.won || state.lost || state.busy;
+    attackBtn.textContent = active ? 'ATTACK — ' + active.move.name + ' (PP ' + activeSt.pp + ')' : 'ATTACK';
+    attackBtn.disabled = locked || !active || activeSt.pp <= 0;
+    shieldBtn.textContent = 'SHIELD (' + state.shields + ')';
+    shieldBtn.disabled = locked || !active || state.shields <= 0;
+  }
+
+  /* ---------- Blue's strike ---------- */
+  function blueStrike() {
+    const blue = BLUE_TEAM[state.blueIdx];
+    const mv = blueMove();
+    const ash = ASH_TEAM[state.ashIdx];
+    const st = state.ash[state.ashIdx];
+    const mult = typeMult(mv.type, ash.types);
+    const dmg = Math.round(mv.power * mult);
+    st.hp = Math.max(0, st.hp - dmg);
+    let msg = 'Blue\'s ' + blue.name + ' used ' + mv.name + '! ';
+    if (mult === 0) msg += 'It had no effect on ' + ash.name + '!';
+    else if (mult >= 2) msg += 'It\'s super effective! ' + ash.name + ' took ' + dmg + ' damage.';
+    else if (mult < 1) msg += 'It\'s not very effective... ' + ash.name + ' took ' + dmg + ' damage.';
+    else msg += ash.name + ' took ' + dmg + ' damage.';
+    let allDown = false;
+    if (st.hp <= 0) {
+      msg += ' ' + ash.name + ' fainted!';
+      state.ashIdx = -1;
+      if (state.ash.every(m => m.hp <= 0)) allDown = true;
+      else msg += ' Choose your next Pokémon.';
+    }
+    return { msg, allDown };
+  }
+
+  /* ---------- Player actions ---------- */
+  function doAttack() {
+    if (state.won || state.lost || state.busy) return;
+    if (state.ashIdx < 0) { setFeedback('Choose your next Pokémon from the team strip first.', 'warn'); return; }
+    const ash = ASH_TEAM[state.ashIdx], st = state.ash[state.ashIdx];
+    if (st.pp <= 0) { setFeedback(ash.name + ' has no PP left on ' + ash.move.name + '! Swap to another Pokémon.', 'warn'); return; }
+
+    st.pp--;
+    const blue = BLUE_TEAM[state.blueIdx];
+    const mult = typeMult(ash.move.type, blue.types);
+    const dmg = Math.round(ash.move.power * mult);
+    state.blueHp[state.blueIdx] = Math.max(0, state.blueHp[state.blueIdx] - dmg);
+
+    let msg = ash.name + ' used ' + ash.move.name + '! ';
+    if (mult === 0) msg += 'It had no effect on ' + blue.name + '...';
+    else if (mult >= 2) msg += 'It\'s super effective! ' + blue.name + ' took ' + dmg + ' damage.';
+    else if (mult < 1) msg += 'It\'s not very effective... ' + blue.name + ' took ' + dmg + ' damage.';
+    else msg += blue.name + ' took ' + dmg + ' damage.';
+
+    if (state.blueHp[state.blueIdx] <= 0) {
+      msg += ' ' + blue.name + ' fainted!';
+      state.blueIdx++;
+      state.blueMoveIdx = 0;
+      if (state.blueIdx >= BLUE_TEAM.length) {
+        state.blueIdx = BLUE_TEAM.length - 1;
+        render();
+        winRound();
+        return;
+      }
+      msg += ' Blue sent out ' + BLUE_TEAM[state.blueIdx].name + '!';
+      state.turn++;
+      render();
+      setFeedback(msg, 'good');
+      return;
+    }
+
+    const res = blueStrike();
+    state.blueMoveIdx++;
+    state.turn++;
+    render();
+    if (res.allDown) { loseRound(); return; }
+    setFeedback(msg + ' ' + res.msg, state.ashIdx < 0 ? 'warn' : '');
+  }
+
+  function doShield() {
+    if (state.won || state.lost || state.busy) return;
+    if (state.ashIdx < 0) { setFeedback('Choose your next Pokémon from the team strip first.', 'warn'); return; }
+    if (state.shields <= 0) { setFeedback('No shields left! Dodge damage by swapping to a resistant Pokémon.', 'warn'); return; }
+    state.shields--;
+    const mv = blueMove();
+    state.blueMoveIdx++;
+    state.turn++;
+    render();
+    setFeedback('Ash\'s shield blocked Blue\'s ' + mv.name + '! No damage taken.', 'good');
+  }
+
+  function doSwap(i) {
+    if (state.won || state.lost || state.busy) return;
+    const target = state.ash[i];
+    if (!target || target.hp <= 0) return;
+    if (i === state.ashIdx) return;
+
+    if (state.ashIdx < 0) {
+      /* Free entry after a faint: Blue does not attack again this turn. */
+      state.ashIdx = i;
+      render();
+      setFeedback('Go, ' + ASH_TEAM[i].name + '! Read the telegraph, then attack, shield or swap.', 'good');
+      return;
+    }
+
+    state.ashIdx = i;
+    const res = blueStrike();
+    state.blueMoveIdx++;
+    state.turn++;
+    render();
+    if (res.allDown) { loseRound(); return; }
+    setFeedback('Ash swapped in ' + ASH_TEAM[i].name + '! ' + res.msg, state.ashIdx < 0 ? 'warn' : '');
+  }
+
+  teamStrip.addEventListener('click', (e) => {
+    const card = e.target.closest('.team-card');
+    if (!card) return;
+    doSwap(Number(card.dataset.i));
+  });
+  attackBtn.addEventListener('click', doAttack);
+  shieldBtn.addEventListener('click', doShield);
+
+  /* ---------- Win / lose / reset ---------- */
+  function winRound() {
+    if (state.won) return;
+    state.won = true;
+    state.busy = true;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    feedback.textContent = 'BLUE IS DEFEATED! Ash is the new Champion!';
+    feedback.className = 'feedback good';
+    confetti.classList.remove('go');
+    void confetti.offsetWidth;
+    confetti.classList.add('go');
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      $('#winTurns').textContent = state.turn;
+      $('#winShields').textContent = state.shields;
+      $('#winAlive').textContent = state.ash.filter(m => m.hp > 0).length + ' / 6';
+      winScreen.classList.add('show');
+    }, 1150);
+  }
+
+  function loseRound() {
+    if (state.lost) return;
+    state.lost = true;
+    state.busy = true;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    feedback.textContent = 'Ash has no Pokémon left... Blue wins this round.';
+    feedback.className = 'feedback warn';
+    const id = roundId;
+    endTimer = setTimeout(() => {
+      if (id !== roundId) return;
+      const ko = state.blueHp.filter(h => h <= 0).length;
+      $('#loseBlue').textContent = ko + ' / 6';
+      $('#loseTurns').textContent = state.turn;
+      loseScreen.classList.add('show');
+    }, 650);
+  }
+
+  function resetRound() {
+    roundId++;
+    clearTimeout(fbTimer);
+    clearTimeout(endTimer);
+    state.ash = ASH_TEAM.map(m => ({ hp: m.hp, pp: m.move.pp }));
+    state.blueHp = BLUE_TEAM.map(m => m.hp);
+    state.blueIdx = 0;
+    state.ashIdx = 0;
+    state.shields = 3;
+    state.turn = 1;
+    state.blueMoveIdx = 0;
+    state.won = false;
+    state.lost = false;
+    state.busy = false;
+    confetti.classList.remove('go');
+    winScreen.classList.remove('show');
+    loseScreen.classList.remove('show');
+    render();
+    feedback.textContent = DEFAULT_HINT;
+    feedback.className = 'feedback';
+  }
+
+  resetBtn.addEventListener('click', resetRound);
+  retryBtn.addEventListener('click', resetRound);
+
+  renderIntro();
+  console.log('Pokémon Escape · Page 14 — Beat Blue loaded.');
+})();
+</script>
+</body>
+</html>
